@@ -679,7 +679,7 @@ function createNextYear() {
     });
     recalc();
 
-    // 投资认购
+    // 投资信息展示（不做资金流）
     let amt = 5;
     const invBtn = phone.querySelector('.invbtn');
     const cks = phone.querySelectorAll('.ck');
@@ -695,10 +695,10 @@ function createNextYear() {
     if (invBtn) {
       invBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        isheet.innerHTML = `<div class="hd"><div><b>参与投资</b><i style="font-style: normal; font-size: 9.5px; color: #8A7E62;">天使轮 · 投前估值 ¥450 万</i></div><button class="x">×</button></div>
+        isheet.innerHTML = `<div class="hd"><div><b>投资信息</b><i style="font-style: normal; font-size: 9.5px; color: #8A7E62;">天使轮 · 投前估值 ¥450 万</i></div><button class="x">×</button></div>
           <div class="iamt"><div data-amt="3">¥3 万</div><div data-amt="5" class="on">¥5 万</div><div data-amt="10">¥10 万</div></div>
-          <div class="inote">团队跟投上限 5 万；外部投资人需做合格投资者认证，10 万起投。认购后 6 个月锁定期，3 年内可按 1.5 倍回购。</div>
-          <button class="invbtn" style="margin-top: 18px;">确认认购 <span class="sel">¥5 万</span></button>`;
+          <div class="inote">团队跟投上限 5 万；外部投资人需做合格投资者认证，10 万起投。锁定期 6 个月，3 年内可按 1.5 倍回购。以上为信息展示，不构成投资建议。</div>
+          <button class="invbtn" style="margin-top: 18px;">了解投资信息 <span class="sel">¥5 万</span></button>`;
         isheet.classList.add('on');
         isheet.querySelector('.x').addEventListener('click', (ev) => { ev.stopPropagation(); isheet.classList.remove('on'); });
         isheet.querySelectorAll('.iamt div').forEach((d) => {

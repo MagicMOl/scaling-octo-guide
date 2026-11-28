@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1800, height: 1000 }, deviceScaleFactor: 2 });
-await page.goto(pathToFileURL(path.join('design-demos/dir-1-v6.html')).href + '?v=' + Date.now(), { waitUntil: 'load' });
+await page.goto(pathToFileURL(path.join('design-demos/dir-1-v7.html')).href + '?v=' + Date.now(), { waitUntil: 'load' });
 await page.evaluate(() => { localStorage.setItem('dipian.lang', 'zh'); localStorage.removeItem('dipian.order'); });
 await page.reload({ waitUntil: 'load' });
 await page.waitForTimeout(900);
