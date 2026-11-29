@@ -457,7 +457,11 @@ function createNextYear() {
         <div class="ai-lab" style="margin-top: 20px;">登录（走服务端校验需要）</div>
         <div class="ai-meta authstate"></div>
         <input class="kinput authmail" type="email" placeholder="你的邮箱，发登录链接">
-        <div class="ai-actions"><button class="authsend">发登录链接</button><button class="authlogout">退出</button></div>`;
+        <div class="ai-actions"><button class="authsend">发登录链接</button><button class="authlogout">退出</button></div>
+
+        <div class="ai-lab" style="margin-top: 20px;">把本机数据同步到云端</div>
+        <div class="ai-meta syncstate">先登录，再点下面的按钮预览会写入什么</div>
+        <div class="ai-actions"><button class="syncstart">预览合并</button></div>`;
       bindX();
       const epInput = aisheet.querySelector('.ept');
       const keyInput = aisheet.querySelector('.key');
@@ -511,6 +515,72 @@ function createNextYear() {
         await window.RL_AUTH.logout();
         paintAuth();
       };
+
+      // ---------- 合并预览与写入 ----------
+      const syncState = aisheet.querySelector('.syncstate');
+
+      // 本地快照：当前底片 → 合并模块认识的形状
+      const localSnapshot = () => ({
+        blocks: filmSummary().map((f) => ({
+          year: Number(f.年),
+          identity: f.身份 || '',
+          city: f.城市 || '',
+          line: f.一句话 || '',
+          updatedAt: new Date().toISOString(),
+          records: (f.记录 || []).map((body) => ({ body, source: 'manual' })),
+        })).filter((b) => Number.isInteger(b.year)),
+      });
+
+      const runSync = async () => {
+        if (!window.RL_DATA || !window.RL_MERGE) { syncState.textContent = '数据层没加载'; return; }
+        if (!window.RL_DATA.configReady()) { syncState.textContent = '还没配置 Supabase 地址与 anon key'; return; }
+        syncState.textContent = '正在读取云端数据…';
+        let remote;
+        try {
+          remote = await window.RL_DATA.snapshot();
+        } catch (err) {
+          syncState.textContent = '读取失败：' + (err.message || err);
+          return;
+        }
+        const merged = window.RL_MERGE.planMerge(localSnapshot(), remote);
+        const text = window.RL_MERGE.describe(merged);
+        syncState.textContent = text;
+
+        // 预览：列出前三个年份的动作，再让用户确认
+        const preview = merged.plan.slice(0, 3).map((p) =>
+          `${p.year} · ${{ create: '新建', update: '更新', keep: '不动' }[p.action]}${p.addRecords.length ? ' + ' + p.addRecords.length + ' 条记录' : ''}`,
+        ).join('；');
+        aisheet.querySelector('.syncstart').textContent = '确认写入';
+        aisheet.querySelector('.syncstart').onclick = async (e2) => {
+          e2.stopPropagation();
+          syncState.textContent = '正在写入…';
+          let blocks = 0; let records = 0; const fails = [];
+          for (const item of merged.plan) {
+            if (item.action === 'keep' && !item.addRecords.length) continue;
+            try {
+              const row = await window.RL_DATA.upsertBlock(item.year, item.fields, 'sync-' + item.year);
+              blocks += 1;
+              const blockId = row && row.id;
+              if (blockId) {
+                for (const rec of item.addRecords) {
+                  await window.RL_DATA.addRecord(blockId, rec.body, rec.source || 'manual', 'sync-' + item.year + '-' + Math.random().toString(36).slice(2, 8));
+                  records += 1;
+                }
+              }
+            } catch (err) {
+              fails.push(item.year + '：' + (err.message || err));
+            }
+          }
+          syncState.textContent = fails.length
+            ? `写入 ${blocks} 个年份、${records} 条记录，${fails.length} 个失败：` + fails.slice(0, 2).join('；')
+            : `已写入 ${blocks} 个年份、${records} 条记录`;
+          aisheet.querySelector('.syncstart').textContent = '再预览一次';
+          aisheet.querySelector('.syncstart').onclick = (e3) => { e3.stopPropagation(); runSync(); };
+        };
+        if (preview) syncState.textContent += '（' + preview + '）';
+      };
+
+      aisheet.querySelector('.syncstart').onclick = (e) => { e.stopPropagation(); runSync(); };
       aisheet.classList.add('on');
     };
 
