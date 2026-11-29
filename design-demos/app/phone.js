@@ -133,8 +133,57 @@ function createNextYear() {
     return { data, usage: j.usage, model };
   }
 
+  // 契约 v1 的 blocks：把底片摘要转成服务端认可的形状
+  function toBlocks() {
+    return filmSummary()
+      .map((f) => ({
+        year: Number(f.年),
+        identity: f.身份 || '',
+        city: f.城市 || '',
+        line: f.一句话 || '',
+        records: (f.记录 || []).slice(0, 20),
+      }))
+      .filter((b) => Number.isInteger(b.year));
+  }
+
+  function bffBase(endpoint) {
+    return String(endpoint || '').replace(/\/api\/(chat|analyze)\/?$/, '');
+  }
+
+  // 首选：走 /api/analyze —— 服务端做契约校验、年份查重、记账与落库
+  // 没有登录态时返回 null，由调用方退回旧链路
+  async function analyzeViaBFF() {
+    const endpoint = store.get('dipian.endpoint');
+    const token = store.get('dipian.token');
+    if (!endpoint || !token) return null;
+
+    const blocks = toBlocks();
+    if (!blocks.length) throw new Error('还没有可分析的年份，先在底片里补一条。');
+
+    const r = await fetch(bffBase(endpoint) + '/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ blocks }),
+    });
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (!r.ok) {
+      const code = j && j.error && j.error.code;
+      const msg = (j && j.error && j.error.message) || ('HTTP ' + r.status);
+      const err = new Error(msg);
+      err.code = code;
+      throw err;
+    }
+    if (!j || !j.data) throw new Error('服务端没有返回结论。');
+    return { data: j.data, usage: j.usage || null, model: 'deepseek-chat', persisted: j.persisted };
+  }
+
   async function callAI() {
-    return callJSON(AI_SYS, JSON.stringify(filmSummary()), 0.6);
+    const viaBff = await analyzeViaBFF();
+    if (viaBff) return viaBff;
+    // 回退：旧链路（直连或旧 chat 接口），结果未经服务端契约校验
+    const legacy = await callJSON(AI_SYS, JSON.stringify(filmSummary()), 0.6);
+    return Object.assign({}, legacy, { unchecked: true });
   }
 
   const PROJ_SYS = '你是资深产品负责人。根据用户的三个回答和底片摘要，给出两个差异明显的方案和一次评审。'
@@ -325,7 +374,7 @@ function createNextYear() {
       aisheet.classList.add('on');
     };
 
-    const renderResult = ({ data, usage, model }) => {
+    const renderResult = ({ data, usage, model, persisted, unchecked }) => {
       const ev = Array.isArray(data.evidence) ? data.evidence : [];
       // 契约 v1：evidence 为 {year, event, why?} 对象；同时兼容旧的字符串写法
       const evHtml = ev.map((e) => {
@@ -336,13 +385,14 @@ function createNextYear() {
         return `<div>${e}</div>`;
       }).join('');
       const conf = typeof data.confidence === 'number' ? ` · 把握 ${Math.round(data.confidence * 100)}%` : '';
+      const state = unchecked ? ' · 未经服务端校验' : (persisted === false ? ' · 未落库' : '');
       aisheet.innerHTML = `<div class="ai-hd"><b style="font-size: 15px;">AI 读完了十一年</b><button class="x">×</button></div>
         <div class="ai-lab">你擅长的</div>
         <div class="ai-big">${data.strength || '—'}</div>
         <div class="ai-ev">${evHtml}</div>
         <div class="ai-lab">可以打开的</div>
         <div class="ai-big">${data.openings || '—'}</div>
-        <div class="ai-meta">${model} · 输入 ${(usage && usage.prompt_tokens) || '-'} / 输出 ${(usage && usage.completion_tokens) || '-'} tokens${conf} · ${data.why || ''}</div>
+        <div class="ai-meta">${model} · 输入 ${(usage && usage.prompt_tokens) || '-'} / 输出 ${(usage && usage.completion_tokens) || '-'} tokens${conf}${state} · ${data.why || ''}</div>
         <div class="ai-actions"><button class="again">再读一次</button><button class="toinv">带着结论去立项 →</button></div>`;
       bindX();
       aisheet.querySelector('.again').onclick = (e) => { e.stopPropagation(); runAI(); };
