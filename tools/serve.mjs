@@ -14,11 +14,12 @@ const MIME = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
   '.svg': 'image/svg+xml', '.md': 'text/markdown; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0]);
-  let rel = url === '/' ? 'design-demos/dir-1-v6.html' : url.replace(/^\/+/, '');
+  let rel = url === '/' ? 'design-demos/dir-1-v7.html' : url.replace(/^\/+/, '');
   const abs = path.join(root, rel);
   if (!abs.startsWith(root)) { res.writeHead(403); res.end('forbidden'); return; }
   fs.readFile(abs, (err, buf) => {

@@ -558,3 +558,28 @@
   .cov2-enter { position: static; margin-top: 20px; text-align: center; }
   .cov2-enter span { font-size: 9.5px; letter-spacing: .3em; color: #7A7261; }
   .cov2-enter i { display: block; width: 1px; height: 18px; background: rgba(58,74,92,.35); margin: 10px auto 0; }
+
+/* ---------- PWA：离线提示与安装引导 ---------- */
+.pwa-toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px);
+  background: #1C1913; color: #F6EFE2; font-size: 12px; letter-spacing: .06em;
+  padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease; z-index: 9999;
+}
+.pwa-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+.pwa-install {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; z-index: 9999;
+  background: #F6EFE2; color: #1C1913; border: 1px solid rgba(28,25,19,.18);
+  box-shadow: 0 8px 28px rgba(28,25,19,.18); border-radius: 14px;
+  padding: 12px 14px; font-size: 12px; max-width: 92vw;
+}
+.pwa-install span { line-height: 1.5; }
+.pwa-install button {
+  background: #1C1913; color: #F6EFE2; border: 0; border-radius: 999px;
+  padding: 7px 14px; font: 500 12px/1 inherit; cursor: pointer; white-space: nowrap;
+}
+.pwa-install i { font-style: normal; color: #8A7E62; cursor: pointer; padding: 0 2px; }
+
+html.is-offline .pwa-toast { font-variant-numeric: tabular-nums; }
