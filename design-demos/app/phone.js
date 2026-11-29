@@ -154,8 +154,15 @@ function createNextYear() {
   // 没有登录态时返回 null，由调用方退回旧链路
   async function analyzeViaBFF() {
     const endpoint = store.get('dipian.endpoint');
-    const token = store.get('dipian.token');
-    if (!endpoint || !token) return null;
+    if (!endpoint) return null;
+
+    // 优先用认证模块拿一个未过期的 token（会自动续期）
+    let token = '';
+    if (window.RL_AUTH && window.RL_AUTH.configReady()) {
+      token = (await window.RL_AUTH.ensureToken()) || '';
+    }
+    if (!token) token = store.get('dipian.token') || '';
+    if (!token) return null;
 
     const blocks = toBlocks();
     if (!blocks.length) throw new Error('还没有可分析的年份，先在底片里补一条。');
@@ -445,7 +452,12 @@ function createNextYear() {
         <div class="ai-lab">直连 Key（可选）</div>
         <input class="kinput key" type="password" placeholder="sk-...">
         <select class="ksel"><option value="deepseek-chat">deepseek-chat</option><option value="deepseek-reasoner">deepseek-reasoner</option></select>
-        <div class="ai-actions"><button class="ksave">保存</button><button class="kclear">清除</button></div>`;
+        <div class="ai-actions"><button class="ksave">保存</button><button class="kclear">清除</button></div>
+
+        <div class="ai-lab" style="margin-top: 20px;">登录（走服务端校验需要）</div>
+        <div class="ai-meta authstate"></div>
+        <input class="kinput authmail" type="email" placeholder="你的邮箱，发登录链接">
+        <div class="ai-actions"><button class="authsend">发登录链接</button><button class="authlogout">退出</button></div>`;
       bindX();
       const epInput = aisheet.querySelector('.ept');
       const keyInput = aisheet.querySelector('.key');
@@ -469,6 +481,35 @@ function createNextYear() {
         store.del('dipian.apiKey');
         syncAI();
         closeAI();
+      };
+
+      // ---------- 登录区 ----------
+      const authState = aisheet.querySelector('.authstate');
+      const paintAuth = () => {
+        if (!window.RL_AUTH) { authState.textContent = '认证模块未加载'; return; }
+        const s = window.RL_AUTH.current();
+        authState.textContent = s.signedIn
+          ? (s.anonymous ? '已以匿名身份登录' : '已登录：' + (s.email || '已登录'))
+          : (window.RL_AUTH.configReady() ? '未登录' : '未配置 Supabase 地址与 anon key');
+      };
+      paintAuth();
+      aisheet.querySelector('.authsend').onclick = async (e) => {
+        e.stopPropagation();
+        if (!window.RL_AUTH) { authState.textContent = '认证模块未加载'; return; }
+        const mail = aisheet.querySelector('.authmail').value.trim();
+        authState.textContent = '正在发送…';
+        try {
+          await window.RL_AUTH.sendMagicLink(mail);
+          authState.textContent = '已发送到 ' + mail + '，点邮件里的链接回到本页';
+        } catch (err) {
+          authState.textContent = '发送失败：' + (err && err.message ? err.message : err);
+        }
+      };
+      aisheet.querySelector('.authlogout').onclick = async (e) => {
+        e.stopPropagation();
+        if (!window.RL_AUTH) return;
+        await window.RL_AUTH.logout();
+        paintAuth();
       };
       aisheet.classList.add('on');
     };
