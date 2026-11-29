@@ -659,17 +659,42 @@ function createNextYear() {
       // 三个入口共用同一套「预览 → 确认 → 写本机」
       const applyPending = (stateEl, btn) => {
         const saved = JSON.parse(store.get('dipian.logs') || '{}');
+        const ops = [];
         pendingPlan.groups.forEach((g) => {
           const rec = pendingPlan.recordsFor(g);
           saved[g.year] = (saved[g.year] || []).concat([rec]);
+          ops.push({ type: 'record', year: Number(g.year), body: rec, source: pendingPlan.source || 'manual' });
         });
         store.set('dipian.logs', JSON.stringify(saved));
+
+        // 同步到云端：能直连就直连，不能就排队（导入的内容换设备也要在）
+        const pushToCloud = async () => {
+          if (!window.RL_DATA || !window.RL_DATA.configReady()) return;
+          if (!window.RL_QUEUE) return;
+          const token = store.get('dipian.token') || '';
+          // 断网或没登录：全部进队列，等网络/登录恢复后重放
+          if (!navigator.onLine || !token) {
+            ops.forEach((op) => window.RL_QUEUE.push(op));
+            return;
+          }
+          for (const op of ops) {
+            try {
+              const block = await window.RL_DATA.upsertBlock(op.year, {}, 'block-' + op.year);
+              if (!block || !block.id) throw new Error('拿不到 block id');
+              await window.RL_DATA.addRecord(block.id, op.body, op.source, 'imp-' + op.year + '-' + Date.now());
+            } catch (err) {
+              window.RL_QUEUE.push(op);
+            }
+          }
+        };
+        pushToCloud();
+
         stateEl.textContent = '已写入 ' + pendingPlan.groups.length + ' 个年份，正在刷新…';
-        setTimeout(() => location.reload(), 600);
+        setTimeout(() => location.reload(), 800);
       };
 
-      const armPreview = (groups, recordsFor, describeFn, plan, stateEl, btn) => {
-        pendingPlan = { groups: groups, recordsFor: recordsFor };
+      const armPreview = (groups, recordsFor, describeFn, plan, stateEl, btn, source) => {
+        pendingPlan = { groups: groups, recordsFor: recordsFor, source: source || 'manual' };
         stateEl.textContent = describeFn(plan) + '。确认就再点一次。';
         btn.textContent = '确认导入';
       };
@@ -688,7 +713,7 @@ function createNextYear() {
         try {
           const plan = await window.RL_IMPORT.planImport(files);
           if (!plan.groups.length) { importState.textContent = window.RL_IMPORT.describe(plan); return; }
-          armPreview(plan.groups, window.RL_IMPORT.recordsFor, window.RL_IMPORT.describe, plan, importState, importBtn);
+          armPreview(plan.groups, window.RL_IMPORT.recordsFor, window.RL_IMPORT.describe, plan, importState, importBtn, 'import_photo');
         } catch (err) {
           importState.textContent = '读取失败：' + (err && err.message ? err.message : err);
         }
@@ -713,7 +738,7 @@ function createNextYear() {
           const groups = mod.groupByYear(items);
           const plan = { groups: groups, total: items.length };
           if (!groups.length) { docState.textContent = mod.describe(plan); return; }
-          armPreview(groups, mod.recordsFor, mod.describe, plan, docState, docBtn);
+          armPreview(groups, mod.recordsFor, mod.describe, plan, docState, docBtn, isIcs ? 'import_calendar' : 'import_resume');
         } catch (err) {
           docState.textContent = '解析失败：' + (err && err.message ? err.message : err);
         }
