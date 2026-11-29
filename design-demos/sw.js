@@ -4,7 +4,7 @@
      - 同源静态资源：先给缓存，后台更新（stale-while-revalidate）
      - 跨源（Supabase / BFF）：完全不碰，交给网络层与离线队列
    发版时改 VERSION，旧缓存会在 activate 时被清掉。 */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'dipian-' + VERSION;
 const SHELL = './dir-1-v7.html';
 
@@ -22,6 +22,7 @@ const ASSETS = [
   './app/auth.js',
   './app/merge.js',
   './app/data.js',
+  './app/queue.js',
   './app/import-photo.js',
   './app/import-ics.js',
   './app/import-resume.js',
