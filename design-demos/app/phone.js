@@ -9,7 +9,22 @@
 
   // 把用户补记的记录并回数据模型（下次打开还在）
   try {
-    const savedLogs = JSON.parse(store.get('dipian.logs') || '{}');
+    // ---------- 离线队列重放 ----------
+  // 队列里的记录只带年份与正文；重放时先按年 upsert 块，拿到 id 再写记录
+  async function flushQueue() {
+    if (!window.RL_QUEUE || !window.RL_DATA || !window.RL_DATA.configReady()) return null;
+    if (!navigator.onLine) return null;
+    return window.RL_QUEUE.flush(async (op) => {
+      if (op.type !== 'record') return;
+      const block = await window.RL_DATA.upsertBlock(Number(op.year), {}, 'block-' + op.year);
+      if (!block || !block.id) throw new Error('拿不到 block id');
+      await window.RL_DATA.addRecord(block.id, op.body, op.source || 'manual', op.id);
+    });
+  }
+  window.RL_SYNC = { flush: flushQueue, size: () => (window.RL_QUEUE ? window.RL_QUEUE.size() : 0) };
+  window.addEventListener('online', () => { flushQueue(); });
+
+  const savedLogs = JSON.parse(store.get('dipian.logs') || '{}');
     Object.keys(savedLogs).forEach((y) => {
       if (YEARS[y]) YEARS[y].logs = YEARS[y].logs.concat(savedLogs[y]);
     });
@@ -324,6 +339,21 @@ function createNextYear() {
             store.set('dipian.logs', JSON.stringify(saved));
             if (YEARS[y]) YEARS[y].logs.push(v);
           } catch (err) { /* 存不了就只在本次会话里 */ }
+
+          // 云端：能写就写，写不了进离线队列
+          const toCloud = async () => {
+            if (!window.RL_DATA || !window.RL_DATA.configReady()) return;
+            if (!navigator.onLine) { window.RL_QUEUE && window.RL_QUEUE.push({ type: 'record', year: Number(y), body: v, source: 'manual' }); return; }
+            try {
+              const block = await window.RL_DATA.upsertBlock(Number(y), {}, 'block-' + y);
+              if (!block || !block.id) throw new Error('拿不到 block id');
+              await window.RL_DATA.addRecord(block.id, v, 'manual', 'rec-' + Date.now());
+            } catch (err) {
+              // 网络或服务端出问题都进队列，恢复后重放
+              window.RL_QUEUE && window.RL_QUEUE.push({ type: 'record', year: Number(y), body: v, source: 'manual' });
+            }
+          };
+          toCloud();
         };
         ys.querySelector('.ygo').onclick = (ev) => { ev.stopPropagation(); ys.classList.remove('on'); show('project'); };
     };
