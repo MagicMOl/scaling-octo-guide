@@ -461,7 +461,11 @@ function createNextYear() {
 
         <div class="ai-lab" style="margin-top: 20px;">把本机数据同步到云端</div>
         <div class="ai-meta syncstate">先登录，再点下面的按钮预览会写入什么</div>
-        <div class="ai-actions"><button class="syncstart">预览合并</button></div>`;
+        <div class="ai-actions"><button class="syncstart">预览合并</button></div>
+
+        <div class="ai-lab" style="margin-top: 20px;">我的数据</div>
+        <div class="ai-meta datastate">导出为 JSON，或删除账号（24 小时内清除）</div>
+        <div class="ai-actions"><button class="exportbtn">导出数据</button><button class="delbtn">删除账号</button></div>`;
       bindX();
       const epInput = aisheet.querySelector('.ept');
       const keyInput = aisheet.querySelector('.key');
@@ -581,6 +585,48 @@ function createNextYear() {
       };
 
       aisheet.querySelector('.syncstart').onclick = (e) => { e.stopPropagation(); runSync(); };
+
+      // ---------- 我的数据：导出与删除 ----------
+      const dataState = aisheet.querySelector('.datastate');
+      const exportBtn = aisheet.querySelector('.exportbtn');
+      const delBtn = aisheet.querySelector('.delbtn');
+      let delArmed = false;
+
+      exportBtn.onclick = async (e) => {
+        e.stopPropagation();
+        if (!window.RL_DATA || !window.RL_DATA.configReady()) { dataState.textContent = '还没配置 Supabase'; return; }
+        dataState.textContent = '正在导出…';
+        try {
+          const r = await window.RL_DATA.exportAll();
+          const c = r.counts;
+          dataState.textContent = `已导出 ${c.blocks} 个年份、${c.records} 条记录、${c.projects} 个项目（${Math.round(r.bytes / 1024)} KB）`;
+        } catch (err) {
+          dataState.textContent = '导出失败：' + (err && err.message ? err.message : err);
+        }
+      };
+
+      // 删除是两段式：第一次点只是「举起」，第二次才真的删
+      delBtn.onclick = async (e) => {
+        e.stopPropagation();
+        if (!window.RL_DATA || !window.RL_DATA.configReady()) { dataState.textContent = '还没配置 Supabase'; return; }
+        if (!delArmed) {
+          delArmed = true;
+          delBtn.textContent = '确认删除';
+          dataState.textContent = '删除后 24 小时内清除全部数据，且无法恢复。要删就再点一次。';
+          return;
+        }
+        dataState.textContent = '正在删除…';
+        try {
+          const r = await window.RL_DATA.deleteAccount();
+          delBtn.disabled = true;
+          delBtn.textContent = '已提交';
+          dataState.textContent = '已提交删除，' + new Date(r.purge_after).toLocaleString() + ' 前清空。';
+        } catch (err) {
+          delArmed = false;
+          delBtn.textContent = '删除账号';
+          dataState.textContent = '删除失败：' + (err && err.message ? err.message : err);
+        }
+      };
       aisheet.classList.add('on');
     };
 

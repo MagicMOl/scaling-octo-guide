@@ -147,6 +147,80 @@
     return typeof v === 'number' ? v : Array.isArray(v) ? Number(v[0]) || 0 : 0;
   }
 
+  // ---------- 导出与删除 ----------
+  // 从 token 里取用户 id（RLS 用 auth.uid()，这里只用于过滤与展示）
+  function userId(t) {
+    try {
+      var payload = JSON.parse(atob(String(t).split('.')[1] || ''));
+      return payload.sub || '';
+    } catch (e) { return ''; }
+  }
+
+  function download(filename, text) {
+    var blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // 导出该用户的全部数据（不含任何密钥）
+  async function exportAll() {
+    var c = cfg();
+    var t = await token();
+    if (!t) throw new Error('还没登录。');
+    var uid = userId(t);
+    var q = '&id=eq.' + enc(uid);
+    var results = await Promise.all([
+      request('/rest/v1/profiles?select=id,display_name,locale,created_at' + q),
+      request('/rest/v1/film_blocks?select=*&order=year.asc'),
+      request('/rest/v1/records?select=*&deleted_at=is.null&order=created_at.asc'),
+      request('/rest/v1/projects?select=*&order=created_at.desc'),
+      request('/rest/v1/orders?select=*&order=created_at.desc'),
+      request('/rest/v1/analyses?select=id,payload,model,created_at&ok=eq.true&order=created_at.desc'),
+    ]);
+    var payload = {
+      exported_at: new Date().toISOString(),
+      source: c.url,
+      profile: (results[0] && results[0][0]) || null,
+      blocks: results[1] || [],
+      records: results[2] || [],
+      projects: results[3] || [],
+      orders: results[4] || [],
+      analyses: results[5] || [],
+    };
+    var stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    download('dipian-export-' + stamp + '.json', JSON.stringify(payload, null, 2));
+    return {
+      bytes: JSON.stringify(payload).length,
+      counts: {
+        blocks: payload.blocks.length,
+        records: payload.records.length,
+        projects: payload.projects.length,
+        analyses: payload.analyses.length,
+      },
+    };
+  }
+
+  // 删除账号：打 deleted_at 标记，服务端 24 小时内物理删除
+  async function deleteAccount() {
+    var t = await token();
+    if (!t) throw new Error('还没登录。');
+    var uid = userId(t);
+    if (!uid) throw new Error('拿不到用户 id，无法删除。');
+    await request('/rest/v1/profiles?id=eq.' + enc(uid), {
+      method: 'PATCH',
+      body: { deleted_at: new Date().toISOString() },
+      headers: { Prefer: 'return=minimal' },
+    });
+    var purgeAfter = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+    return { uid: uid, purge_after: purgeAfter };
+  }
+
   window.RL_DATA = {
     configReady: function () { return cfg().ready; },
     listBlocks: listBlocks,
@@ -158,5 +232,8 @@
     saveAnalysis: saveAnalysis,
     latestAnalysis: latestAnalysis,
     todayCost: todayCost,
+    exportAll: exportAll,
+    deleteAccount: deleteAccount,
+    userId: userId,
   };
 })(window);
