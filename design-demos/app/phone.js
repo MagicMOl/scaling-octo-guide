@@ -470,7 +470,12 @@ function createNextYear() {
         <div class="ai-lab" style="margin-top: 20px;">从相册导入</div>
         <div class="ai-meta importstate">照片在本机解析，不上传</div>
         <input class="importfiles" type="file" accept="image/jpeg" multiple style="display:none">
-        <div class="ai-actions"><button class="importpick">选择照片</button></div>`;
+        <div class="ai-actions"><button class="importpick">选择照片</button></div>
+
+        <div class="ai-lab" style="margin-top: 16px;">从日历或简历导入</div>
+        <div class="ai-meta importstate2">支持 .ics 日历、.txt / .md 简历文本</div>
+        <input class="importdoc" type="file" accept=".ics,.txt,.md" style="display:none">
+        <div class="ai-actions"><button class="importdocbtn">选择文件</button></div>`;
       bindX();
       const epInput = aisheet.querySelector('.ept');
       const keyInput = aisheet.querySelector('.key');
@@ -610,26 +615,36 @@ function createNextYear() {
         }
       };
 
-      // ---------- 相册导入 ----------
+      // ---------- 导入：相册 / 日历 / 简历 ----------
       const importState = aisheet.querySelector('.importstate');
       const importInput = aisheet.querySelector('.importfiles');
       const importBtn = aisheet.querySelector('.importpick');
+      const docState = aisheet.querySelector('.importstate2');
+      const docInput = aisheet.querySelector('.importdoc');
+      const docBtn = aisheet.querySelector('.importdocbtn');
       let pendingPlan = null;
+
+      // 三个入口共用同一套「预览 → 确认 → 写本机」
+      const applyPending = (stateEl, btn) => {
+        const saved = JSON.parse(store.get('dipian.logs') || '{}');
+        pendingPlan.groups.forEach((g) => {
+          const rec = pendingPlan.recordsFor(g);
+          saved[g.year] = (saved[g.year] || []).concat([rec]);
+        });
+        store.set('dipian.logs', JSON.stringify(saved));
+        stateEl.textContent = '已写入 ' + pendingPlan.groups.length + ' 个年份，正在刷新…';
+        setTimeout(() => location.reload(), 600);
+      };
+
+      const armPreview = (groups, recordsFor, describeFn, plan, stateEl, btn) => {
+        pendingPlan = { groups: groups, recordsFor: recordsFor };
+        stateEl.textContent = describeFn(plan) + '。确认就再点一次。';
+        btn.textContent = '确认导入';
+      };
 
       importBtn.onclick = (e) => {
         e.stopPropagation();
-        if (pendingPlan) {
-          // 第二次点击 = 确认写入
-          const saved = JSON.parse(store.get('dipian.logs') || '{}');
-          pendingPlan.groups.forEach((g) => {
-            const rec = window.RL_IMPORT.recordsFor(g);
-            saved[g.year] = (saved[g.year] || []).concat([rec]);
-          });
-          store.set('dipian.logs', JSON.stringify(saved));
-          importState.textContent = '已写入 ' + pendingPlan.groups.length + ' 个年份，正在刷新…';
-          setTimeout(() => location.reload(), 600);
-          return;
-        }
+        if (pendingPlan) { applyPending(importState, importBtn); return; }
         importInput.click();
       };
 
@@ -640,15 +655,35 @@ function createNextYear() {
         importState.textContent = '正在读取照片时间…';
         try {
           const plan = await window.RL_IMPORT.planImport(files);
-          if (!plan.groups.length) {
-            importState.textContent = window.RL_IMPORT.describe(plan);
-            return;
-          }
-          pendingPlan = plan;
-          importState.textContent = window.RL_IMPORT.describe(plan) + '。确认就再点一次。';
-          importBtn.textContent = '确认导入';
+          if (!plan.groups.length) { importState.textContent = window.RL_IMPORT.describe(plan); return; }
+          armPreview(plan.groups, window.RL_IMPORT.recordsFor, window.RL_IMPORT.describe, plan, importState, importBtn);
         } catch (err) {
           importState.textContent = '读取失败：' + (err && err.message ? err.message : err);
+        }
+      };
+
+      docBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (pendingPlan) { applyPending(docState, docBtn); return; }
+        docInput.click();
+      };
+
+      docInput.onchange = async () => {
+        const file = (docInput.files || [])[0];
+        if (!file) return;
+        const isIcs = /\.ics$/i.test(file.name);
+        docState.textContent = '正在解析 ' + file.name + '…';
+        try {
+          const text = await file.text();
+          const mod = isIcs ? window.RL_IMPORT_ICS : window.RL_IMPORT_RESUME;
+          if (!mod) { docState.textContent = '导入模块没加载'; return; }
+          const items = isIcs ? mod.parseICS(text) : mod.parseResume(text);
+          const groups = mod.groupByYear(items);
+          const plan = { groups: groups, total: items.length };
+          if (!groups.length) { docState.textContent = mod.describe(plan); return; }
+          armPreview(groups, mod.recordsFor, mod.describe, plan, docState, docBtn);
+        } catch (err) {
+          docState.textContent = '解析失败：' + (err && err.message ? err.message : err);
         }
       };
 
