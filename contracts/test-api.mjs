@@ -22,10 +22,10 @@ async function withServer({ port, perMin = 100, perDay = 500 }, fn) {
   }
 }
 
-async function call(base, { path: p = '/api/chat', method = 'POST', body } = {}) {
+async function call(base, { path: p = '/api/chat', method = 'POST', body, headers = {} } = {}) {
   const res = await fetch(base + p, {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...headers },
     body: typeof body === 'string' ? body : body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
@@ -59,6 +59,20 @@ await withServer({ port: 8801 }, async (base) => {
 
   const noKey = await call(base, { body: { system: 's', user: 'u', model: 'deepseek-chat' } });
   check('未配 Key', noKey.status === 503 && noKey.code === 'server_misconfigured', `${noKey.status} ${noKey.code}`, '503 server_misconfigured');
+
+  // ---------- /api/analyze 路由顺序 ----------
+  const azBad = await call(base, { path: '/api/analyze', body: { blocks: [] } });
+  check('analyze 空 blocks 先报 400', azBad.status === 400 && azBad.code === 'bad_request', `${azBad.status} ${azBad.code}`, '400 bad_request');
+
+  const azNoToken = await call(base, { path: '/api/analyze', body: { blocks: [{ year: 2020 }] } });
+  check('analyze 缺登录凭证', azNoToken.status === 401 && azNoToken.code === 'unauthorized', `${azNoToken.status} ${azNoToken.code}`, '401 unauthorized');
+
+  const azNoKey = await call(base, {
+    path: '/api/analyze',
+    body: { blocks: [{ year: 2020, records: ['一件事'] }] },
+    headers: { authorization: 'Bearer fake-token' },
+  });
+  check('analyze 参数与登录都对才报 503', azNoKey.status === 503 && azNoKey.code === 'server_misconfigured', `${azNoKey.status} ${azNoKey.code}`, '503 server_misconfigured');
 });
 
 await withServer({ port: 8802, perMin: 2, perDay: 5 }, async (base) => {

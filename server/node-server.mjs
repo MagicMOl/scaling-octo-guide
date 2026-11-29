@@ -5,6 +5,8 @@ import {
   parseChatInput, createLimiter, callUpstream, json, corsHeaders, preflight, ALLOWED_MODELS,
 } from './core.mjs';
 import { pickStore } from './stores.mjs';
+import { runAnalyze, checkBlocks } from './analyze.mjs';
+import * as db from './db.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
 const API_KEY = process.env.DEEPSEEK_API_KEY || '';
@@ -13,6 +15,7 @@ const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS || '*';
 const RATE_PER_MIN = Number(process.env.RATE_PER_MIN || 20);
 const RATE_PER_DAY = Number(process.env.RATE_PER_DAY || 200);
 const MAX_BODY = Number(process.env.MAX_BODY_BYTES || 65536);
+const DAILY_BUDGET_CENTS = Number(process.env.DAILY_BUDGET_CENTS || 200);
 
 const store = pickStore(process.env);
 const hit = createLimiter({ store, perMinute: RATE_PER_MIN, perDay: RATE_PER_DAY });
@@ -62,7 +65,8 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (url.pathname !== '/api/chat') {
+  const isAnalyze = url.pathname === '/api/analyze';
+  if (url.pathname !== '/api/chat' && !isAnalyze) {
     send(res, 404, { error: { code: 'not_found', message: '没有这个接口。' } }, cors);
     return;
   }
@@ -95,6 +99,49 @@ const server = http.createServer(async (req, res) => {
   let parsedBody;
   try { parsedBody = JSON.parse(body.raw); } catch (e) {
     send(res, 400, { error: { code: 'bad_request', message: '请求体不是合法 JSON。' } }, cors);
+    return;
+  }
+
+  // ---------- /api/analyze ----------
+  // 注意：这条路由在 parseChatInput 之前分流，因为它的请求体是 blocks，不是 system/user
+  if (isAnalyze) {
+    const checked = checkBlocks(parsedBody && parsedBody.blocks);
+    if (checked.error) {
+      send(res, 400, { error: checked.error }, cors);
+      return;
+    }
+    const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    if (!token) {
+      send(res, 401, { error: { code: 'unauthorized', message: '缺少登录凭证。' } }, cors);
+      return;
+    }
+    if (!API_KEY) {
+      send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);
+      return;
+    }
+    const r = await runAnalyze({
+      blocks: parsedBody.blocks,
+      token,
+      budgetCents: DAILY_BUDGET_CENTS,
+      deps: {
+        callModel: (input) => callUpstream({ input, apiKey: API_KEY, baseUrl: BASE_URL }),
+        todayCost: (t) => db.todayCost(t),
+        record: (op) => db.recordAiCall(token, op),
+        saveAnalysis: (t, payload, meta) => db.saveAnalysis(t, payload, meta),
+      },
+    });
+    if (r.error) {
+      send(res, r.status, { ok: false, error: r.error, usage: r.usage || null, cost_cents: r.cost_cents || 0 }, cors);
+      return;
+    }
+    send(res, 200, {
+      ok: true,
+      data: r.data,
+      usage: r.usage,
+      cost_cents: r.cost_cents,
+      persisted: r.persisted,
+      ...(r.persist_error ? { persist_error: r.persist_error } : {}),
+    }, { ...cors, 'x-ratelimit-remaining': String(limit.remaining ?? '') });
     return;
   }
 
