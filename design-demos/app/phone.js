@@ -465,7 +465,12 @@ function createNextYear() {
 
         <div class="ai-lab" style="margin-top: 20px;">我的数据</div>
         <div class="ai-meta datastate">导出为 JSON，或删除账号（24 小时内清除）</div>
-        <div class="ai-actions"><button class="exportbtn">导出数据</button><button class="delbtn">删除账号</button></div>`;
+        <div class="ai-actions"><button class="exportbtn">导出数据</button><button class="delbtn">删除账号</button></div>
+
+        <div class="ai-lab" style="margin-top: 20px;">从相册导入</div>
+        <div class="ai-meta importstate">照片在本机解析，不上传</div>
+        <input class="importfiles" type="file" accept="image/jpeg" multiple style="display:none">
+        <div class="ai-actions"><button class="importpick">选择照片</button></div>`;
       bindX();
       const epInput = aisheet.querySelector('.ept');
       const keyInput = aisheet.querySelector('.key');
@@ -602,6 +607,48 @@ function createNextYear() {
           dataState.textContent = `已导出 ${c.blocks} 个年份、${c.records} 条记录、${c.projects} 个项目（${Math.round(r.bytes / 1024)} KB）`;
         } catch (err) {
           dataState.textContent = '导出失败：' + (err && err.message ? err.message : err);
+        }
+      };
+
+      // ---------- 相册导入 ----------
+      const importState = aisheet.querySelector('.importstate');
+      const importInput = aisheet.querySelector('.importfiles');
+      const importBtn = aisheet.querySelector('.importpick');
+      let pendingPlan = null;
+
+      importBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (pendingPlan) {
+          // 第二次点击 = 确认写入
+          const saved = JSON.parse(store.get('dipian.logs') || '{}');
+          pendingPlan.groups.forEach((g) => {
+            const rec = window.RL_IMPORT.recordsFor(g);
+            saved[g.year] = (saved[g.year] || []).concat([rec]);
+          });
+          store.set('dipian.logs', JSON.stringify(saved));
+          importState.textContent = '已写入 ' + pendingPlan.groups.length + ' 个年份，正在刷新…';
+          setTimeout(() => location.reload(), 600);
+          return;
+        }
+        importInput.click();
+      };
+
+      importInput.onchange = async () => {
+        const files = Array.prototype.slice.call(importInput.files || []);
+        if (!files.length) return;
+        if (!window.RL_IMPORT) { importState.textContent = '导入模块没加载'; return; }
+        importState.textContent = '正在读取照片时间…';
+        try {
+          const plan = await window.RL_IMPORT.planImport(files);
+          if (!plan.groups.length) {
+            importState.textContent = window.RL_IMPORT.describe(plan);
+            return;
+          }
+          pendingPlan = plan;
+          importState.textContent = window.RL_IMPORT.describe(plan) + '。确认就再点一次。';
+          importBtn.textContent = '确认导入';
+        } catch (err) {
+          importState.textContent = '读取失败：' + (err && err.message ? err.message : err);
         }
       };
 
