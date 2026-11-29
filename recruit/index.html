@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>找 10 个人 · 25号底片内测</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #F6EFE2; --ink: #1C1913; --soft: #6F6858; --line: rgba(28,25,19,.14);
+    --blue: #2B5C86; --orange: #C4572A;
+  }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 48px 24px 72px; }
+
+  .kicker { font-size: 10px; letter-spacing: .32em; color: var(--blue); font-weight: 600; }
+  h1 {
+    margin-top: 18px; font-family: "Noto Serif SC", "Songti SC", serif;
+    font-size: clamp(26px, 7.1vw, 34px); line-height: 1.45; font-weight: 700; letter-spacing: -.01em;
+  }
+  h1 em { font-style: normal; color: var(--orange); }
+  .lede { margin-top: 20px; font-size: 14px; color: #4A4334; }
+  .lede p + p { margin-top: 12px; }
+
+  .quote {
+    margin: 34px 0; padding: 20px 22px; border-left: 2px solid var(--ink);
+    background: rgba(255,255,255,.5); font-family: "Noto Serif SC", serif;
+    font-size: 15px; line-height: 1.9; color: #33302A;
+  }
+  .quote b { font-weight: 700; }
+
+  h2 {
+    margin: 44px 0 14px; font-family: "Noto Serif SC", serif;
+    font-size: 18px; letter-spacing: .02em;
+  }
+  h2 span { display: block; margin-top: 6px; font-family: inherit; font-size: 11px; letter-spacing: .18em; color: var(--soft); font-weight: 400; }
+
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 16px 0 16px 46px;
+    border-bottom: 1px solid var(--line); font-size: 13.5px; color: #3B362C;
+  }
+  ol.steps li::before {
+    content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 16px;
+    font-family: "Noto Serif SC", serif; font-size: 13px; color: var(--orange); letter-spacing: .06em;
+  }
+  ol.steps li b { color: var(--ink); }
+
+  .cards { display: grid; gap: 12px; }
+  .card { border: 1px solid var(--line); padding: 16px 18px; background: rgba(255,255,255,.42); }
+  .card b { display: block; font-size: 13.5px; margin-bottom: 4px; }
+  .card span { font-size: 12.5px; color: var(--soft); }
+
+  form { margin-top: 16px; display: grid; gap: 12px; }
+  label { font-size: 11px; letter-spacing: .14em; color: var(--soft); }
+  input, textarea {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: #FFFDF8;
+    font: inherit; font-size: 14px; color: var(--ink); border-radius: 2px;
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  button {
+    margin-top: 6px; padding: 14px; border: 0; background: var(--ink); color: var(--paper);
+    font: 600 14px/1 inherit; letter-spacing: .16em; cursor: pointer; border-radius: 2px;
+  }
+  button:hover { opacity: .88; }
+
+  .out { margin-top: 16px; display: none; }
+  .out.on { display: block; }
+  .out pre {
+    white-space: pre-wrap; word-break: break-all; font-size: 12.5px; line-height: 1.75;
+    background: #FFFDF8; border: 1px dashed var(--line); padding: 14px; color: #3B362C;
+  }
+  .out .hint { margin-top: 10px; font-size: 12px; color: var(--soft); }
+  .out a { color: var(--blue); }
+
+  .foot { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--soft); }
+  .foot b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">25 号底片 · 内测招募</div>
+  <h1>找 10 个人，用两周，<br>把自己<em>十一年</em>的经历<br>整理一遍。</h1>
+
+  <div class="lede">
+    <p>不是试用产品，是请你做一件你一直想做但没做的事：把自己这些年干过的事摊开，看看能连成什么。</p>
+    <p>你出两周里的大约一个半小时，我用这两周把产品做对。</p>
+  </div>
+
+  <div class="quote">
+    我问过十几个人同一个问题——<b>你觉得自己擅长什么</b>。<br>
+    没有一个人能在十秒内答出来。<br>
+    但每个人都讲得出三件自己真正干过的事。
+  </div>
+
+  <h2>你要做的三件事<span>合计约 90 分钟</span></h2>
+  <ol class="steps">
+    <li><b>建档</b>：在手机上把过去几年的经历按年填一遍，或者直接从相册导入——照片会按拍摄年份自动归位。<br>约 30 分钟。</li>
+    <li><b>读一遍</b>：点「让 AI 读一遍」，看它给出的结论和三条带年份的证据。不满意可以再读。<br>约 15 分钟。</li>
+    <li><b>立项</b>：把结论带到立项页，回答三个问题，看它给的两版方案。你不用真的去做。<br>约 10 分钟，剩下的时间是你在想。</li>
+  </ol>
+
+  <h2>你会得到<span>不是免费试用这么简单</span></h2>
+  <div class="cards">
+    <div class="card"><b>一份属于自己的档案</b><span>几年、几十条记录，导出成 JSON 你可以带走，账号随时能删。</span></div>
+    <div class="card"><b>一个你想开工的方向</b><span>不一定对，但至少是个起点。我们会把它写成一句话给你。</span></div>
+    <div class="card"><b>直接改产品</b><span>内测群里你说的问题，我当场改。这十个人决定了它后面长什么样。</span></div>
+  </div>
+
+  <h2>关于你的数据<span>先说清楚，再邀请你</span></h2>
+  <div class="cards">
+    <div class="card"><b>照片不上传</b><span>拍摄时间在你手机上解析，原图一个字节都不会传走。</span></div>
+    <div class="card"><b>只有你能看</b><span>数据存在你自己的账号下，数据库层面按行隔离，别人拿不到。</span></div>
+    <div class="card"><b>随时能走</b><span>一键导出全部数据；删账号 24 小时内清空，不留备份。</span></div>
+  </div>
+
+  <h2>报名<span>我会在 48 小时内回你</span></h2>
+  <form id="f">
+    <div>
+      <label for="n">怎么称呼你</label>
+      <input id="n" name="n" required placeholder="随便一个名字">
+    </div>
+    <div>
+      <label for="e">联系方式</label>
+      <input id="e" name="e" required placeholder="邮箱或微信号">
+    </div>
+    <div>
+      <label for="w">一句话：你最近想做的事是什么</label>
+      <textarea id="w" name="w" placeholder="哪怕只是个模糊的念头也行"></textarea>
+    </div>
+    <button type="submit">提交报名</button>
+  </form>
+
+  <div class="out" id="out">
+    <pre id="txt"></pre>
+    <div class="hint">上面这段可以直接发给发起人，或者点<a id="mail" href="#">用邮件发送</a>。</div>
+  </div>
+
+  <div class="foot">
+    <p><b>25号底片</b> · 个人经历档案与项目孵化 · 当前为内测版本</p>
+    <p style="margin-top:6px;">现在是能用的：手机上可添加到主屏，断网也能翻档案、补记录。</p>
+  </div>
+</div>
+
+<script>
+  var form = document.getElementById('f');
+  var out = document.getElementById('out');
+  var txt = document.getElementById('txt');
+  var mail = document.getElementById('mail');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = document.getElementById('n').value.trim();
+    var c = document.getElementById('e').value.trim();
+    var w = document.getElementById('w').value.trim();
+    var body = '【25号底片内测报名】\n称呼：' + n + '\n联系方式：' + c + '\n想做的事：' + (w || '（暂未想好）') + '\n时间：' + new Date().toLocaleString('zh-CN');
+    txt.textContent = body;
+    out.classList.add('on');
+    mail.href = 'mailto:?subject=' + encodeURIComponent('25号底片内测报名 · ' + n) + '&body=' + encodeURIComponent(body);
+    out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (navigator.clipboard) navigator.clipboard.writeText(body).catch(function () {});
+  });
+</script>
+</body>
+</html>
