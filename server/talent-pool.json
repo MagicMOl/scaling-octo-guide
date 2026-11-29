@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "note": "候选人才池。模型只能从这份名单里挑，不能凭空生成人。skills 为 1–5 级。",
+  "people": [
+    { "id": "p1", "name": "林小满", "role": "高级产品经理", "dept": "产品与设计中心", "team": "产品一组", "level": "P7", "available": 60, "skills": { "需求分析": 5, "用户研究": 4, "产品规划": 5, "数据分析": 3, "商业分析": 4 } },
+    { "id": "p2", "name": "周行", "role": "产品经理", "dept": "产品与设计中心", "team": "产品一组", "level": "P6", "available": 82, "skills": { "需求分析": 4, "用户研究": 3, "数据分析": 4, "A/B 实验": 3, "SQL": 3 } },
+    { "id": "p3", "name": "陈可", "role": "产品经理", "dept": "产品与设计中心", "team": "产品二组", "level": "P5", "available": 90, "skills": { "需求分析": 3, "产品规划": 3, "项目管理": 3, "商业分析": 3 } },
+    { "id": "p4", "name": "苏芮", "role": "产品经理", "dept": "产品与设计中心", "team": "产品二组", "level": "P6", "available": 55, "skills": { "需求分析": 4, "商业分析": 5, "数据分析": 4 } },
+    { "id": "p5", "name": "唐然", "role": "交互设计师", "dept": "产品与设计中心", "team": "设计组", "level": "P6", "available": 75, "skills": { "交互设计": 5, "用户测试": 4, "原型": 4, "设计系统": 3 } },
+    { "id": "p6", "name": "叶知秋", "role": "视觉设计师", "dept": "产品与设计中心", "team": "设计组", "level": "P5", "available": 88, "skills": { "视觉设计": 5, "设计系统": 4, "用户测试": 2 } },
+    { "id": "p7", "name": "贺婷", "role": "设计负责人", "dept": "产品与设计中心", "team": "设计组", "level": "P8", "available": 45, "skills": { "交互设计": 5, "设计系统": 4, "用户测试": 5, "视觉设计": 3, "项目管理": 3 } },
+    { "id": "p8", "name": "沈亦", "role": "前端工程师", "dept": "研发中心", "team": "前端组", "level": "P6", "available": 70, "skills": { "React": 5, "TypeScript": 4, "数据可视化": 4, "性能优化": 3 } },
+    { "id": "p9", "name": "罗一鸣", "role": "前端工程师", "dept": "研发中心", "team": "前端组", "level": "P5", "available": 85, "skills": { "React": 4, "TypeScript": 4, "数据可视化": 3 } },
+    { "id": "p10", "name": "顾飞", "role": "前端负责人", "dept": "研发中心", "team": "前端组", "level": "P8", "available": 40, "skills": { "React": 5, "TypeScript": 5, "性能优化": 5, "微服务": 2 } },
+    { "id": "p11", "name": "韩东", "role": "后端工程师", "dept": "研发中心", "team": "后端组", "level": "P6", "available": 76, "skills": { "Node.js": 5, "Go": 4, "数据库设计": 4, "微服务": 4 } },
+    { "id": "p12", "name": "程予", "role": "后端工程师", "dept": "研发中心", "team": "后端组", "level": "P6", "available": 68, "skills": { "Go": 5, "微服务": 5, "数据库设计": 4, "性能优化": 3 } },
+    { "id": "p13", "name": "邵嘉", "role": "后端工程师", "dept": "研发中心", "team": "后端组", "level": "P5", "available": 92, "skills": { "Node.js": 3, "数据库设计": 3, "微服务": 3, "SQL": 3 } },
+    { "id": "p14", "name": "陆星野", "role": "算法工程师", "dept": "研发中心", "team": "算法组", "level": "P7", "available": 58, "skills": { "Python": 5, "PyTorch": 5, "推荐算法": 4, "数据挖掘": 4 } },
+    { "id": "p15", "name": "白露", "role": "算法工程师", "dept": "研发中心", "team": "算法组", "level": "P6", "available": 80, "skills": { "Python": 4, "PyTorch": 4, "数据挖掘": 4, "数据分析": 3 } },
+    { "id": "p16", "name": "蒋川", "role": "数据工程师", "dept": "研发中心", "team": "算法组", "level": "P6", "available": 72, "skills": { "SQL": 5, "数据建模": 5, "BI 报表": 4, "Python": 3 } },
+    { "id": "p17", "name": "温言", "role": "内容运营", "dept": "增长中心", "team": "品牌组", "level": "P5", "available": 86, "skills": { "内容运营": 5, "社群运营": 4 } },
+    { "id": "p18", "name": "何畅", "role": "品牌经理", "dept": "增长中心", "team": "品牌组", "level": "P6", "available": 64, "skills": { "内容运营": 4, "商业分析": 4, "项目管理": 3 } },
+    { "id": "p19", "name": "宗野", "role": "增长负责人", "dept": "增长中心", "team": "增长组", "level": "P8", "available": 50, "skills": { "广告投放": 5, "A/B 实验": 5, "数据分析": 4, "项目管理": 4 } },
+    { "id": "p20", "name": "许知", "role": "增长运营", "dept": "增长中心", "team": "增长组", "level": "P5", "available": 84, "skills": { "广告投放": 4, "社群运营": 4, "A/B 实验": 3 } },
+    { "id": "p21", "name": "方木", "role": "增长分析师", "dept": "增长中心", "team": "增长组", "level": "P6", "available": 78, "skills": { "数据分析": 5, "SQL": 4, "A/B 实验": 4, "BI 报表": 4 } },
+    { "id": "p22", "name": "邱雨", "role": "客户成功经理", "dept": "客户成功", "team": "交付组", "level": "P6", "available": 66, "skills": { "客户沟通": 5, "项目管理": 4, "解决方案": 4, "培训交付": 4 } },
+    { "id": "p23", "name": "倪好", "role": "实施顾问", "dept": "客户成功", "team": "交付组", "level": "P5", "available": 88, "skills": { "解决方案": 4, "培训交付": 5, "客户沟通": 3 } },
+    { "id": "p24", "name": "卢卡", "role": "解决方案架构师", "dept": "客户成功", "team": "交付组", "level": "P7", "available": 54, "skills": { "解决方案": 5, "商业分析": 4, "微服务": 3, "项目管理": 3 } },
+    { "id": "p25", "name": "顾清", "role": "数据分析师", "dept": "产品与设计中心", "team": "产品一组", "level": "P5", "available": 80, "skills": { "数据分析": 4, "SQL": 4, "BI 报表": 3 } },
+    { "id": "p26", "name": "江屿", "role": "项目经理", "dept": "客户成功", "team": "交付组", "level": "P6", "available": 61, "skills": { "项目管理": 5, "客户沟通": 4, "解决方案": 3 } }
+  ],
+  "extra": [
+    { "id": "x1", "name": "苏禾", "role": "测试工程师", "dept": "研发中心", "team": "质量组", "level": "P6", "available": 100, "skills": { "测试用例设计": 5, "自动化测试": 4, "兼容性测试": 5, "回归测试": 4, "用户测试": 3 } },
+    { "id": "x2", "name": "岑野", "role": "PWA 工程师", "dept": "研发中心", "team": "前端组", "level": "P6", "available": 100, "skills": { "Service Worker": 5, "离线缓存": 4, "性能优化": 4, "React": 4, "无障碍": 3 } },
+    { "id": "x3", "name": "温澜", "role": "合规顾问", "dept": "法务与合规", "team": "合规组", "level": "P7", "available": 100, "skills": { "隐私合规": 5, "数据处理": 4, "AI 内容合规": 4, "合同审查": 4 } }
+  ]
+}

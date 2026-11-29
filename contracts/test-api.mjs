@@ -73,6 +73,19 @@ await withServer({ port: 8801 }, async (base) => {
     headers: { authorization: 'Bearer fake-token' },
   });
   check('analyze 参数与登录都对才报 503', azNoKey.status === 503 && azNoKey.code === 'server_misconfigured', `${azNoKey.status} ${azNoKey.code}`, '503 server_misconfigured');
+
+  // ---------- /api/match · /api/pick ----------
+  const matchBad = await call(base, { path: '/api/match', body: { size: 4 } });
+  check('match 缺 need 先报 400', matchBad.status === 400 && matchBad.code === 'bad_request', `${matchBad.status} ${matchBad.code}`, '400 bad_request');
+
+  const pickBad = await call(base, { path: '/api/pick', body: { items: [] } });
+  check('pick 空 items 先报 400', pickBad.status === 400 && pickBad.code === 'bad_request', `${pickBad.status} ${pickBad.code}`, '400 bad_request');
+
+  const matchNoKey = await call(base, { path: '/api/match', body: { need: { what: '一个工具' }, size: 2 } });
+  check('match 参数正确才报 503', matchNoKey.status === 503 && matchNoKey.code === 'server_misconfigured', `${matchNoKey.status} ${matchNoKey.code}`, '503 server_misconfigured');
+
+  const pickNoKey = await call(base, { path: '/api/pick', body: { items: [{ key: 'm1', title: '笔记本' }] } });
+  check('pick 参数正确才报 503', pickNoKey.status === 503 && pickNoKey.code === 'server_misconfigured', `${pickNoKey.status} ${pickNoKey.code}`, '503 server_misconfigured');
 });
 
 await withServer({ port: 8802, perMin: 2, perDay: 5 }, async (base) => {

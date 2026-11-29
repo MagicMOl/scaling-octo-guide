@@ -283,3 +283,78 @@ export async function post(path, body, { idempotent = false, timeout = 25000 } =
 - 端点路径不变时，**新增字段不视为破坏**
 - 删除或改名字段，走 `/api/v2/...`
 - 响应里带 `x-api-version: 1`，前端启动时校验一次，不匹配就在控制台告警
+
+### POST /api/match（P4）
+
+组队匹配。**模型只能从候选名单里挑，不许造人。**
+
+请求：
+
+```json
+{
+  "need": { "what": "做一个面向独立开发者的记账工具", "who": "个人开发者", "when": "3 个月" },
+  "size": 4,
+  "skills": [{ "name": "React", "min": 4 }, { "name": "Node.js", "min": 3 }]
+}
+```
+
+响应：
+
+```json
+{
+  "ok": true,
+  "data": {
+    "team": [{ "id": "p1", "name": "林小满", "role": "产品", "reason": "需求分析 5" }],
+    "gaps": ["缺 QA", "缺合规"],
+    "note": "能力覆盖优先"
+  }
+}
+```
+
+服务端硬校验：
+
+| 规则 | 违反时 |
+|---|---|
+| `id` 必须在 `server/talent-pool.json` 里 | `hallucinated_person` 502 |
+| `name` 必须与 id 对应 | 同上（防张冠李戴） |
+| 人数必须等于 `size` | `bad_model_output` 502 |
+| 不能重复选同一个人 | `bad_model_output` 502 |
+| 可投入人数不足 | 400，**不浪费一次模型调用** |
+
+### POST /api/pick（P4）
+
+选型：**模型只给类别与理由，价格必须来自商品接口。**
+
+请求：
+
+```json
+{ "need": { "what": "做产品" }, "items": [{ "key": "m1", "title": "MacBook Pro 14" }] }
+```
+
+响应：
+
+```json
+{
+  "ok": true,
+  "data": {
+    "items": [{
+      "key": "m1", "title": "MacBook Pro 14", "category": "笔记本",
+      "reason": "长时间编译",
+      "quotes": [{ "vendor": "官方旗舰店", "priceCents": 1499900, "deliveryDays": 2 }],
+      "priced": true
+    }],
+    "note": "先买核心生产力工具"
+  }
+}
+```
+
+服务端硬校验：
+
+| 规则 | 违反时 |
+|---|---|
+| 模型输出里出现金额（`¥`、`元`、`万`） | `bad_model_output` 502 |
+| 漏了某个 key | `bad_model_output` 502 |
+| 编了不存在的 key | `bad_model_output` 502 |
+| 报价接口挂了 | 200，该件 `priced: false`，不阻断 |
+
+**报价源目前是 `server/prices.json` 的演示表**，上线前必须换成真实商品接口；接口签名不变：`({key,title,category}) => [{vendor,priceCents,deliveryDays}]`。

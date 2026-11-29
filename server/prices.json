@@ -1,0 +1,11 @@
+{
+  "note": "演示用报价表。上线前必须换成真实商品接口（京东/淘宝开放平台或自建价库），模型永远不负责报价。",
+  "items": [
+    { "match": ["笔记本", "MacBook", "mac"], "vendor": "官方旗舰店", "priceCents": 1499900, "deliveryDays": 2 },
+    { "match": ["笔记本", "MacBook", "mac"], "vendor": "授权经销商", "priceCents": 1449900, "deliveryDays": 5 },
+    { "match": ["显示器"], "vendor": "官方旗舰店", "priceCents": 329900, "deliveryDays": 3 },
+    { "match": ["耳机", "降噪"], "vendor": "官方旗舰店", "priceCents": 189900, "deliveryDays": 1 },
+    { "match": ["键盘"], "vendor": "第三方", "priceCents": 69900, "deliveryDays": 4 },
+    { "match": ["云", "服务器", "托管"], "vendor": "云厂商", "priceCents": 6000, "deliveryDays": 0 }
+  ]
+}

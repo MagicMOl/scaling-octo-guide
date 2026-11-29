@@ -6,6 +6,9 @@ import {
 } from './core.mjs';
 import { pickStore } from './stores.mjs';
 import { runAnalyze, checkBlocks } from './analyze.mjs';
+import { runMatch, checkRequest as checkMatchRequest } from './match.mjs';
+import { runPick, checkRequest as checkPickRequest } from './pick.mjs';
+import { demoPriceProvider } from './prices.mjs';
 import * as db from './db.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
@@ -65,8 +68,11 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const isAnalyze = url.pathname === '/api/analyze';
-  if (url.pathname !== '/api/chat' && !isAnalyze) {
+  const route = url.pathname;
+  const isAnalyze = route === '/api/analyze';
+  const isMatch = route === '/api/match';
+  const isPick = route === '/api/pick';
+  if (route !== '/api/chat' && !isAnalyze && !isMatch && !isPick) {
     send(res, 404, { error: { code: 'not_found', message: '没有这个接口。' } }, cors);
     return;
   }
@@ -142,6 +148,34 @@ const server = http.createServer(async (req, res) => {
       persisted: r.persisted,
       ...(r.persist_error ? { persist_error: r.persist_error } : {}),
     }, { ...cors, 'x-ratelimit-remaining': String(limit.remaining ?? '') });
+    return;
+  }
+
+  // ---------- /api/match · /api/pick ----------
+  // 同样在 parseChatInput 之前分流：请求体不是 system/user
+  if (isMatch || isPick) {
+    const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const run = isMatch ? runMatch : runPick;
+    const deps = {
+      callModel: (input) => callUpstream({ input, apiKey: API_KEY, baseUrl: BASE_URL }),
+      priceProvider: demoPriceProvider,
+    };
+    // 用模块自己的校验函数先挡参数错误，再报配置问题
+    const precheck = isMatch ? checkMatchRequest(parsedBody) : checkPickRequest(parsedBody);
+    if (precheck.error) {
+      send(res, 400, { ok: false, error: precheck.error }, cors);
+      return;
+    }
+    if (!API_KEY) {
+      send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);
+      return;
+    }
+    const r = await run({ body: parsedBody, deps });
+    if (r.error) {
+      send(res, r.status, { ok: false, error: r.error, usage: r.usage || null }, cors);
+      return;
+    }
+    send(res, 200, { ok: true, data: r.data, usage: r.usage || null }, { ...cors, 'x-ratelimit-remaining': String(limit.remaining ?? '') });
     return;
   }
 
