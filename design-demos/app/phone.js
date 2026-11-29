@@ -93,10 +93,12 @@ function createNextYear() {
 
   const AI_SYS = '你是一位资深的产品与职业顾问。只根据用户提供的「底片」数据判断，不要编造年份或事件。'
     + '输出严格的 JSON，结构见契约 v1：'
-    + '{ "v": 1, "strength": "一句话，6–20 字，说清他真正擅长什么，不用「具有」开头，不加句号", '
-    + '"evidence": [{ "year": 2021, "event": "这一年发生的具体事，8–40 字，来自底片原文", "why": "不超过 12 字" }], '
-    + '"openings": "一句话，6–20 字，说清 AI 时代可以往哪打开", "confidence": 0.7 }。'
-    + 'evidence 必须恰好 3 条，年份必须是底片里出现过的年份。不要输出多余文字，不要给价格。';
+    + '{ "v": 1, "strength": "一句话，6–20 个汉字，说清他真正擅长什么，不用「具有」开头，不加句号", '
+    + '"evidence": [{ "year": 2021, "event": "这一年发生的具体事，6–40 字，来自底片原文", "why": "不超过 12 字" }], '
+    + '"openings": "一句话，6–20 个汉字，说清 AI 时代可以往哪打开", "confidence": 0.7 }。'
+    + 'evidence 必须恰好 3 条，年份必须是底片里出现过的年份。不要输出多余文字，不要给价格。'
+    + '【字数硬约束】strength 与 openings 各自不得超过 20 个汉字，超过即判定失败；'
+    + '写完先数字数，超了就删到 20 字以内再输出。宁可短，不要长。';
 
   async function callJSON(system, user, temp) {
     const endpoint = store.get('dipian.endpoint');

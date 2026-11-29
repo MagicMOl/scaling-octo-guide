@@ -58,7 +58,11 @@ async function callModel(c) {
     if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + text.slice(0, 120));
     let payload;
     try { payload = JSON.parse(text); } catch { payload = { text }; }
-    const raw = payload.text || payload.content || payload.reply || text;
+    // BFF 会包一层：{ data, usage, model }；直连模型则是 { choices: [...] } 走下面的 text 分支
+    const inner = payload && typeof payload === 'object' && payload.data && typeof payload.data === 'object'
+      ? payload.data
+      : payload;
+    const raw = inner.text || inner.content || inner.reply || (typeof inner === 'string' ? inner : JSON.stringify(inner));
     return { data: parseJSON(raw), ms: Date.now() - t0 };
   } finally {
     clearTimeout(timer);

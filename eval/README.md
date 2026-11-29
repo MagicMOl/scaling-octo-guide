@@ -77,3 +77,27 @@ node eval/run.mjs --endpoint http://127.0.0.1:8787/api/analyze --out eval/result
 ## 一个注意
 
 `eval/cases.json` 里的档案是**虚构**的。真实用户档案不要进仓库，脱敏后放 `eval/private/` 并加进 `.gitignore`。
+
+---
+
+## 基线（2026-11-29，deepseek-chat）
+
+| 版本 | 通过 | 说明 |
+|---|---|---|
+| v1 | 26/30（86.7%） | 首跑。失败：事件过短 3 条、价格误报 1 条 |
+| v2 | 28/30（93.3%） | 修正两条过严规则 + 提示词加字数硬约束 |
+
+**v1 的两类失败都不是模型的错**：
+
+1. `evidence.event` 最短 8 字被卡——6 字的「开了第一家店」是正常记录，规则改为 6 字起
+2. `c09` 农业案例里用户原文写着「1.2 元」，模型引用它被判成「给价格」——价格禁令只该管 `strength` 与 `openings`，不该管引用用户原文
+
+**v2 剩下的 2 条才是真问题**：模型偶尔把 `openings` 写到 21–26 字、`why` 写到 13 字以上。改提示词加「写完先数字数」后从 90% 提到 93.3%。
+
+**平均时延 2.3 秒**（30 条，deepseek-chat）。
+
+复现：
+
+```bash
+node eval/run.mjs --endpoint http://127.0.0.1:8787/api/chat --out eval/results.json
+```

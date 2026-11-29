@@ -1,0 +1,233 @@
+{
+  "mode": "live",
+  "endpoint": "http://127.0.0.1:8798/api/chat",
+  "total": 30,
+  "passed": 26,
+  "rate": 0.867,
+  "rules": {
+    "evidence[2].event": 2,
+    "$": 1,
+    "evidence[1].event": 1
+  },
+  "rows": [
+    {
+      "case": "c01",
+      "title": "文案，11 年 4 格",
+      "pass": true,
+      "ms": 2764,
+      "fails": []
+    },
+    {
+      "case": "c02",
+      "title": "后端，8 年 3 格",
+      "pass": true,
+      "ms": 1901,
+      "fails": []
+    },
+    {
+      "case": "c03",
+      "title": "设计，5 年 3 格",
+      "pass": true,
+      "ms": 4460,
+      "fails": []
+    },
+    {
+      "case": "c04",
+      "title": "运营，3 年 2 格",
+      "pass": true,
+      "ms": 2513,
+      "fails": []
+    },
+    {
+      "case": "c05",
+      "title": "教师，6 年 3 格",
+      "pass": true,
+      "ms": 2482,
+      "fails": []
+    },
+    {
+      "case": "c06",
+      "title": "医生，9 年 3 格",
+      "pass": true,
+      "ms": 2422,
+      "fails": []
+    },
+    {
+      "case": "c07",
+      "title": "制造业，12 年 3 格",
+      "pass": true,
+      "ms": 6537,
+      "fails": []
+    },
+    {
+      "case": "c08",
+      "title": "餐饮，7 年 2 格",
+      "pass": false,
+      "ms": 2324,
+      "fails": [
+        "evidence[2].event: 长度需在 8 到 40 字之间，现在 6 字"
+      ]
+    },
+    {
+      "case": "c09",
+      "title": "农业，20 年 2 格",
+      "pass": false,
+      "ms": 2161,
+      "fails": [
+        "$: 结论中不允许出现价格"
+      ]
+    },
+    {
+      "case": "c10",
+      "title": "产品经理，10 年 5 格",
+      "pass": true,
+      "ms": 1894,
+      "fails": []
+    },
+    {
+      "case": "c11",
+      "title": "空记录年",
+      "pass": true,
+      "ms": 2926,
+      "fails": []
+    },
+    {
+      "case": "c12",
+      "title": "跨行三次",
+      "pass": true,
+      "ms": 2895,
+      "fails": []
+    },
+    {
+      "case": "c13",
+      "title": "单年档案",
+      "pass": true,
+      "ms": 2400,
+      "fails": []
+    },
+    {
+      "case": "c14",
+      "title": "应届生，两年",
+      "pass": true,
+      "ms": 2229,
+      "fails": []
+    },
+    {
+      "case": "c15",
+      "title": "连续 25 年",
+      "pass": false,
+      "ms": 2543,
+      "fails": [
+        "evidence[2].event: 长度需在 8 到 40 字之间，现在 6 字"
+      ]
+    },
+    {
+      "case": "c16",
+      "title": "超长一句话",
+      "pass": true,
+      "ms": 2534,
+      "fails": []
+    },
+    {
+      "case": "c17",
+      "title": "中英混合",
+      "pass": false,
+      "ms": 2077,
+      "fails": [
+        "evidence[1].event: 长度需在 8 到 40 字之间，现在 7 字"
+      ]
+    },
+    {
+      "case": "c18",
+      "title": "全部同一行业",
+      "pass": true,
+      "ms": 2823,
+      "fails": []
+    },
+    {
+      "case": "c19",
+      "title": "自由职业",
+      "pass": true,
+      "ms": 1706,
+      "fails": []
+    },
+    {
+      "case": "c20",
+      "title": "公务员转行",
+      "pass": true,
+      "ms": 1608,
+      "fails": []
+    },
+    {
+      "case": "c21",
+      "title": "销售，6 年",
+      "pass": true,
+      "ms": 4022,
+      "fails": []
+    },
+    {
+      "case": "c22",
+      "title": "律师，10 年",
+      "pass": true,
+      "ms": 2629,
+      "fails": []
+    },
+    {
+      "case": "c23",
+      "title": "建筑师，9 年",
+      "pass": true,
+      "ms": 1725,
+      "fails": []
+    },
+    {
+      "case": "c24",
+      "title": "护士，8 年",
+      "pass": true,
+      "ms": 1466,
+      "fails": []
+    },
+    {
+      "case": "c25",
+      "title": "程序员，15 年",
+      "pass": true,
+      "ms": 1181,
+      "fails": []
+    },
+    {
+      "case": "c26",
+      "title": "主播，4 年",
+      "pass": true,
+      "ms": 988,
+      "fails": []
+    },
+    {
+      "case": "c27",
+      "title": "HR，7 年",
+      "pass": true,
+      "ms": 847,
+      "fails": []
+    },
+    {
+      "case": "c28",
+      "title": "摄影，6 年",
+      "pass": true,
+      "ms": 981,
+      "fails": []
+    },
+    {
+      "case": "c29",
+      "title": "物流，11 年",
+      "pass": true,
+      "ms": 1620,
+      "fails": []
+    },
+    {
+      "case": "c30",
+      "title": "学生，3 年",
+      "pass": true,
+      "ms": 1151,
+      "fails": []
+    }
+  ],
+  "at": "2026-11-29T02:51:40.820Z"
+}

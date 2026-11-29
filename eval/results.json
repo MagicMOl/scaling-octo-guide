@@ -1,0 +1,230 @@
+{
+  "mode": "live",
+  "endpoint": "http://127.0.0.1:8798/api/chat",
+  "total": 30,
+  "passed": 28,
+  "rate": 0.933,
+  "rules": {
+    "evidence[1].why": 1,
+    "evidence[2].why": 1,
+    "openings": 1
+  },
+  "rows": [
+    {
+      "case": "c01",
+      "title": "文案，11 年 4 格",
+      "pass": true,
+      "ms": 1973,
+      "fails": []
+    },
+    {
+      "case": "c02",
+      "title": "后端，8 年 3 格",
+      "pass": false,
+      "ms": 1969,
+      "fails": [
+        "evidence[1].why: 不超过 12 字",
+        "evidence[2].why: 不超过 12 字"
+      ]
+    },
+    {
+      "case": "c03",
+      "title": "设计，5 年 3 格",
+      "pass": true,
+      "ms": 2081,
+      "fails": []
+    },
+    {
+      "case": "c04",
+      "title": "运营，3 年 2 格",
+      "pass": true,
+      "ms": 1883,
+      "fails": []
+    },
+    {
+      "case": "c05",
+      "title": "教师，6 年 3 格",
+      "pass": true,
+      "ms": 919,
+      "fails": []
+    },
+    {
+      "case": "c06",
+      "title": "医生，9 年 3 格",
+      "pass": true,
+      "ms": 1213,
+      "fails": []
+    },
+    {
+      "case": "c07",
+      "title": "制造业，12 年 3 格",
+      "pass": false,
+      "ms": 1261,
+      "fails": [
+        "openings: 长度需在 6 到 20 字之间，现在 26 字"
+      ]
+    },
+    {
+      "case": "c08",
+      "title": "餐饮，7 年 2 格",
+      "pass": true,
+      "ms": 754,
+      "fails": []
+    },
+    {
+      "case": "c09",
+      "title": "农业，20 年 2 格",
+      "pass": true,
+      "ms": 948,
+      "fails": []
+    },
+    {
+      "case": "c10",
+      "title": "产品经理，10 年 5 格",
+      "pass": true,
+      "ms": 1243,
+      "fails": []
+    },
+    {
+      "case": "c11",
+      "title": "空记录年",
+      "pass": true,
+      "ms": 821,
+      "fails": []
+    },
+    {
+      "case": "c12",
+      "title": "跨行三次",
+      "pass": true,
+      "ms": 981,
+      "fails": []
+    },
+    {
+      "case": "c13",
+      "title": "单年档案",
+      "pass": true,
+      "ms": 1342,
+      "fails": []
+    },
+    {
+      "case": "c14",
+      "title": "应届生，两年",
+      "pass": true,
+      "ms": 1007,
+      "fails": []
+    },
+    {
+      "case": "c15",
+      "title": "连续 25 年",
+      "pass": true,
+      "ms": 874,
+      "fails": []
+    },
+    {
+      "case": "c16",
+      "title": "超长一句话",
+      "pass": true,
+      "ms": 1171,
+      "fails": []
+    },
+    {
+      "case": "c17",
+      "title": "中英混合",
+      "pass": true,
+      "ms": 1112,
+      "fails": []
+    },
+    {
+      "case": "c18",
+      "title": "全部同一行业",
+      "pass": true,
+      "ms": 910,
+      "fails": []
+    },
+    {
+      "case": "c19",
+      "title": "自由职业",
+      "pass": true,
+      "ms": 1111,
+      "fails": []
+    },
+    {
+      "case": "c20",
+      "title": "公务员转行",
+      "pass": true,
+      "ms": 1459,
+      "fails": []
+    },
+    {
+      "case": "c21",
+      "title": "销售，6 年",
+      "pass": true,
+      "ms": 1228,
+      "fails": []
+    },
+    {
+      "case": "c22",
+      "title": "律师，10 年",
+      "pass": true,
+      "ms": 803,
+      "fails": []
+    },
+    {
+      "case": "c23",
+      "title": "建筑师，9 年",
+      "pass": true,
+      "ms": 1059,
+      "fails": []
+    },
+    {
+      "case": "c24",
+      "title": "护士，8 年",
+      "pass": true,
+      "ms": 1295,
+      "fails": []
+    },
+    {
+      "case": "c25",
+      "title": "程序员，15 年",
+      "pass": true,
+      "ms": 775,
+      "fails": []
+    },
+    {
+      "case": "c26",
+      "title": "主播，4 年",
+      "pass": true,
+      "ms": 891,
+      "fails": []
+    },
+    {
+      "case": "c27",
+      "title": "HR，7 年",
+      "pass": true,
+      "ms": 847,
+      "fails": []
+    },
+    {
+      "case": "c28",
+      "title": "摄影，6 年",
+      "pass": true,
+      "ms": 1344,
+      "fails": []
+    },
+    {
+      "case": "c29",
+      "title": "物流，11 年",
+      "pass": true,
+      "ms": 1607,
+      "fails": []
+    },
+    {
+      "case": "c30",
+      "title": "学生，3 年",
+      "pass": true,
+      "ms": 1361,
+      "fails": []
+    }
+  ],
+  "at": "2026-11-29T02:55:08.130Z"
+}

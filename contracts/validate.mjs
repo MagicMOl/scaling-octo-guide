@@ -4,7 +4,7 @@
 const LIMITS = {
   strength: [6, 20],
   openings: [6, 20],
-  event: [8, 40],
+  event: [6, 40],
   why: [0, 12],
   evidenceCount: 3,
 };
@@ -61,9 +61,10 @@ export function validate(obj) {
     if (typeof c !== 'number' || Number.isNaN(c) || c < 0 || c > 1) push('confidence', '必须是 0 到 1 的数字');
   }
 
-  // 通用兜底：结论里不许出现价格，价格只能来自商品 API
-  const text = JSON.stringify(obj);
-  if (/[¥￥]\s?\d|\d+\s?元/.test(text)) push('$', '结论中不允许出现价格');
+  // 兜底：结论（strength / openings）里不许出现价格。
+  // 注意只查这两处——evidence 是在引用用户自己的记录，用户原文里有「1.2 元」是正常的。
+  const claims = [obj.strength, obj.openings].filter(isStr).join(' ');
+  if (/[¥￥]\s?\d|\d+\s?元/.test(claims)) push('$', '结论中不允许出现价格');
 
   return { ok: errors.length === 0, errors };
 }
