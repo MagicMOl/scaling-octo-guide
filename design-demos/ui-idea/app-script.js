@@ -1,5 +1,6 @@
 (function () {
   var store = window.RL_IDEA_STORE;
+  var api = window.RL_IDEA_API;
   var views = {
     list: document.getElementById('view-list'),
     detail: document.getElementById('view-detail'),
@@ -7,10 +8,11 @@
     ctx: document.getElementById('view-ctx'),
   };
   var current = null;
+  var phoneEl = document.getElementById('phone');
 
   function show(name) {
     Object.keys(views).forEach(function (k) { views[k].classList.toggle('on', k === name); });
-    phone.classList.toggle('detail-mode', name === 'detail');
+    phoneEl.classList.toggle('detail-mode', name === 'detail');
   }
 
   function esc(s) {
@@ -30,7 +32,7 @@
     return Math.floor(d / 30) + ' 个月前';
   }
 
-  // ---------- 列表渲染 ----------
+  // ---------- 列表 ----------
   function renderList(items) {
     var box = document.getElementById('ideaList');
     if (!items.length) {
@@ -38,16 +40,17 @@
     } else {
       box.innerHTML = items.map(function (it) {
         var dot = it.status === 'worth' ? 'worth' : '';
+        var note = it.status === 'pending' ? '' : (it.analysis && it.analysis.demo ? ' · 演示' : '');
         return '<div class="idea" data-id="' + it.id + '">'
           + '<div class="txt">' + esc(it.text) + '</div>'
-          + '<div class="meta"><i class="dot ' + dot + '"></i>' + ago(it.createdAt) + ' · ' + statusLabel(it.status) + '</div>'
+          + '<div class="meta"><i class="dot ' + dot + '"></i>' + ago(it.createdAt) + ' · ' + statusLabel(it.status) + note + '</div>'
           + '</div>';
       }).join('');
     }
     var pending = items.filter(function (x) { return x.status === 'pending'; }).length;
     var worth = items.filter(function (x) { return x.status === 'worth'; }).length;
     var park = items.filter(function (x) { return x.status === 'maybe'; }).length;
-    document.querySelector('.sub').textContent = pending + ' 条待判断 · 想法只存在这台手机';
+    document.querySelector('#view-list .sub').textContent = pending + ' 条待判断 · 想法只存在这台手机';
     var chips = document.querySelectorAll('.chip');
     if (chips[0]) chips[0].textContent = '待判断 ' + pending;
     if (chips[1]) chips[1].textContent = '值得做 ' + worth;
@@ -59,22 +62,56 @@
   }
 
   // ---------- 详情 ----------
-  function openDetail(item) {
+  var VERDICT_TEXT = {
+    worth: ['值得做', '人群与痛点都具体，可以做'],
+    maybe: ['放一放', '痛点真实，但差异还没说清'],
+    not_worth: ['不值得', '红海无差异，或无法验证'],
+    pending: ['待判断', '点「现在就判断」看结论'],
+  };
+
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = v == null ? '' : String(v);
+  }
+
+  function renderDetail(item) {
     current = item;
-    document.getElementById('idea-title').textContent = item.text;
-    var v = document.getElementById('vText');
-    var h = document.getElementById('vHead');
-    var card = document.getElementById('verdictCard');
-    var map = {
-      worth: ['值得做', '人群与痛点都具体，可以做'],
-      maybe: ['放一放', '痛点真实，但差异还没说清'],
-      not_worth: ['不值得', '红海无差异，或无法验证'],
-      pending: ['待判断', '点「现在就判断」看结论'],
-    };
-    var m = map[item.status] || map.pending;
-    v.textContent = m[0];
-    h.textContent = m[1];
-    card.classList.toggle('maybe', item.status !== 'worth');
+    var a = item.analysis && item.analysis.verdict ? item.analysis : null;
+    var status = a ? api.statusOf(a.verdict) : 'pending';
+    var pair = VERDICT_TEXT[status] || VERDICT_TEXT.pending;
+
+    setText('idea-title', item.text);
+    setText('vText', pair[0]);
+    setText('vHead', (a && a.headline) || pair[1]);
+    document.getElementById('verdictCard').classList.toggle('maybe', status !== 'worth');
+
+    if (a) {
+      setText('dValue', a.valuePoint);
+      setText('sNeed', a.scores && a.scores.need);
+      setText('sDiff', a.scores && a.scores.diff);
+      setText('sDoable', a.scores && a.scores.doable);
+      setText('dMissing', a.missing);
+      setText('dNext', a.nextStep);
+
+      var evid = document.getElementById('dEvid');
+      evid.innerHTML = (a.evidence || []).map(function (e, i) {
+        return '<div><i>' + (i + 1) + '</i><span>' + esc(e.text) + '</span></div>';
+      }).join('');
+
+      var killWrap = document.getElementById('dKillWrap');
+      if (a.killReason) {
+        killWrap.style.display = '';
+        setText('dKill', a.killReason);
+      } else {
+        killWrap.style.display = 'none';
+      }
+    } else {
+      setText('dValue', '还没有判断。点「现在就判断」，几秒后出结论。');
+      setText('sNeed', '–'); setText('sDiff', '–'); setText('sDoable', '–');
+      setText('dMissing', '–'); setText('dNext', '–');
+      document.getElementById('dEvid').innerHTML = '<div><i>1</i><span>判断后这里会列出依据</span></div>';
+      document.getElementById('dKillWrap').style.display = 'none';
+    }
     show('detail');
   }
 
@@ -82,7 +119,7 @@
   document.getElementById('ideaList').addEventListener('click', function (e) {
     var card = e.target.closest('.idea');
     if (!card || !card.dataset.id) return;
-    store.getIdea(card.dataset.id).then(function (it) { if (it) openDetail(it); });
+    store.getIdea(card.dataset.id).then(function (it) { if (it) renderDetail(it); });
   });
   document.getElementById('backBtn').onclick = function () { show('list'); };
   document.getElementById('backBtn2').onclick = function () { show('list'); };
@@ -100,7 +137,7 @@
   });
 
   // 落点动效
-  function playDrop(cb) {
+  function playDrop(minMs) {
     var dots = document.getElementById('dots');
     var ring = document.getElementById('ring');
     var analyzing = document.getElementById('analyzing');
@@ -114,39 +151,53 @@
       d.style.left = 'calc(50% + ' + Math.cos(a) * r + 'px)';
       d.style.top = 'calc(46% + ' + Math.sin(a) * r + 'px)';
       dots.appendChild(d);
-      (function (el, delay) {
+      (function (el, delay, ang, radius) {
         el.animate(
           [
             { opacity: 0, transform: 'scale(.6)' },
             { opacity: 1, transform: 'scale(1)', offset: .25 },
-            { opacity: 0, transform: 'translate(' + (-Math.cos(a) * r) + 'px,' + (-Math.sin(a) * r) + 'px) scale(.4)' }
+            { opacity: 0, transform: 'translate(' + (-Math.cos(ang) * radius) + 'px,' + (-Math.sin(ang) * radius) + 'px) scale(.4)' }
           ],
           { duration: 620, delay: delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
         );
-      })(d, i * 22);
+      })(d, i * 22, a, r);
     }
     ring.classList.add('on');
-    setTimeout(function () {
-      dots.classList.remove('on');
-      ring.classList.remove('on');
-      analyzing.classList.remove('on');
-      cb();
-    }, 1050);
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        dots.classList.remove('on');
+        ring.classList.remove('on');
+        analyzing.classList.remove('on');
+        resolve();
+        // 实际等待时间由调用方控制，这里只保证最短 1050ms
+      }, Math.max(1050, minMs || 0));
+    });
   }
 
-  // 保存并判断：真实存储 + 演示结论
+  // 保存并判断：真实调接口，失败则保留待判断并演示
   document.getElementById('saveAndJudge').onclick = function () {
     var text = document.getElementById('composerText').value.trim();
     if (!text) return;
     composer.classList.remove('on');
     document.getElementById('composerText').value = '';
+
     store.addIdea({ text: text }).then(function (item) {
-      playDrop(function () {
-        // 原型里先用演示结论；接真实接口时换成 /api/idea/analyze 的返回
-        var demo = item.text.indexOf('老人') >= 0 ? 'worth' : 'maybe';
-        store.setStatus(item.id, demo, { v: 1, demo: true }).then(function (updated) {
+      var anim = playDrop(1050);
+      var call = api.analyze(text, loadCtx());
+      Promise.all([call, anim]).then(function (out) {
+        var res = out[0];
+        if (res.ok && res.data && res.data.verdict) {
+          return store.setStatus(item.id, api.statusOf(res.data.verdict), res.data)
+            .then(function (upd) { refresh(); renderDetail(upd); });
+        }
+        // 失败：保留待判断，给一次演示结果，并在标题里说明
+        var demo = /老人/.test(text)
+          ? { v: 1, verdict: 'worth', headline: '演示结论：人群具体，差异待验证', valuePoint: '演示用结论', scores: { need: 4, diff: 2, doable: 3 }, evidence: [{ type: 'user', text: text }], missing: '一个真实用户', nextStep: '本周找 2 个人试一次', demo: true }
+          : { v: 1, verdict: 'maybe', headline: '演示结论：信息不足，先补一句给谁用', valuePoint: '演示用结论', scores: { need: 3, diff: 2, doable: 3 }, evidence: [{ type: 'user', text: text }], missing: '具体人群', nextStep: '3 天内写下 3 个具体使用者', demo: true };
+        return store.setStatus(item.id, api.statusOf(demo.verdict), demo).then(function (upd) {
           refresh();
-          openDetail(updated);
+          renderDetail(upd);
+          toast('接口没通（' + (res.error && res.error.code) + '），这次先用演示结论');
         });
       });
     });
@@ -182,6 +233,17 @@
       ).onfinish = function () { refresh().then(function () { show('list'); }); };
     });
   };
+
+  // ---------- 轻提示 ----------
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 3200);
+  }
 
   // ---------- 背景卡 ----------
   var CTX_KEY = 'zuoguo.ctx.v1';
@@ -233,7 +295,6 @@
     el.onclick = function () { el.classList.toggle('on'); };
   });
 
-  // 导出
   document.getElementById('exportBtn').onclick = function () {
     store.exportAll().then(function (dump) {
       var blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
@@ -249,7 +310,6 @@
     });
   };
 
-  // 删除（二段确认）
   var delArmed = false;
   document.getElementById('delBtn').onclick = function () {
     var b = document.getElementById('delBtn');
