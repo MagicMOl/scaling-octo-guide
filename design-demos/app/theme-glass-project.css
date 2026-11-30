@@ -1,0 +1,347 @@
+/* ============================================================
+   立项页（screen.project1）按设计稿还原
+   规格：步骤条 354×40 @77；概览卡 354×118 @129；需求卡 354×145 @259；
+        方案两版 171×124；评审卡 354×192 @586。
+   只在 [data-name="project"] 作用域内生效。
+   ============================================================ */
+
+.scr[data-name="project"] .proj {
+  padding: 0 24px;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scr[data-name="project"] .proj::-webkit-scrollbar { width: 0; }
+
+/* ---------- 步骤条：玻璃药丸 ---------- */
+.scr[data-name="project"] .steps {
+  margin-top: 20px;
+  height: 40px;
+  padding: 4px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--g-card);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.scr[data-name="project"] .steps span {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--g-sec);
+}
+.scr[data-name="project"] .steps span.on,
+.scr[data-name="project"] .steps span.active {
+  background: var(--g-dark);
+  color: #f4f5f6;
+  font-weight: 600;
+}
+
+/* ---------- 页面标题（变成流程小字） ---------- */
+.scr[data-name="project"] .h1 {
+  margin: 18px 0 0 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em;
+  color: var(--g-ter) !important;
+  font-family: inherit !important;
+}
+
+/* ---------- 概览卡：来自底片的结论 ---------- */
+.scr[data-name="project"] .fromfilm {
+  margin-top: 8px;
+  padding: 14px !important;
+  background: var(--g-card) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: var(--g-shadow) !important;
+  position: relative;
+}
+.scr[data-name="project"] .fromfilm b {
+  display: block;
+  font-size: 18px !important;
+  font-weight: 700;
+  color: var(--g-ink) !important;
+  letter-spacing: -.01em;
+}
+.scr[data-name="project"] .fromfilm p {
+  margin-top: 6px !important;
+  font-size: 12px !important;
+  line-height: 1.6;
+  color: var(--g-sec) !important;
+  max-height: 36px;
+  overflow: hidden;
+}
+.scr[data-name="project"] .fromfilm button[data-fill] {
+  margin-top: 10px;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 13px;
+  background: rgba(46, 49, 52, .12);
+  color: var(--g-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- 需求卡 ---------- */
+.scr[data-name="project"] .pblock {
+  margin-top: 12px !important;
+  padding: 14px !important;
+  background: var(--g-card) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: var(--g-shadow) !important;
+}
+.scr[data-name="project"] .pblock.framefilm { background: var(--g-card) !important; }
+.scr[data-name="project"] .pblock.framefilm::before,
+.scr[data-name="project"] .pblock.framefilm::after { display: none !important; }
+
+.scr[data-name="project"] .fnum {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: rgba(46, 49, 52, .12);
+  color: var(--g-ink) !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: .02em;
+  margin-bottom: 8px;
+}
+.scr[data-name="project"] .lb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  margin-bottom: 8px;
+  font-family: inherit !important;
+}
+.scr[data-name="project"] .genbtn {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--g-dark);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scr[data-name="project"] .req { display: grid; gap: 8px; }
+.scr[data-name="project"] .req .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.scr[data-name="project"] .req .row span {
+  font-size: 12px;
+  color: var(--g-sec) !important;
+  width: auto !important;
+  min-width: 62px;
+}
+.scr[data-name="project"] .req .row input.rq {
+  flex: 1;
+  text-align: right;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  color: var(--g-ink) !important;
+  padding: 0 !important;
+  outline: none;
+}
+.scr[data-name="project"] .req .row input.rq::placeholder { color: var(--g-ter); font-weight: 400; }
+
+/* ---------- 方案两版 ---------- */
+.scr[data-name="project"] .sol {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.scr[data-name="project"] .card2 {
+  position: relative;
+  padding: 14px !important;
+  min-height: 124px;
+  border-radius: 20px !important;
+  background: var(--g-card-strong) !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  display: flex;
+  flex-direction: column;
+}
+.scr[data-name="project"] .card2 .t {
+  font-size: 14px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  line-height: 1.4;
+}
+.scr[data-name="project"] .card2 .d {
+  margin-top: 8px;
+  font-size: 11px !important;
+  line-height: 1.6;
+  color: var(--g-sec) !important;
+}
+.scr[data-name="project"] .card2 .pm {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 11px !important;
+  color: var(--g-ter) !important;
+}
+.scr[data-name="project"] .card2.rec {
+  background: var(--g-dark) !important;
+  box-shadow: 0 14px 30px rgba(46, 49, 52, .28) !important;
+}
+.scr[data-name="project"] .card2.rec .t { color: #fff !important; }
+.scr[data-name="project"] .card2.rec .d { color: rgba(255, 255, 255, .72) !important; }
+.scr[data-name="project"] .card2.rec .pm { color: rgba(255, 255, 255, .55) !important; }
+.scr[data-name="project"] .card2.rec .tag {
+  position: absolute; right: 12px; top: 12px;
+  height: 20px; padding: 0 8px; border-radius: 10px;
+  background: rgba(255, 255, 255, .18) !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  display: flex; align-items: center;
+  letter-spacing: .04em;
+}
+
+/* ---------- 评审卡 ---------- */
+.scr[data-name="project"] .review {
+  display: flex !important;
+  gap: 12px !important;
+  margin: 0 0 10px !important;
+  justify-content: flex-start;
+  order: 2;
+}
+.scr[data-name="project"] .review div {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 12px;
+}
+.scr[data-name="project"] .review b {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--g-sec) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="project"] .review span { font-size: 12px; color: var(--g-sec) !important; }
+
+.scr[data-name="project"] .rev2 { display: grid; gap: 8px; margin-top: 10px; }
+.scr[data-name="project"] .rev2 div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px !important;
+  line-height: 1.5;
+  color: var(--g-sec) !important;
+}
+.scr[data-name="project"] .rev2 div > span {
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--g-dark);
+  color: #fff !important;
+  font-size: 10px !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- 主按钮 ---------- */
+.scr[data-name="project"] .allin {
+  margin: 16px 0 104px !important;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--g-dark);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: 0 12px 28px rgba(46, 49, 52, .24);
+}
+
+/* 旧纸感装饰全部关掉 */
+.scr[data-name="project"] .pblock::before,
+.scr[data-name="project"] .pblock::after { display: none !important; }
+
+/* ---------- 立项页修正 ---------- */
+/* 步骤条：第一项（立项）为当前步 */
+.scr[data-name="project"] .steps span:first-child {
+  background: var(--g-dark);
+  color: #f4f5f6 !important;
+  font-weight: 600;
+}
+.scr[data-name="project"] .steps span:first-child::before,
+.scr[data-name="project"] .steps span:first-child::after { display: none !important; }
+
+/* 页面标题与卡片重复，隐藏（设计稿里流程小字在概览卡内） */
+.scr[data-name="project"] .h1 { display: none !important; }
+
+/* 概览卡隐藏时，第一张卡片上移 */
+.scr[data-name="project"] .fromfilm[style*="none"] + .pblock,
+.scr[data-name="project"] .pblock.framefilm { margin-top: 14px !important; }
+
+/* ---------- 立项页细修 ---------- */
+.scr[data-name="project"] .steps span { padding: 0 10px !important; font-size: 11.5px !important; }
+.scr[data-name="project"] .steps { gap: 2px !important; justify-content: space-between; }
+.scr[data-name="project"] .rev2 div > span {
+  min-width: 40px !important;
+  justify-content: center;
+  padding: 0 8px !important;
+  font-size: 10px !important;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.scr[data-name="project"] .proj { padding-bottom: 92px !important; }
+.scr[data-name="project"] .allin { margin-bottom: 12px !important; }
+.scr[data-name="project"] .review {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+/* ---------- 评审卡：标题与评分同一行（按设计稿） ---------- */
+.scr[data-name="project"] .pblock:has(.review) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+}
+.scr[data-name="project"] .pblock:has(.review) .lb {
+  grid-column: 1;
+  margin-bottom: 0;
+}
+.scr[data-name="project"] .pblock:has(.review) .review {
+  grid-column: 2;
+  justify-self: end;
+  justify-content: flex-end;
+  margin: 0 !important;
+  gap: 8px !important;
+}
+.scr[data-name="project"] .pblock:has(.review) .tiny,
+.scr[data-name="project"] .pblock:has(.review) .rev2 {
+  grid-column: 1 / -1;
+}
+.scr[data-name="project"] .pblock:has(.review) .tiny { margin-top: 10px !important; }
+
+/* 修正：早先给 .review 设过 order:2，在 grid 里会把它挤到末尾 */
+.scr[data-name="project"] .review { order: 0 !important; }
