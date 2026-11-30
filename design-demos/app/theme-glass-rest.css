@@ -799,3 +799,57 @@
 .scr[data-name="team"] .cols::after,
 .scr[data-name="team"] .org::before,
 .scr[data-name="team"] .org::after { display: none !important; content: none !important; }
+
+/* ============================================================
+   人物头像：不允许灰/黑
+   用暖色渐变 + 白字，按序轮换五种色调
+   ============================================================ */
+.scr[data-name="team"],
+.scr[data-name="me"] {
+  --av-1a: #e6a882; --av-1b: #c8704a;
+  --av-2a: #d9b98a; --av-2b: #b08a5e;
+  --av-3a: #a9b98d; --av-3b: #7e9366;
+  --av-4a: #9fb4c6; --av-4b: #6f8ba3;
+  --av-5a: #cf9aa6; --av-5b: #a96f7e;
+}
+
+/* 负责人（你） */
+.scr[data-name="team"] .root::before {
+  background: linear-gradient(140deg, var(--av-1a), var(--av-1b)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+
+/* 成员：按 5 色轮换 */
+.scr[data-name="team"] .node .av {
+  background: linear-gradient(140deg, var(--av-2a), var(--av-2b)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+}
+.scr[data-name="team"] .col:nth-child(1) .node:nth-of-type(2) .av { background: linear-gradient(140deg, var(--av-2a), var(--av-2b)) !important; }
+.scr[data-name="team"] .col:nth-child(1) .node:nth-of-type(3) .av { background: linear-gradient(140deg, var(--av-3a), var(--av-3b)) !important; }
+.scr[data-name="team"] .col:nth-child(1) .node:nth-of-type(4) .av { background: linear-gradient(140deg, var(--av-4a), var(--av-4b)) !important; }
+.scr[data-name="team"] .col:nth-child(2) .node:nth-of-type(2) .av { background: linear-gradient(140deg, var(--av-5a), var(--av-5b)) !important; }
+.scr[data-name="team"] .col:nth-child(2) .node:nth-of-type(3) .av { background: linear-gradient(140deg, var(--av-1a), var(--av-1b)) !important; }
+.scr[data-name="team"] .col:nth-child(2) .node:nth-of-type(4) .av { background: linear-gradient(140deg, var(--av-3a), var(--av-3b)) !important; }
+
+/* 我的页头像：暖色底 + 白色剪影 */
+.scr[data-name="me"] .meimg {
+  background: linear-gradient(140deg, var(--av-1a), var(--av-1b)) !important;
+}
+.scr[data-name="me"] .meimg svg rect { fill: transparent !important; }
+.scr[data-name="me"] .meimg svg circle,
+.scr[data-name="me"] .meimg svg path { fill: rgba(255, 255, 255, .95) !important; }
+
+/* 区分：AI 组用冷色（蓝/青），真人组用暖色；都不使用灰黑 */
+.scr[data-name="team"] {
+  --ai-1a: #9fb4c6; --ai-1b: #6f8ba3;
+  --ai-2a: #9cc0bd; --ai-2b: #6b9a96;
+  --ai-3a: #a9b6cc; --ai-3b: #7386a6;
+}
+.scr[data-name="team"] .col:nth-child(1) .node:nth-of-type(2) .av { background: linear-gradient(140deg, var(--ai-1a), var(--ai-1b)) !important; }
+.scr[data-name="team"] .col:nth-child(1) .node:nth-of-type(3) .av { background: linear-gradient(140deg, var(--ai-2a), var(--ai-2b)) !important; }
+.scr[data-name="team"] .col:nth-child(1) .node:nth-of-type(4) .av { background: linear-gradient(140deg, var(--ai-3a), var(--ai-3b)) !important; }
+.scr[data-name="team"] .col:nth-child(2) .node:nth-of-type(2) .av { background: linear-gradient(140deg, var(--av-5a), var(--av-5b)) !important; }
+.scr[data-name="team"] .col:nth-child(2) .node:nth-of-type(3) .av { background: linear-gradient(140deg, var(--av-1a), var(--av-1b)) !important; }
+.scr[data-name="team"] .col:nth-child(2) .node:nth-of-type(4) .av { background: linear-gradient(140deg, var(--av-2a), var(--av-2b)) !important; }
