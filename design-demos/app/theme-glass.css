@@ -1,0 +1,321 @@
+/* ============================================================
+   玻璃拟态主题（按 film-25.kui-4.fig 实现）
+   只覆盖视觉，不改结构。加载顺序必须在 styles.css 之后。
+   参数取自设计稿：卡片 rgba(255,255,255,.28)+blur26、圆角 20，
+   底部导航 rgba(255,255,255,.28)+blur30、圆角 32，
+   页面底 #edeeef → #e7e8ea。
+   ============================================================ */
+
+:root {
+  --ink: #26282b;
+  --ink-soft: #2e3134;
+  --paper: #edeeef;
+  --paper-warm: #edeeef;
+  --blue: #2e3134;
+  --red: #b03a28;
+  --orange: #c4572a;
+  --line: rgba(38, 40, 43, .10);
+  --soft: #767a80;
+
+  --g-ink: #26282b;
+  --g-sec: #767a80;
+  --g-ter: #a9acb1;
+  --g-card: rgba(255, 255, 255, .28);
+  --g-card-strong: rgba(255, 255, 255, .62);
+  --g-dark: #2e3134;
+  --g-blur: 26px;
+  --g-shadow: 0 10px 24px rgba(0, 0, 0, .07);
+  --g-shadow-lg: 0 14px 36px rgba(0, 0, 0, .10);
+  --g-radius: 20px;
+  --g-radius-lg: 32px;
+}
+
+/* ---------- 底板与字体 ---------- */
+html, body { background: #e3e4e6; }
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--g-ink);
+}
+#board {
+  background: linear-gradient(160deg, #edeeef 0%, #e7e8ea 100%) !important;
+  box-shadow: none;
+}
+.grain, .tornw, .tear { display: none !important; }
+
+.board-title h1, .board-title p, .board-foot { color: var(--g-sec); }
+.board-title h1 { font-family: inherit; font-weight: 700; letter-spacing: -.01em; }
+
+/* ---------- 手机与屏幕 ---------- */
+.phone {
+  background: #d9dbde;
+  border-radius: 48px;
+  box-shadow: 0 22px 60px rgba(20, 24, 28, .22), 0 0 0 1px rgba(20, 24, 28, .06);
+}
+.phone .screen,
+.phone .content,
+.phone .scr {
+  background: linear-gradient(180deg, #edeeef 0%, #e7e8ea 100%);
+}
+.content { color: var(--g-ink); }
+
+/* 状态栏 */
+.sbar { color: var(--g-ink); }
+
+/* ---------- 封面 ---------- */
+.cov2 { background: #0b0c0d; }
+.cov2-img { height: 100% !important; }
+.cov2-img img { object-position: center 40%; }
+.cov2-scrim {
+  background: linear-gradient(to bottom,
+    rgba(11, 12, 13, .28) 0%,
+    rgba(11, 12, 13, .00) 30%,
+    rgba(11, 12, 13, .55) 62%,
+    rgba(11, 12, 13, .90) 100%) !important;
+  height: 100%;
+}
+.cov2-fade { display: none; }
+
+.cov2-type {
+  top: auto !important;
+  bottom: 168px !important;
+  left: 24px;
+  right: 24px;
+  text-align: left !important;
+}
+.cov2-author {
+  color: rgba(255, 255, 255, .70);
+  font-size: 11px;
+  letter-spacing: .18em;
+}
+.cov2-title {
+  display: block !important;
+  margin-top: 10px !important;
+  font-family: inherit !important;
+  font-weight: 700;
+  font-size: 34px !important;
+  line-height: 1.32 !important;
+  color: #fff !important;
+  letter-spacing: -.01em !important;
+}
+.cov2-sl { display: none !important; }
+.cov2-sub {
+  margin-top: 14px !important;
+  color: rgba(255, 255, 255, .70) !important;
+  font-size: 12.5px !important;
+}
+.cov2-enter {
+  bottom: 96px !important;
+  left: 24px !important;
+  right: auto !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 13px 22px;
+  width: 156px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .16);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+}
+.cov2-enter span { color: #fff; font-size: 13px; letter-spacing: .06em; }
+.cov2-enter i { display: none; }
+
+/* ---------- 底部导航（玻璃药丸） ---------- */
+.tabs,
+.scr .tabs,
+.mfoot {
+  background: var(--g-card) !important;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 0 !important;
+  border-radius: var(--g-radius-lg);
+  box-shadow: var(--g-shadow-lg);
+  height: 64px;
+  left: 24px !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tab {
+  border: 0 !important;
+  height: 44px;
+  padding: 0 16px !important;
+  border-radius: 22px;
+  font-size: 12px !important;
+  letter-spacing: .02em !important;
+  color: var(--g-sec) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab.on {
+  background: var(--g-dark);
+  color: #fff !important;
+  font-weight: 600;
+  border-bottom: 0 !important;
+}
+
+/* ---------- 步骤条 ---------- */
+.steps {
+  background: var(--g-card);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border-radius: var(--g-radius);
+  padding: 10px 14px !important;
+  gap: 10px !important;
+  box-shadow: var(--g-shadow);
+  color: var(--g-ter) !important;
+  font-size: 11px !important;
+}
+.steps span { color: var(--g-ter); }
+.steps span.on,
+.steps .on { color: var(--g-ink) !important; font-weight: 600; }
+
+/* ---------- 底片年份卡 ---------- */
+.cell {
+  background: var(--g-card) !important;
+  border-radius: var(--g-radius) !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 0 !important;
+  padding: 12px !important;
+  color: var(--g-ink);
+}
+.cell::before, .cell::after { display: none !important; }
+.cell .yr { color: var(--g-ter) !important; font-weight: 500; }
+.cell .sk { color: var(--g-ter) !important; }
+.cell .ph { border-radius: 14px !important; overflow: hidden; }
+
+/* ---------- 面板与弹层 ---------- */
+.sheet, .ysheet, .ai-sheet, .invsheet {
+  background: rgba(255, 255, 255, .82) !important;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -12px 40px rgba(20, 24, 28, .14);
+}
+.yfill input, .kinput, .invamt div {
+  background: rgba(255, 255, 255, .7) !important;
+  border: 1px solid rgba(38, 40, 43, .12) !important;
+  border-radius: 12px !important;
+  color: var(--g-ink) !important;
+}
+
+/* ---------- 按钮 ---------- */
+.go, .confirm, .invbtn, .yfill button, .again, .toinv {
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 20px rgba(20, 24, 28, .18);
+}
+.go:hover, .confirm:hover, .invbtn:hover { background: #3a3d41 !important; }
+
+/* ---------- 文字层级 ---------- */
+.kicker { color: var(--g-ter) !important; letter-spacing: .2em; }
+h1, .h1, .ht h2 { color: var(--g-ink); font-weight: 700; letter-spacing: -.01em; }
+.ht p, .tiny, .fine, .ai-meta { color: var(--g-sec) !important; }
+.ai-lab { color: var(--g-ter) !important; }
+.ai-big { color: var(--g-ink) !important; font-weight: 700; }
+
+/* 移动端兼容 */
+@supports not (backdrop-filter: blur(1px)) {
+  .cell, .tabs, .steps, .sheet, .cov2-enter { background: rgba(255, 255, 255, .92) !important; }
+}
+
+/* ---------- 底片页：螺旋 → 纵向列表（按设计稿） ---------- */
+.spiral { padding: 0 !important; }
+.spiral .hd { padding: 0 24px !important; }
+.spiral .hd .h2 { font-family: inherit !important; font-size: 24px !important; font-weight: 700 !important; letter-spacing: -.01em; color: var(--g-ink) !important; }
+.spiral .hd .kicker { color: var(--g-ter) !important; font-size: 12px !important; }
+.spiral .hd .tiny { color: var(--g-sec) !important; font-size: 12px !important; }
+.spiral .hd .addyear { display: none !important; }
+
+.coil {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px !important;
+  margin-top: 18px;
+  height: auto !important;
+  bottom: auto !important;
+}
+.coil .path { display: none !important; }
+
+.cell {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: 96px !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+  transform: none !important;
+}
+.cell .ph { width: 72px !important; height: 72px !important; border-radius: 14px !important; }
+.cell .ph img { filter: grayscale(.25) contrast(1.02) !important; }
+.cell .txt { flex: 1; }
+.cell .yr { font-family: inherit !important; font-size: 20px !important; color: var(--g-ter) !important; }
+
+/* ---------- 封面文字微调 ---------- */
+.cov2-type { bottom: 172px !important; }
+.cov2-title { margin-top: 12px !important; }
+.cov2-author { color: rgba(255,255,255,.62) !important; }
+
+/* ---------- 底片卡：按稿件重排（图 / 文案 / 右侧年份） ---------- */
+.cell { position: relative !important; }
+.cell .yr { display: none !important; }
+.cell::after {
+  content: attr(data-year);
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 20px; font-weight: 500; letter-spacing: .02em; color: var(--g-ter);
+}
+.cell .txt { display: block; padding-right: 52px; }
+.cell .txt > * { text-align: left; }
+.cell .txt :first-child { font-size: 14px !important; font-weight: 600; color: var(--g-ink) !important; line-height: 24px; }
+.cell .txt :last-child { font-size: 11px !important; color: var(--g-ter) !important; line-height: 22px; }
+
+/* 底片页底部两行 */
+.aibtn { background: var(--g-dark) !important; color: #fff !important; border: 0 !important;
+  border-radius: 20px; padding: 9px 16px !important; font-size: 12px; box-shadow: 0 6px 16px rgba(20,24,28,.16); }
+.aistate, .linkline { color: var(--g-ter) !important; font-size: 11px !important; }
+
+/* ---------- 最终覆盖：年份必须显示（前面的齿孔隐藏规则会压掉它） ---------- */
+.cell::after {
+  display: block !important;
+  content: attr(data-year);
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 20px; font-weight: 500; letter-spacing: .02em; color: var(--g-ter);
+}
+
+/* ---------- 终局覆盖：用真实 .yr 元素定位年份，彻底关闭齿孔伪元素 ---------- */
+.cell::before, .cell::after,
+.cell.add::before, .cell.add::after,
+.cell:not([data-year])::before, .cell:not([data-year])::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+.cell .yr {
+  display: block !important;
+  position: absolute !important;
+  right: 16px !important;
+  left: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  font-family: inherit !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  color: var(--g-ter) !important;
+  line-height: 1 !important;
+}
