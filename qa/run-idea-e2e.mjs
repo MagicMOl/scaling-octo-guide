@@ -18,6 +18,8 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e).slice(0, 140)));
 
 await page.goto(url, { waitUntil: 'load' });
+await page.evaluate(() => { localStorage.setItem('zuoguo.consent.v1', JSON.stringify({ v: 1, ai: true, at: Date.now() })); });
+await page.reload({ waitUntil: 'load' });
 await page.waitForTimeout(700);
 
 // ---------- 首屏 ----------

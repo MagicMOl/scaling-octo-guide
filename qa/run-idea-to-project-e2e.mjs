@@ -22,7 +22,7 @@ page.on('pageerror', (e) => errs.push(String(e).slice(0, 140)));
 // 准备：清空 + 指向桩接口 + 填背景
 await page.goto(IDEA, { waitUntil: 'load' });
 await page.evaluate((mock) => {
-  localStorage.clear();
+  localStorage.clear(); localStorage.setItem('zuoguo.consent.v1', JSON.stringify({ v: 1, ai: true, at: Date.now() }));
   localStorage.setItem('zuoguo.apiBase', mock);
   localStorage.setItem('zuoguo.ctx.v1', JSON.stringify({ doing: '产品经理', hoursWeek: 10, direction: '想做面向个人的小工具' }));
 }, MOCK);

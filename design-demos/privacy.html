@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私政策 · 做过</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --ink: #292a2f; --sec: #767a80; --ter: #a9acb1; --line: rgba(41,42,47,.10); }
+  body {
+    background: linear-gradient(180deg, #edeeef 0%, #e7e8ea 100%);
+    color: var(--ink); font-family: "PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height: 1.75; -webkit-font-smoothing: antialiased; min-height: 100%;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 22px 80px; }
+  .kicker { font-size: 10px; letter-spacing: .32em; color: var(--ter); }
+  h1 { margin-top: 14px; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  .meta { margin-top: 8px; font-size: 12px; color: var(--ter); }
+  .lead {
+    margin-top: 20px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(255,255,255,.55); font-size: 13px; color: #4a4c52;
+  }
+  h2 { margin: 34px 0 12px; font-size: 17px; font-weight: 700; }
+  h3 { margin: 20px 0 8px; font-size: 14px; font-weight: 600; color: #3b3d43; }
+  p { margin-top: 10px; font-size: 13.5px; color: #43454b; }
+  ul { margin: 10px 0 0 18px; font-size: 13.5px; color: #43454b; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ter); font-weight: 600; font-size: 11px; letter-spacing: .06em; }
+  td { color: #43454b; }
+  b { color: var(--ink); }
+  .note { margin-top: 16px; font-size: 12px; color: var(--ter); }
+  a { color: #2e3134; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">做过 · 隐私政策</div>
+  <h1>隐私政策</h1>
+  <div class="meta">v1.0 · 更新 2026-11-30 · 生效 2026-11-30</div>
+
+  <div class="lead">这份政策只写我们实际做的事。写不到的功能，我们不做。</div>
+
+  <h2>一、我们收集什么</h2>
+  <table>
+    <tr><th>数据项</th><th>用途</th><th>存在哪</th><th>存多久</th></tr>
+    <tr><td>灵感正文</td><td>判断值不值得做</td><td><b>默认只在你的设备上</b></td><td>删除前保留</td></tr>
+    <tr><td>判断结果</td><td>展示结论</td><td>同上</td><td>同上</td></tr>
+    <tr><td>背景卡</td><td>让判断贴合你</td><td>同上</td><td>同上</td></tr>
+    <tr><td>账号（可选）</td><td>仅跨设备同步</td><td>服务器</td><td>账号存在期间</td></tr>
+    <tr><td>AI 调用记录</td><td>排查失败与成本</td><td>服务器</td><td><b>7 天</b>，不含正文</td></tr>
+  </table>
+
+  <h3>我们不收集</h3>
+  <ul>
+    <li>真实姓名、手机号、身份证号</li>
+    <li>精确位置、通讯录、通话记录</li>
+    <li>相册原图（只在本机读拍摄时间，原图不上传）</li>
+    <li>剪贴板、输入法内容、广告标识符</li>
+  </ul>
+
+  <h3>我们不保存</h3>
+  <p>AI 判断时发送的灵感正文：服务端只在内存中使用，返回结果后立即丢弃，<b>不写数据库、不写日志</b>。</p>
+
+  <h2>二、为什么收集</h2>
+  <ul>
+    <li>灵感正文 → 判断要知道你写了什么</li>
+    <li>背景卡 → 没有背景只能给通用结论</li>
+    <li>AI 调用记录 → 只记元数据，用于限流与成本</li>
+    <li>账号 → 只有开启跨设备同步时才需要</li>
+  </ul>
+  <p>你不填背景卡、不登录，也能完整使用记录功能。</p>
+
+  <h2>三、存在哪里、存多久</h2>
+  <p>默认全部在你设备的 IndexedDB 里。清除浏览器数据会把灵感一起清掉，这是本机优先的代价。</p>
+  <p>只有两种情况会离开设备：点「判断」时正文发往服务端并转发模型（服务端不保存）；或你主动开启跨设备同步。</p>
+
+  <h2>四、与谁共享</h2>
+  <table>
+    <tr><th>对象</th><th>内容</th><th>目的</th></tr>
+    <tr><td>DeepSeek</td><td>正文 + 背景卡</td><td>生成判断，仅一次调用，不用于训练</td></tr>
+    <tr><td>我们的服务端</td><td>同上</td><td>无状态转发</td></tr>
+  </table>
+  <p>发送时<b>不带账号与邮箱</b>，只带本次请求的临时会话标识。除此之外不出售、不交换、不向第三方提供。</p>
+
+  <h2>五、我们如何保护</h2>
+  <ul>
+    <li>传输使用 HTTPS</li>
+    <li>服务端不保存正文，日志只记元数据，保留 7 天</li>
+    <li>账号数据开启行级权限，别人拿不到你的记录</li>
+    <li>删除两级：软删后 24 小时内硬删，完成后通知你</li>
+  </ul>
+
+  <h2>六、你的权利</h2>
+  <p>在产品内就能做，不需要联系客服：「我的 → 隐私」可查看、导出、删除，也可随时关闭 AI 判断。</p>
+
+  <h2>七、关于 AI 生成内容</h2>
+  <ul>
+    <li>判断结果由 AI 生成，卡片上有「AI 生成」标注</li>
+    <li>仅供参考，<b>不构成投资、法律或商业建议</b></li>
+    <li>每条结论有「判断不准」的反馈入口</li>
+    <li>可以完全关闭 AI，只当记录工具用</li>
+  </ul>
+
+  <h2>八、未成年人</h2>
+  <p>不面向 18 周岁以下用户，不会主动收集未成年人信息；发现误收集会立即删除。</p>
+
+  <h2>九、联系我们与变更</h2>
+  <ul>
+    <li>联系方式：〔待填写〕</li>
+    <li>实质变更会在应用内提示并重新征得同意</li>
+    <li>历史版本保留，可在设置查看</li>
+  </ul>
+
+  <div class="note">本页与《隐私政策》正文同源，实现位置见文档末尾的「承诺 → 代码」对照表。</div>
+</div>
+</body>
+</html>

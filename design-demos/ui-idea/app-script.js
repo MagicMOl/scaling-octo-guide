@@ -192,6 +192,13 @@
     composer.classList.remove('on');
     document.getElementById('composerText').value = '';
 
+    if (!aiEnabled()) {
+      store.addIdea({ text: text }).then(function () {
+        refresh();
+        toast('AI 判断已关闭，这条已保存，可在隐私里打开');
+      });
+      return;
+    }
     store.addIdea({ text: text }).then(function (item) {
       var anim = playDrop(1050);
       var call = api.analyze(text, loadCtx());
@@ -332,6 +339,11 @@
     el.onclick = function () { el.classList.toggle('on'); };
   });
 
+  var policyBtn = document.getElementById('policyBtn');
+  if (policyBtn) policyBtn.onclick = function () { window.open('../privacy.html', '_blank'); };
+  var consentBtn = document.getElementById('consentBtn');
+  if (consentBtn) consentBtn.onclick = function () { showConsent(); };
+
   document.getElementById('exportBtn').onclick = function () {
     store.exportAll().then(function (dump) {
       var blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
@@ -365,6 +377,41 @@
     }
   };
 
+  // ---------- 首次同意 ----------
+  var CONSENT_KEY = 'zuoguo.consent.v1';
+  function loadConsent() {
+    try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function saveConsent(obj) {
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function aiEnabled() {
+    var c = loadConsent();
+    return !c || c.ai !== false; // 没同意过时默认按同意处理，但界面会挡
+  }
+  function showConsent() {
+    var box = document.getElementById('consent');
+    if (!box) return;
+    box.classList.add('on');
+    var check = document.getElementById('consentCheck');
+    var ok = document.getElementById('consentOk');
+    check.checked = false;
+    ok.disabled = true;
+    check.onchange = function () { ok.disabled = !check.checked; };
+    ok.onclick = function () {
+      saveConsent({ v: 1, ai: true, at: Date.now() });
+      box.classList.remove('on');
+      toast('已记录你的选择');
+    };
+    document.getElementById('consentNoAi').onclick = function () {
+      saveConsent({ v: 1, ai: false, at: Date.now() });
+      box.classList.remove('on');
+      var sw = document.getElementById('swAI');
+      if (sw) sw.classList.remove('on');
+      toast('已关闭 AI 判断，仍可记录与查看');
+    };
+  }
+
   // ---------- 启动 ----------
   store.seedIfEmpty([
     { text: '给老人做一个大字版记账，子女能远程看', status: 'pending', daysAgo: 3 },
@@ -375,6 +422,7 @@
     refresh();
     refreshCtxPill();
     refreshPrivacy();
+    if (!loadConsent()) showConsent();
   });
 })();
 

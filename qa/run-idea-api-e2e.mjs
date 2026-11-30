@@ -22,6 +22,7 @@ page.on('pageerror', (e) => errs.push(String(e).slice(0, 140)));
 
 await page.goto(PAGE, { waitUntil: 'load' });
 await page.evaluate(() => localStorage.clear());
+await page.evaluate(() => localStorage.setItem('zuoguo.consent.v1', JSON.stringify({ v: 1, ai: true, at: Date.now() })));
 
 // ---------- 1 接口通 ----------
 await page.evaluate((base) => localStorage.setItem('zuoguo.apiBase', base), MOCK);
