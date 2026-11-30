@@ -374,6 +374,8 @@
         <button class="btn solid" id="promoteBtn">带去做方案</button>
       </div>
 
+      <button class="pbtn" id="rejudgeBtn" style="display:none;margin-top:12px;width:100%">重新判断</button>
+
       <div class="ai-note">
         <span class="badge">AI 生成</span>
         <span>判断仅供参考，不构成投资或商业建议。觉得不准？<b style="color:#2E3134">点这里反馈</b></span>
@@ -634,7 +636,18 @@
       document.getElementById('dEvid').innerHTML = '<div><i>1</i><span>判断后这里会列出依据</span></div>';
       document.getElementById('dKillWrap').style.display = 'none';
     }
+    renderRejudge(item, a);
     show('detail');
+  }
+
+  // 需要重判的情况：还没判断，或上次是失败的演示结论
+  function renderRejudge(item, analysis) {
+    var btn = document.getElementById('rejudgeBtn');
+    if (!btn) return;
+    var need = !analysis || analysis.demo === true;
+    btn.style.display = need ? '' : 'none';
+    btn.disabled = false;
+    btn.textContent = analysis && analysis.demo ? '重新判断（上次没连上）' : '马上判断';
   }
 
   // ---------- 事件 ----------
@@ -731,6 +744,26 @@
     document.getElementById('composerText').value = '';
     if (!text) return;
     store.addIdea({ text: text }).then(refresh);
+  };
+
+  // 重判：把这条重新送一次接口
+  document.getElementById('rejudgeBtn').onclick = function () {
+    if (!current) return;
+    var btn = document.getElementById('rejudgeBtn');
+    btn.disabled = true;
+    btn.textContent = '正在判断…';
+    api.analyze(current.text, loadCtx()).then(function (res) {
+      if (res.ok && res.data && res.data.verdict) {
+        return store.setStatus(current.id, api.statusOf(res.data.verdict), res.data).then(function (upd) {
+          refresh();
+          renderDetail(upd);
+          toast('已重新判断');
+        });
+      }
+      btn.disabled = false;
+      btn.textContent = '重新判断';
+      toast('还是没连上（' + (res.error && res.error.code) + '），稍后再试');
+    });
   };
 
   // 归档 / 推进

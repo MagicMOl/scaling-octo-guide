@@ -96,6 +96,33 @@ const offlineStatus = await page.evaluate(async () => {
 });
 rec('降级结果标记为 demo', offlineStatus === true, String(offlineStatus));
 
+
+// ---------- 3 重判：从演示结论恢复到真实结论 ----------
+await page.evaluate((base) => localStorage.setItem('zuoguo.apiBase', base), DEAD);
+await page.reload({ waitUntil: 'load' });
+await page.waitForTimeout(800);
+await page.click('#openComposer');
+await page.waitForTimeout(300);
+await page.fill('#composerText', '给小餐馆做扫码可改菜单，老板自己改价');
+await page.click('#saveAndJudge');
+await page.waitForTimeout(2600);
+rec('演示结论时出现重判按钮', (await page.locator('#rejudgeBtn').isVisible()), '');
+rec('按钮文案说明上次没连上', /上次没连上/.test(await page.locator('#rejudgeBtn').innerText()), await page.locator('#rejudgeBtn').innerText());
+
+// 换成可用接口后重判
+await page.evaluate((base) => localStorage.setItem('zuoguo.apiBase', base), MOCK);
+await page.click('#rejudgeBtn');
+await page.waitForTimeout(2600);
+const afterVerdict = await page.locator('#vText').innerText();
+const afterHead = await page.locator('#vHead').innerText();
+rec('重判后变成真实结论', afterVerdict === '值得做' && /人群具体/.test(afterHead), `${afterVerdict} / ${afterHead}`);
+rec('重判后按钮隐藏', !(await page.locator('#rejudgeBtn').isVisible()), '');
+const cleared = await page.evaluate(async () => {
+  const list = await window.RL_IDEA_STORE.listIdeas();
+  const mine = list.filter((x) => x.text.includes('扫码可改菜单')).sort((a, b) => b.createdAt - a.createdAt)[0];
+  return { status: mine.status, demo: mine.analysis && mine.analysis.demo };
+});
+rec('重判结果覆盖了 demo 标记', cleared.status === 'worth' && !cleared.demo, JSON.stringify(cleared));
 await browser.close();
 const failed = results.filter((r) => !r.pass);
 console.log(JSON.stringify({ total: results.length, failed: failed.length, pageErrors: errs, results }, null, 1));
