@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>新版 UI 试点 · 封面 + 底片</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #26282b; --sec: #767a80; --ter: #a9acb1; --card: #ffffff;
+    --warm: #d9d5d0; --cool: #d2d8dc;
+    --bg: #ffffff;
+  }
+  body {
+    background: #eceff1; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    display: flex; gap: 28px; padding: 32px; align-items: flex-start; color: var(--ink);
+  }
+  .frame {
+    width: 402px; height: 874px; border-radius: 44px; overflow: hidden; position: relative;
+    background: var(--bg); box-shadow: 0 18px 60px rgba(20,24,28,.18);
+    flex: 0 0 auto;
+  }
+  .frame.dark { background: #14171a; }
+
+  /* 状态栏 */
+  .sb {
+    position: absolute; left: 0; right: 0; top: 0; height: 59px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 30px;
+    font-size: 15px; font-weight: 600; color: #26282b;
+  }
+  .dark .sb { color: #fff; }
+  .sb .r { display: flex; align-items: center; gap: 6px; }
+  .sb .bat { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 3.5px; position: relative; opacity: .9; }
+  .sb .bat::after { content: ''; position: absolute; inset: 2px 7px 2px 2px; background: currentColor; border-radius: 1px; }
+  .sb .sig { display: flex; gap: 2px; align-items: flex-end; }
+  .sb .sig i { display: block; width: 3px; background: currentColor; border-radius: 1px; }
+  .sb .sig i:nth-child(1) { height: 4px; } .sb .sig i:nth-child(2) { height: 7px; }
+  .sb .sig i:nth-child(3) { height: 10px; }
+
+  /* ---------- 封面 ---------- */
+  .cover-bg { position: absolute; inset: 0; }
+  .cover-bg .photo {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 80% at 60% 30%, #8d939a 0%, #5c636b 45%, #2b3238 100%);
+  }
+  .cover-bg .photo::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(102deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
+      radial-gradient(60% 40% at 40% 60%, rgba(255,255,255,.10), transparent 70%);
+  }
+  .cover-bg .scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(12,15,18,.55) 0%, rgba(12,15,18,.15) 30%, rgba(12,15,18,.72) 62%, rgba(12,15,18,.94) 100%);
+  }
+
+  .chip {
+    position: absolute; left: 24px; top: 84px; height: 34px; padding: 0 14px 0 12px;
+    display: flex; align-items: center; gap: 7px; border-radius: 17px;
+    background: #fff; color: #26282b; font-size: 13px; font-weight: 500;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18); z-index: 5;
+  }
+  .chip svg { width: 13px; height: 13px; }
+
+  .cover-title {
+    position: absolute; left: 24px; top: 528px; z-index: 5;
+    font-size: 36px; font-weight: 700; line-height: 50px; color: #fff; letter-spacing: -.01em;
+  }
+  .cover-sub {
+    position: absolute; left: 24px; top: 652px; z-index: 5;
+    font-size: 13px; line-height: 22px; color: rgba(255,255,255,.70);
+  }
+  .start {
+    position: absolute; left: 24px; top: 724px; width: 156px; height: 48px; z-index: 5;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: #fff; color: #26282b; border-radius: 24px;
+    font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  }
+  .start svg { width: 13px; height: 13px; }
+
+  /* ---------- 通用 tabbar ---------- */
+  .tabbar {
+    position: absolute; left: 24px; right: 24px; bottom: 24px; height: 64px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+    border-radius: 32px;
+  }
+  .dark .tabbar { background: rgba(255,255,255,.10); backdrop-filter: blur(14px); }
+  .light .tabbar { background: #fff; box-shadow: 0 10px 30px rgba(20,24,28,.10); }
+
+  .tab {
+    display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px;
+    font-size: 12px; font-weight: 500;
+  }
+  .tab svg { width: 16px; height: 16px; }
+  .dark .tab { color: rgba(255,255,255,.7); }
+  .dark .tab.on { background: #fff; color: #26282b; font-weight: 600; }
+  .light .tab { color: var(--sec); }
+  .light .tab.on { background: var(--ink); color: #fff; font-weight: 600; }
+
+  /* ---------- 底片页 ---------- */
+  .light { background: #fff; }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .blob.warm { width: 340px; height: 340px; left: -90px; top: 79px; background: radial-gradient(circle, rgba(217,213,208,.95) 0%, rgba(217,213,208,0) 70%); }
+  .blob.cool { width: 380px; height: 380px; right: -140px; top: 520px; background: radial-gradient(circle, rgba(210,216,220,.9) 0%, rgba(210,216,220,0) 70%); }
+
+  .fhead { position: absolute; left: 24px; right: 24px; top: 85px; }
+  .fhead .tag { font-size: 12px; line-height: 24px; color: var(--ter); }
+  .fhead h1 { font-size: 24px; line-height: 30px; font-weight: 700; margin-top: 6px; letter-spacing: -.01em; }
+  .fhead p { font-size: 12px; line-height: 24px; color: var(--sec); margin-top: 0; }
+
+  .timeline { position: absolute; left: 24px; right: 24px; top: 189px; display: grid; gap: 12px; }
+  .cell {
+    height: 96px; background: var(--card); border-radius: 18px; position: relative;
+    box-shadow: 0 6px 20px rgba(20,24,28,.06);
+  }
+  .cell .ph {
+    position: absolute; left: 12px; top: 12px; width: 72px; height: 72px; border-radius: 14px;
+    background: linear-gradient(150deg, #7f8b96, #3c464f);
+  }
+  .cell .ph.b { background: linear-gradient(150deg, #b9a58f, #6d5b49); }
+  .cell .ph.c { background: linear-gradient(150deg, #9aa8b4, #4e5a64); }
+  .cell .ph.d { background: linear-gradient(150deg, #8d9a86, #4a5545); }
+  .cell .slot {
+    position: absolute; left: 12px; top: 12px; width: 72px; height: 72px; border-radius: 14px;
+    border: 1px dashed #d5d9dd; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; color: var(--ter);
+  }
+  .cell .slot svg { width: 14px; height: 14px; }
+  .cell .slot span { font-size: 10px; }
+  .cell .info { position: absolute; left: 98px; top: 22px; right: 60px; }
+  .cell .title { font-size: 14px; line-height: 24px; font-weight: 600; }
+  .cell .year { font-size: 11px; line-height: 24px; color: var(--ter); margin-top: 4px; }
+  .cell .mark {
+    position: absolute; right: 12px; top: 36px; font-size: 20px; line-height: 24px;
+    color: var(--ter); font-weight: 500; letter-spacing: .02em;
+  }
+
+  .flink {
+    position: absolute; left: 0; right: 0; top: 737px; display: flex; align-items: center;
+    justify-content: center; gap: 7px; font-size: 12px; color: var(--ter);
+  }
+  .flink i { width: 6px; height: 6px; border-radius: 50%; background: var(--ter); }
+
+  .label {
+    position: absolute; left: 0; right: 0; bottom: -30px; text-align: center;
+    font-size: 12px; color: #7b8288; letter-spacing: .1em;
+  }
+  .wrap { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- ================= 封面 ================= -->
+<div class="wrap">
+  <div class="frame dark">
+    <div class="cover-bg"><div class="photo"></div><div class="scrim"></div></div>
+
+    <div class="sb"><span>9:41</span><div class="r"><span class="sig"><i></i><i></i><i></i></span><span class="bat"></span></div></div>
+
+    <div class="chip">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M2 6h12M2 10h12"/></svg>
+      25 号底片
+    </div>
+
+    <div class="cover-title">把「想做」<br>变成「在做」</div>
+    <div class="cover-sub">十一年，四格已显影<br>还剩二十一格，等你走到</div>
+
+    <div class="start">
+      轻触开始
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab on">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6 2.5v11"/></svg>
+        封面
+      </div>
+      <div class="tab">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3.5" width="13" height="9" rx="1.6"/><path d="M4 6h1M7 6h1M10 6h1M4 10h1M7 10h1M10 10h1"/></svg>
+        底片
+      </div>
+      <div class="tab">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5.5A1.5 1.5 0 013.5 4h2l1.2 1.6h5.8A1.5 1.5 0 0114 7.1v5.4A1.5 1.5 0 0112.5 14h-9A1.5 1.5 0 012 12.5z"/></svg>
+        项目
+      </div>
+      <div class="tab">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.2c.6-2.3 2.5-3.6 5-3.6s4.4 1.3 5 3.6"/></svg>
+        我
+      </div>
+    </div>
+  </div>
+  <div class="label">封面 · 深色 + 白色左对齐</div>
+</div>
+
+<!-- ================= 底片 ================= -->
+<div class="wrap">
+  <div class="frame light">
+    <div class="blob warm"></div>
+    <div class="blob cool"></div>
+
+    <div class="sb"><span>9:41</span><div class="r"><span class="sig"><i></i><i></i><i></i></span><span class="bat"></span></div></div>
+
+    <div class="fhead">
+      <div class="tag">个人信息记录</div>
+      <h1>十一年，螺旋上升</h1>
+      <p>越往上越近，点开任意一格，照片可以随时插进去</p>
+    </div>
+
+    <div class="timeline">
+      <div class="cell">
+        <div class="ph"></div>
+        <div class="info"><div class="title">文案 · 被退稿</div><div class="year">第 1 年</div></div>
+        <div class="mark">2015</div>
+      </div>
+      <div class="cell">
+        <div class="slot">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3.5v9M3.5 8h9"/></svg>
+          <span>插入照片</span>
+        </div>
+        <div class="info"><div class="title">访谈 40 场</div><div class="year">第 4 年</div></div>
+        <div class="mark">2018</div>
+      </div>
+      <div class="cell">
+        <div class="ph c"></div>
+        <div class="info"><div class="title">组件化 · 带 3 人</div><div class="year">第 6 年</div></div>
+        <div class="mark">2021</div>
+      </div>
+      <div class="cell">
+        <div class="slot">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3.5v9M3.5 8h9"/></svg>
+          <span>插入照片</span>
+        </div>
+        <div class="info"><div class="title">定价 · 留存 +8%</div><div class="year">第 9 年</div></div>
+        <div class="mark">2024</div>
+      </div>
+      <div class="cell">
+        <div class="ph d"></div>
+        <div class="info"><div class="title">一个人上线</div><div class="year">第 11 年</div></div>
+        <div class="mark">2026</div>
+      </div>
+    </div>
+
+    <div class="flink"><i></i>未连接 · 点这里设置</div>
+
+    <div class="tabbar">
+      <div class="tab">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6 2.5v11"/></svg>
+        封面
+      </div>
+      <div class="tab on">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3.5" width="13" height="9" rx="1.6"/><path d="M4 6h1M7 6h1M10 6h1M4 10h1M7 10h1M10 10h1"/></svg>
+        底片
+      </div>
+      <div class="tab">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5.5A1.5 1.5 0 013.5 4h2l1.2 1.6h5.8A1.5 1.5 0 0114 7.1v5.4A1.5 1.5 0 0112.5 14h-9A1.5 1.5 0 012 12.5z"/></svg>
+        项目
+      </div>
+      <div class="tab">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.2c.6-2.3 2.5-3.6 5-3.6s4.4 1.3 5 3.6"/></svg>
+        我
+      </div>
+    </div>
+  </div>
+  <div class="label">底片 · 白底卡片列表</div>
+</div>
+
+</body>
+</html>

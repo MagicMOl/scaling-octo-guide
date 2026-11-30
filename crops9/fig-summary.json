@@ -1,0 +1,2376 @@
+{
+ "version": 101,
+ "nodeCount": 886,
+ "frameCount": 353,
+ "textCount": 351,
+ "screens": [
+  {
+   "name": "film.header",
+   "type": "FRAME",
+   "x": 0,
+   "y": 79,
+   "w": 402,
+   "h": 90,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.timeline",
+   "type": "FRAME",
+   "x": 0,
+   "y": 189,
+   "w": 402,
+   "h": 528,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.link",
+   "type": "FRAME",
+   "x": 0,
+   "y": 737,
+   "w": 402,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.plans",
+   "type": "FRAME",
+   "x": 0,
+   "y": 416,
+   "w": 402,
+   "h": 158,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.keep",
+   "type": "FRAME",
+   "x": 0,
+   "y": 0,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.change",
+   "type": "FRAME",
+   "x": 0,
+   "y": 32,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.risk",
+   "type": "FRAME",
+   "x": 0,
+   "y": 64,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p2.aiGroup",
+   "type": "FRAME",
+   "x": 0,
+   "y": 237,
+   "w": 402,
+   "h": 130,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p2.humanGroup",
+   "type": "FRAME",
+   "x": 0,
+   "y": 383,
+   "w": 402,
+   "h": 144,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p2.stats",
+   "type": "FRAME",
+   "x": 0,
+   "y": 543,
+   "w": 402,
+   "h": 64,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.headline",
+   "type": "FRAME",
+   "x": 0,
+   "y": 137,
+   "w": 402,
+   "h": 58,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.stats",
+   "type": "FRAME",
+   "x": 0,
+   "y": 211,
+   "w": 402,
+   "h": 162,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p4.softGrid",
+   "type": "FRAME",
+   "x": 0,
+   "y": 217,
+   "w": 402,
+   "h": 202,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p4.hardList",
+   "type": "FRAME",
+   "x": 0,
+   "y": 475,
+   "w": 402,
+   "h": 212,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.timeline",
+   "type": "FRAME",
+   "x": 0,
+   "y": 856,
+   "w": 402,
+   "h": 36,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.stats",
+   "type": "FRAME",
+   "x": 0,
+   "y": 245,
+   "w": 402,
+   "h": 64,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.note",
+   "type": "FRAME",
+   "x": 0,
+   "y": 687,
+   "w": 402,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.timeline",
+   "type": "FRAME",
+   "x": 0,
+   "y": 856,
+   "w": 402,
+   "h": 36,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.stats",
+   "type": "FRAME",
+   "x": 0,
+   "y": 245,
+   "w": 402,
+   "h": 64,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.note",
+   "type": "FRAME",
+   "x": 0,
+   "y": 687,
+   "w": 402,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row1",
+   "type": "FRAME",
+   "x": 8,
+   "y": 8,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row2",
+   "type": "FRAME",
+   "x": 8,
+   "y": 60,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row3",
+   "type": "FRAME",
+   "x": 8,
+   "y": 112,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row4",
+   "type": "FRAME",
+   "x": 8,
+   "y": 164,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row5",
+   "type": "FRAME",
+   "x": 8,
+   "y": 216,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row1",
+   "type": "FRAME",
+   "x": 8,
+   "y": 8,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row2",
+   "type": "FRAME",
+   "x": 8,
+   "y": 60,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row3",
+   "type": "FRAME",
+   "x": 8,
+   "y": 112,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row4",
+   "type": "FRAME",
+   "x": 8,
+   "y": 164,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "me.row5",
+   "type": "FRAME",
+   "x": 8,
+   "y": 216,
+   "w": 338,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.overviewChip",
+   "type": "FRAME",
+   "x": 14,
+   "y": 78,
+   "w": 326,
+   "h": 26,
+   "radius": 13,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p1.needsRow1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 45,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.needsRow2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 76,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.needsRow3",
+   "type": "FRAME",
+   "x": 14,
+   "y": 107,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.reviewTop",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.reviewRows",
+   "type": "FRAME",
+   "x": 14,
+   "y": 90,
+   "w": 326,
+   "h": 88,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item1Top",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item1Opt1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 46,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.item1Opt2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 84,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item1Opt3",
+   "type": "FRAME",
+   "x": 14,
+   "y": 122,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item2Top",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item2Opt1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 46,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.item2Opt2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 84,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item2Opt3",
+   "type": "FRAME",
+   "x": 14,
+   "y": 122,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item3Top",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item3Opt1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 46,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.item3Opt2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 84,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item1Top",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item1Opt1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 46,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.item1Opt2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 84,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item1Opt3",
+   "type": "FRAME",
+   "x": 14,
+   "y": 122,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item2Top",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item2Opt1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 46,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.item2Opt2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 84,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item2Opt3",
+   "type": "FRAME",
+   "x": 14,
+   "y": 122,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p5.item3Top",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 326,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.item3Opt1",
+   "type": "FRAME",
+   "x": 14,
+   "y": 46,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.item3Opt2",
+   "type": "FRAME",
+   "x": 14,
+   "y": 84,
+   "w": 326,
+   "h": 30,
+   "radius": 15,
+   "bg": null
+  },
+  {
+   "name": "p3.progressTop",
+   "type": "FRAME",
+   "x": 16,
+   "y": 16,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.progressTrack",
+   "type": "FRAME",
+   "x": 16,
+   "y": 50,
+   "w": 322,
+   "h": 6,
+   "radius": 3,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p3.investor1",
+   "type": "FRAME",
+   "x": 16,
+   "y": 66,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.investor2",
+   "type": "FRAME",
+   "x": 16,
+   "y": 100,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.investor3",
+   "type": "FRAME",
+   "x": 16,
+   "y": 134,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.term1",
+   "type": "FRAME",
+   "x": 16,
+   "y": 16,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.term2",
+   "type": "FRAME",
+   "x": 16,
+   "y": 48,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.term3",
+   "type": "FRAME",
+   "x": 16,
+   "y": 80,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p3.term4",
+   "type": "FRAME",
+   "x": 16,
+   "y": 112,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.summaryTop",
+   "type": "FRAME",
+   "x": 16,
+   "y": 16,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.delivery1",
+   "type": "FRAME",
+   "x": 16,
+   "y": 61,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.delivery2",
+   "type": "FRAME",
+   "x": 16,
+   "y": 95,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.delivery3",
+   "type": "FRAME",
+   "x": 16,
+   "y": 129,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.summaryTop",
+   "type": "FRAME",
+   "x": 16,
+   "y": 16,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.delivery1",
+   "type": "FRAME",
+   "x": 16,
+   "y": 61,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.delivery2",
+   "type": "FRAME",
+   "x": 16,
+   "y": 95,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p5.delivery3",
+   "type": "FRAME",
+   "x": 16,
+   "y": 129,
+   "w": 322,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "cover.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2015",
+   "type": "FRAME",
+   "x": 24,
+   "y": 0,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2018",
+   "type": "FRAME",
+   "x": 24,
+   "y": 108,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2021",
+   "type": "FRAME",
+   "x": 24,
+   "y": 216,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2024",
+   "type": "FRAME",
+   "x": 24,
+   "y": 324,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2026",
+   "type": "FRAME",
+   "x": 24,
+   "y": 432,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p1.stepbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 77,
+   "w": 354,
+   "h": 40,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p1.overview",
+   "type": "FRAME",
+   "x": 24,
+   "y": 129,
+   "w": 354,
+   "h": 118,
+   "radius": 22,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p1.needs",
+   "type": "FRAME",
+   "x": 24,
+   "y": 259,
+   "w": 354,
+   "h": 145,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p1.plansGrid",
+   "type": "FRAME",
+   "x": 24,
+   "y": 34,
+   "w": 354,
+   "h": 124,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p1.review",
+   "type": "FRAME",
+   "x": 24,
+   "y": 586,
+   "w": 354,
+   "h": 192,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p1.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p2.stepbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 81,
+   "w": 354,
+   "h": 40,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p2.founder",
+   "type": "FRAME",
+   "x": 24,
+   "y": 137,
+   "w": 354,
+   "h": 84,
+   "radius": 22,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p2.aiGrid",
+   "type": "FRAME",
+   "x": 24,
+   "y": 34,
+   "w": 354,
+   "h": 96,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p2.humanGrid",
+   "type": "FRAME",
+   "x": 24,
+   "y": 34,
+   "w": 354,
+   "h": 110,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "p2.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p3.stepbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 81,
+   "w": 354,
+   "h": 40,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p3.progress",
+   "type": "FRAME",
+   "x": 24,
+   "y": 389,
+   "w": 354,
+   "h": 174,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p3.terms",
+   "type": "FRAME",
+   "x": 24,
+   "y": 579,
+   "w": 354,
+   "h": 152,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p3.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p4.stepbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 81,
+   "w": 354,
+   "h": 40,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p4.hard1",
+   "type": "FRAME",
+   "x": 24,
+   "y": 0,
+   "w": 354,
+   "h": 64,
+   "radius": 18,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p4.hard2",
+   "type": "FRAME",
+   "x": 24,
+   "y": 74,
+   "w": 354,
+   "h": 64,
+   "radius": 18,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p4.hard3",
+   "type": "FRAME",
+   "x": 24,
+   "y": 148,
+   "w": 354,
+   "h": 64,
+   "radius": 18,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p4.total",
+   "type": "FRAME",
+   "x": 24,
+   "y": 703,
+   "w": 354,
+   "h": 52,
+   "radius": 26,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p4.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.stepbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 79,
+   "w": 354,
+   "h": 40,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.item1",
+   "type": "FRAME",
+   "x": 24,
+   "y": 171,
+   "w": 354,
+   "h": 166,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.item2",
+   "type": "FRAME",
+   "x": 24,
+   "y": 351,
+   "w": 354,
+   "h": 166,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.item3",
+   "type": "FRAME",
+   "x": 24,
+   "y": 531,
+   "w": 354,
+   "h": 128,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.summary",
+   "type": "FRAME",
+   "x": 24,
+   "y": 673,
+   "w": 354,
+   "h": 169,
+   "radius": 20,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.profile",
+   "type": "FRAME",
+   "x": 24,
+   "y": 131,
+   "w": 354,
+   "h": 96,
+   "radius": 24,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.menu",
+   "type": "FRAME",
+   "x": 24,
+   "y": 327,
+   "w": 354,
+   "h": 276,
+   "radius": 22,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.lang",
+   "type": "FRAME",
+   "x": 24,
+   "y": 621,
+   "w": 354,
+   "h": 48,
+   "radius": 24,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.stepbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 79,
+   "w": 354,
+   "h": 40,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.item1",
+   "type": "FRAME",
+   "x": 24,
+   "y": 171,
+   "w": 354,
+   "h": 166,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.item2",
+   "type": "FRAME",
+   "x": 24,
+   "y": 351,
+   "w": 354,
+   "h": 166,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.item3",
+   "type": "FRAME",
+   "x": 24,
+   "y": 531,
+   "w": 354,
+   "h": 128,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "p5.summary",
+   "type": "FRAME",
+   "x": 24,
+   "y": 673,
+   "w": 354,
+   "h": 169,
+   "radius": 20,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "p5.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.profile",
+   "type": "FRAME",
+   "x": 24,
+   "y": 131,
+   "w": 354,
+   "h": 96,
+   "radius": 24,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.menu",
+   "type": "FRAME",
+   "x": 24,
+   "y": 327,
+   "w": 354,
+   "h": 276,
+   "radius": 22,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.lang",
+   "type": "FRAME",
+   "x": 24,
+   "y": 621,
+   "w": 354,
+   "h": 48,
+   "radius": 24,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "me.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "screen.cover",
+   "type": "FRAME",
+   "x": 80,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.film",
+   "type": "FRAME",
+   "x": 562,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.project1",
+   "type": "FRAME",
+   "x": 1044,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.project2",
+   "type": "FRAME",
+   "x": 1526,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.project3",
+   "type": "FRAME",
+   "x": 2008,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.project4",
+   "type": "FRAME",
+   "x": 2490,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.project5",
+   "type": "FRAME",
+   "x": 2972,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.project5",
+   "type": "FRAME",
+   "x": 2972,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.me",
+   "type": "FRAME",
+   "x": 3454,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "screen.me",
+   "type": "FRAME",
+   "x": 3454,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  }
+ ],
+ "allFrames": [
+  {
+   "name": "iOS Home 指示条",
+   "type": "FRAME",
+   "x": null,
+   "y": null,
+   "w": null,
+   "h": null,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "@kui-component/ios-status-bar/0/ios-status-bar.signal",
+   "type": "FRAME",
+   "x": 0,
+   "y": 1,
+   "w": 18,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "@kui-component/ios-status-bar/0/ios-status-bar.wifi",
+   "type": "FRAME",
+   "x": 24,
+   "y": 1,
+   "w": 17,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "@kui-component/ios-status-bar/0/ios-status-bar.battery",
+   "type": "FRAME",
+   "x": 47,
+   "y": 0,
+   "w": 27,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "@kui-component/ios-status-bar/0/ios-status-bar.icons",
+   "type": "FRAME",
+   "x": 108,
+   "y": 23,
+   "w": 74,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "iOS 状态栏（竖屏）",
+   "type": "FRAME",
+   "x": null,
+   "y": null,
+   "w": null,
+   "h": null,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "device=notch",
+   "type": "FRAME",
+   "x": 0,
+   "y": 1,
+   "w": 18,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "device=notch",
+   "type": "FRAME",
+   "x": 24,
+   "y": 1,
+   "w": 17,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "device=notch",
+   "type": "FRAME",
+   "x": 47,
+   "y": 0,
+   "w": 27,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "device=notch",
+   "type": "FRAME",
+   "x": 108,
+   "y": 17,
+   "w": 74,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light",
+   "type": "FRAME",
+   "x": 0,
+   "y": 1,
+   "w": 18,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light",
+   "type": "FRAME",
+   "x": 24,
+   "y": 1,
+   "w": 17,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light",
+   "type": "FRAME",
+   "x": 47,
+   "y": 0,
+   "w": 27,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light",
+   "type": "FRAME",
+   "x": 108,
+   "y": 23,
+   "w": 74,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light, device=notch",
+   "type": "FRAME",
+   "x": 0,
+   "y": 1,
+   "w": 18,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light, device=notch",
+   "type": "FRAME",
+   "x": 24,
+   "y": 1,
+   "w": 17,
+   "h": 12,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light, device=notch",
+   "type": "FRAME",
+   "x": 47,
+   "y": 0,
+   "w": 27,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "style=light, device=notch",
+   "type": "FRAME",
+   "x": 108,
+   "y": 17,
+   "w": 74,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "cover.chipIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 11,
+   "w": 13,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "cover.chip",
+   "type": "FRAME",
+   "x": 24,
+   "y": 84,
+   "w": 104,
+   "h": 34,
+   "radius": 17,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "cover.startIcon",
+   "type": "FRAME",
+   "x": 104,
+   "y": 18,
+   "w": 13,
+   "h": 13,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "cover.start",
+   "type": "FRAME",
+   "x": 24,
+   "y": 724,
+   "w": 156,
+   "h": 48,
+   "radius": 24,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "tab.cover.activeIcon",
+   "type": "FRAME",
+   "x": 16,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.cover.active",
+   "type": "FRAME",
+   "x": 10,
+   "y": 10,
+   "w": 78,
+   "h": 44,
+   "radius": 22,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "tab.cover.filmIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.cover.film",
+   "type": "FRAME",
+   "x": 103,
+   "y": 10,
+   "w": 74,
+   "h": 44,
+   "radius": 22,
+   "bg": null
+  },
+  {
+   "name": "tab.cover.projectIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.cover.project",
+   "type": "FRAME",
+   "x": 192,
+   "y": 10,
+   "w": 74,
+   "h": 44,
+   "radius": 22,
+   "bg": null
+  },
+  {
+   "name": "tab.cover.meIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.cover.me",
+   "type": "FRAME",
+   "x": 282,
+   "y": 10,
+   "w": 62,
+   "h": 44,
+   "radius": 22,
+   "bg": null
+  },
+  {
+   "name": "cover.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "screen.cover",
+   "type": "FRAME",
+   "x": 80,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.header",
+   "type": "FRAME",
+   "x": 0,
+   "y": 79,
+   "w": 402,
+   "h": 90,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2015Info",
+   "type": "FRAME",
+   "x": 98,
+   "y": 22,
+   "w": 187,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2015",
+   "type": "FRAME",
+   "x": 24,
+   "y": 0,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2018Plus",
+   "type": "FRAME",
+   "x": 29,
+   "y": 15,
+   "w": 14,
+   "h": 14,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2018Slot",
+   "type": "FRAME",
+   "x": 12,
+   "y": 12,
+   "w": 72,
+   "h": 72,
+   "radius": 14,
+   "bg": null
+  },
+  {
+   "name": "film.cell2018Info",
+   "type": "FRAME",
+   "x": 98,
+   "y": 22,
+   "w": 187,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2018",
+   "type": "FRAME",
+   "x": 24,
+   "y": 108,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2021Info",
+   "type": "FRAME",
+   "x": 98,
+   "y": 22,
+   "w": 187,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2021",
+   "type": "FRAME",
+   "x": 24,
+   "y": 216,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2024Plus",
+   "type": "FRAME",
+   "x": 29,
+   "y": 15,
+   "w": 14,
+   "h": 14,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2024Slot",
+   "type": "FRAME",
+   "x": 12,
+   "y": 12,
+   "w": 72,
+   "h": 72,
+   "radius": 14,
+   "bg": null
+  },
+  {
+   "name": "film.cell2024Info",
+   "type": "FRAME",
+   "x": 98,
+   "y": 22,
+   "w": 187,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2024",
+   "type": "FRAME",
+   "x": 24,
+   "y": 324,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.cell2026Info",
+   "type": "FRAME",
+   "x": 98,
+   "y": 22,
+   "w": 187,
+   "h": 52,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.cell2026",
+   "type": "FRAME",
+   "x": 24,
+   "y": 432,
+   "w": 354,
+   "h": 96,
+   "radius": 20,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "film.timeline",
+   "type": "FRAME",
+   "x": 0,
+   "y": 189,
+   "w": 402,
+   "h": 528,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "film.link",
+   "type": "FRAME",
+   "x": 0,
+   "y": 737,
+   "w": 402,
+   "h": 24,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.film.coverIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.film.cover",
+   "type": "FRAME",
+   "x": 10,
+   "y": 10,
+   "w": 74,
+   "h": 44,
+   "radius": 22,
+   "bg": null
+  },
+  {
+   "name": "tab.film.activeIcon",
+   "type": "FRAME",
+   "x": 16,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.film.active",
+   "type": "FRAME",
+   "x": 99,
+   "y": 10,
+   "w": 78,
+   "h": 44,
+   "radius": 22,
+   "bg": "#2e3134"
+  },
+  {
+   "name": "tab.film.projectIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.film.project",
+   "type": "FRAME",
+   "x": 192,
+   "y": 10,
+   "w": 74,
+   "h": 44,
+   "radius": 22,
+   "bg": null
+  },
+  {
+   "name": "tab.film.meIcon",
+   "type": "FRAME",
+   "x": 14,
+   "y": 14,
+   "w": 16,
+   "h": 16,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "tab.film.me",
+   "type": "FRAME",
+   "x": 282,
+   "y": 10,
+   "w": 62,
+   "h": 44,
+   "radius": 22,
+   "bg": null
+  },
+  {
+   "name": "film.tabbar",
+   "type": "FRAME",
+   "x": 24,
+   "y": 786,
+   "w": 354,
+   "h": 64,
+   "radius": 32,
+   "bg": "#ffffff"
+  },
+  {
+   "name": "screen.film",
+   "type": "FRAME",
+   "x": 562,
+   "y": 96,
+   "w": 402,
+   "h": 874,
+   "radius": null,
+   "bg": null
+  },
+  {
+   "name": "step.p1.active",
+   "type": "FRAME",
+   "x": 4,
+   "y": 4,
+   "w": 52,
+   "h": 32,
+   "radius": 16,
+   "bg": "#2e3134"
+  }
+ ],
+ "topColors": [
+  [
+   "#26282b",
+   234
+  ],
+  [
+   "#767a80",
+   219
+  ],
+  [
+   "#a9acb1",
+   159
+  ],
+  [
+   "#ffffff",
+   112
+  ],
+  [
+   "#f4f5f6",
+   85
+  ],
+  [
+   "#000000",
+   46
+  ],
+  [
+   "#2e3134",
+   45
+  ],
+  [
+   "#ffffffb3",
+   36
+  ]
+ ],
+ "sampleTexts": [
+  {
+   "text": "9:41",
+   "x": 27,
+   "y": 19,
+   "w": 81,
+   "size": 17,
+   "font": "Helvetica Neue Semi Bold",
+   "color": "#000000",
+   "lh": 22
+  },
+  {
+   "text": "9:41",
+   "x": 27,
+   "y": 13,
+   "w": 81,
+   "size": 17,
+   "font": "Helvetica Neue Semi Bold",
+   "color": "#000000",
+   "lh": 22
+  },
+  {
+   "text": "9:41",
+   "x": 27,
+   "y": 19,
+   "w": 81,
+   "size": 17,
+   "font": "Helvetica Neue Semi Bold",
+   "color": "#ffffff",
+   "lh": 22
+  },
+  {
+   "text": "9:41",
+   "x": 27,
+   "y": 13,
+   "w": 81,
+   "size": 17,
+   "font": "Helvetica Neue Semi Bold",
+   "color": "#ffffff",
+   "lh": 22
+  },
+  {
+   "text": "01 封面",
+   "x": 80,
+   "y": 28,
+   "w": 116,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "02 底片 · 十一年",
+   "x": 562,
+   "y": 28,
+   "w": 268,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "03 项目 · 立项",
+   "x": 1044,
+   "y": 28,
+   "w": 234,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "04 项目 · 团队",
+   "x": 1526,
+   "y": 28,
+   "w": 234,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "05 项目 · 投资",
+   "x": 2008,
+   "y": 28,
+   "w": 234,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "06 项目 · 选型",
+   "x": 2490,
+   "y": 28,
+   "w": 234,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "07 项目 · 下单",
+   "x": 2972,
+   "y": 28,
+   "w": 234,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "08 我",
+   "x": 3454,
+   "y": 28,
+   "w": 82,
+   "size": 34,
+   "font": "Inter Bold",
+   "color": "#000000",
+   "lh": 24
+  },
+  {
+   "text": "25 号底片",
+   "x": 33,
+   "y": 5,
+   "w": 57,
+   "size": 13,
+   "font": "Inter Medium",
+   "color": "#ffffff",
+   "lh": 24
+  },
+  {
+   "text": "把「想做」",
+   "x": 24,
+   "y": 548,
+   "w": 180,
+   "size": 36,
+   "font": "Inter Bold",
+   "color": "#ffffff",
+   "lh": 24
+  },
+  {
+   "text": "变成「在做」",
+   "x": 24,
+   "y": 598,
+   "w": 216,
+   "size": 36,
+   "font": "Inter Bold",
+   "color": "#ffffff",
+   "lh": 24
+  },
+  {
+   "text": "十一年，四格已显影",
+   "x": 24,
+   "y": 664,
+   "w": 117,
+   "size": 13,
+   "font": "Inter Regular",
+   "color": "#ffffffb3",
+   "lh": 24
+  },
+  {
+   "text": "还剩二十一格，等你走到",
+   "x": 24,
+   "y": 686,
+   "w": 143,
+   "size": 13,
+   "font": "Inter Regular",
+   "color": "#ffffffb3",
+   "lh": 24
+  },
+  {
+   "text": "轻触开始",
+   "x": 39,
+   "y": 12,
+   "w": 56,
+   "size": 14,
+   "font": "Inter Semi Bold",
+   "color": "#ffffff",
+   "lh": 24
+  },
+  {
+   "text": "封面",
+   "x": 38,
+   "y": 10,
+   "w": 24,
+   "size": 12,
+   "font": "Inter Semi Bold",
+   "color": "#26282b",
+   "lh": 24
+  },
+  {
+   "text": "底片",
+   "x": 36,
+   "y": 10,
+   "w": 24,
+   "size": 12,
+   "font": "Inter Medium",
+   "color": "#ffffffb3",
+   "lh": 24
+  },
+  {
+   "text": "项目",
+   "x": 36,
+   "y": 10,
+   "w": 24,
+   "size": 12,
+   "font": "Inter Medium",
+   "color": "#ffffffb3",
+   "lh": 24
+  },
+  {
+   "text": "我",
+   "x": 36,
+   "y": 10,
+   "w": 12,
+   "size": 12,
+   "font": "Inter Medium",
+   "color": "#ffffffb3",
+   "lh": 24
+  },
+  {
+   "text": "个人信息记录",
+   "x": 24,
+   "y": 6,
+   "w": 354,
+   "size": 12,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "十一年，螺旋上升",
+   "x": 24,
+   "y": 36,
+   "w": 354,
+   "size": 24,
+   "font": "Inter Bold",
+   "color": "#26282b",
+   "lh": 24
+  },
+  {
+   "text": "越往上越近，点开任意一格，照片可以随时插进去",
+   "x": 24,
+   "y": 66,
+   "w": 354,
+   "size": 12,
+   "font": "Inter Regular",
+   "color": "#767a80",
+   "lh": 24
+  },
+  {
+   "text": "文案 · 被退稿",
+   "x": 0,
+   "y": 0,
+   "w": 187,
+   "size": 14,
+   "font": "Inter Semi Bold",
+   "color": "#26282b",
+   "lh": 24
+  },
+  {
+   "text": "第 1 年",
+   "x": 0,
+   "y": 28,
+   "w": 187,
+   "size": 11,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "2015",
+   "x": 299,
+   "y": 36,
+   "w": 43,
+   "size": 20,
+   "font": "Inter Light",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "插入照片",
+   "x": 16,
+   "y": 33,
+   "w": 40,
+   "size": 10,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "访谈 40 场",
+   "x": 0,
+   "y": 0,
+   "w": 187,
+   "size": 14,
+   "font": "Inter Semi Bold",
+   "color": "#26282b",
+   "lh": 24
+  },
+  {
+   "text": "第 4 年",
+   "x": 0,
+   "y": 28,
+   "w": 187,
+   "size": 11,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "2018",
+   "x": 299,
+   "y": 36,
+   "w": 43,
+   "size": 20,
+   "font": "Inter Light",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "组件化 · 带 3 人",
+   "x": 0,
+   "y": 0,
+   "w": 187,
+   "size": 14,
+   "font": "Inter Semi Bold",
+   "color": "#26282b",
+   "lh": 24
+  },
+  {
+   "text": "第 6 年",
+   "x": 0,
+   "y": 28,
+   "w": 187,
+   "size": 11,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "2021",
+   "x": 299,
+   "y": 36,
+   "w": 43,
+   "size": 20,
+   "font": "Inter Light",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "插入照片",
+   "x": 16,
+   "y": 33,
+   "w": 40,
+   "size": 10,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "定价 · 留存 +8%",
+   "x": 0,
+   "y": 0,
+   "w": 187,
+   "size": 14,
+   "font": "Inter Semi Bold",
+   "color": "#26282b",
+   "lh": 24
+  },
+  {
+   "text": "第 9 年",
+   "x": 0,
+   "y": 28,
+   "w": 187,
+   "size": 11,
+   "font": "Inter Regular",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "2024",
+   "x": 299,
+   "y": 36,
+   "w": 43,
+   "size": 20,
+   "font": "Inter Light",
+   "color": "#a9acb1",
+   "lh": 24
+  },
+  {
+   "text": "一个人上线",
+   "x": 0,
+   "y": 0,
+   "w": 187,
+   "size": 14,
+   "font": "Inter Semi Bold",
+   "color": "#26282b",
+   "lh": 24
+  }
+ ]
+}

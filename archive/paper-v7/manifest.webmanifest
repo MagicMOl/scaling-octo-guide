@@ -1,0 +1,17 @@
+{
+  "name": "25号底片 · 个人经历档案",
+  "short_name": "25号底片",
+  "description": "整理十一年经历，把想做的事推到能开工",
+  "lang": "zh-CN",
+  "start_url": "./dir-1-v7.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6EFE2",
+  "theme_color": "#1C1913",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
