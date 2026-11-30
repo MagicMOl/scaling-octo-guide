@@ -256,12 +256,18 @@
 
   document.getElementById('promoteBtn').onclick = function () {
     if (!current) return;
-    store.setStatus(current.id, 'worth').then(function () {
-      var v = document.getElementById('verdictCard');
-      v.animate(
-        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }],
-        { duration: 260, easing: 'ease-out' }
-      ).onfinish = function () { refresh().then(function () { show('list'); }); };
+    var item = current;
+    store.setStatus(item.id, 'worth').then(function () {
+      // 交接给立项页：文本 + 判定 + 背景卡
+      try {
+        localStorage.setItem('zuoguo.handoff.v1', JSON.stringify({
+          text: item.text,
+          verdict: (item.analysis && item.analysis.verdict) || 'maybe',
+          ctx: loadCtx(),
+          at: Date.now(),
+        }));
+      } catch (e) {}
+      window.location.href = '../dir-1-v7.html#project';
     });
   };
 

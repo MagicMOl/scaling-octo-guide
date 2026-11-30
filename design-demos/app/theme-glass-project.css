@@ -345,3 +345,19 @@
 
 /* 修正：早先给 .review 设过 order:2，在 grid 里会把它挤到末尾 */
 .scr[data-name="project"] .review { order: 0 !important; }
+
+/* 灵感 → 立项 的来源条 */
+.scr[data-name="project"] .idea-src {
+  display: flex; align-items: center; gap: 8px;
+  margin: 12px 0 0; padding: 10px 12px;
+  background: rgba(255, 255, 255, .62);
+  border-radius: 14px; box-shadow: var(--g-shadow);
+  font-size: 11px; color: var(--g-sec);
+}
+.scr[data-name="project"] .idea-src b { color: var(--g-ink); font-weight: 600; }
+.scr[data-name="project"] .idea-src span {
+  height: 20px; padding: 0 8px; border-radius: 10px;
+  background: var(--g-dark); color: #fff;
+  display: inline-flex; align-items: center; font-size: 10px;
+}
+.scr[data-name="project"] .idea-src i { margin-left: auto; font-style: normal; color: var(--g-ter); cursor: pointer; }
