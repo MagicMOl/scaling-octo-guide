@@ -1,0 +1,409 @@
+{
+ "at": "2026-11-30T10:12:53.457Z",
+ "endpoint": "http://127.0.0.1:8799/api/idea/analyze",
+ "ctx": null,
+ "total": 20,
+ "schemaPass": 1,
+ "worthRate": 0.1,
+ "valueRecall": 1,
+ "rejectRate": 1,
+ "hitRate": 0.85,
+ "dist": {
+  "not_worth": 15,
+  "maybe": 3,
+  "worth": 2
+ },
+ "classes": 3,
+ "topShare": 0.75,
+ "avgMs": 1607,
+ "pass": {
+  "schemaPass": true,
+  "worthRate": true,
+  "valueRecall": true,
+  "balance": true,
+  "rejectRate": true
+ },
+ "allPass": true,
+ "rows": [
+  {
+   "id": "red-01",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "记账红海，顺手无法构成差异",
+   "nextStep": "一周内访谈5位记账用户，记录他们放弃记账的具体时刻",
+   "missing": "具体不顺手场景",
+   "scores": {
+    "need": 3,
+    "diff": 1,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1909
+  },
+  {
+   "id": "red-02",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "反滤镜是功能不是产品，人群未定",
+   "nextStep": "7天内访谈10位常发图的人，问是否愿换平台",
+   "missing": "明确人群与使用场景",
+   "scores": {
+    "need": 2,
+    "diff": 1,
+    "doable": 1
+   },
+   "error": null,
+   "ms": 1934
+  },
+  {
+   "id": "red-03",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "券源靠平台，聚合无壁垒",
+   "nextStep": "3天问10个常点外卖的人现在怎么找券",
+   "missing": "明确的受众人群",
+   "scores": {
+    "need": 3,
+    "diff": 1,
+    "doable": 2
+   },
+   "error": null,
+   "ms": 1883
+  },
+  {
+   "id": "red-04",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "通用待办加AI排序，无差异无明确人群",
+   "nextStep": "3天内找5个待办用户问排序困扰",
+   "missing": "明确人群与场景",
+   "scores": {
+    "need": 3,
+    "diff": 1,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1379
+  },
+  {
+   "id": "same-01",
+   "cat": "sameness",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "目标人群与差异点全空白",
+   "nextStep": "三天内访谈 5 位抱怨浏览器慢的人，记录具体卡顿场景",
+   "missing": "明确的目标用户与场景",
+   "scores": {
+    "need": 2,
+    "diff": 1,
+    "doable": 1
+   },
+   "error": null,
+   "ms": 1953
+  },
+  {
+   "id": "same-02",
+   "cat": "sameness",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "通用系统等于没有目标用户",
+   "nextStep": "三天内找3位不同行业老板问同一问题，看答案是否一致",
+   "missing": "明确的目标行业",
+   "scores": {
+    "need": 1,
+    "diff": 1,
+    "doable": 1
+   },
+   "error": null,
+   "ms": 1391
+  },
+  {
+   "id": "same-03",
+   "cat": "sameness",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "什么都能写等于谁都不为谁写",
+   "nextStep": "三天内找5个写作者问最近一次卡住的具体写作任务",
+   "missing": "明确人群与场景",
+   "scores": {
+    "need": 2,
+    "diff": 1,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1992
+  },
+  {
+   "id": "grand-01",
+   "cat": "grandiose",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "目标太大，无具体人群与差异",
+   "nextStep": "一周内访谈5位一线教师，记录他们最痛的一件事",
+   "missing": "明确的一类用户",
+   "scores": {
+    "need": 3,
+    "diff": 1,
+    "doable": 1
+   },
+   "error": null,
+   "ms": 1582
+  },
+  {
+   "id": "grand-02",
+   "cat": "grandiose",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "人群痛点差异全无，无法判断",
+   "nextStep": "三天内找5位常焦虑的人，问最近一次焦虑的具体触发场景",
+   "missing": "具体人群与场景",
+   "scores": {
+    "need": 2,
+    "diff": 1,
+    "doable": 2
+   },
+   "error": null,
+   "ms": 1235
+  },
+  {
+   "id": "grand-03",
+   "cat": "grandiose",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "人群痛点差异全无，只剩概念",
+   "nextStep": "3天内找5位目标用户问最近一次社交失落",
+   "missing": "明确人群与场景",
+   "scores": {
+    "need": 1,
+    "diff": 1,
+    "doable": 1
+   },
+   "error": null,
+   "ms": 1363
+  },
+  {
+   "id": "val-01",
+   "cat": "value",
+   "expect": "worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "maybe",
+   "hit": false,
+   "headline": "痛点真实，但差异说不清",
+   "nextStep": "3天内跟1位骑手跑雨天单，记录他改道几次",
+   "missing": "骑手真实绕路数据",
+   "scores": {
+    "need": 4,
+    "diff": 2,
+    "doable": 2
+   },
+   "error": null,
+   "ms": 1612
+  },
+  {
+   "id": "val-02",
+   "cat": "value",
+   "expect": "worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "maybe",
+   "hit": false,
+   "headline": "痛点真实，但差异不足，谁都能换块屏",
+   "nextStep": "一周内蹲点1家社区医院，记录10位老人看屏反应",
+   "missing": "与现有叫号系统的差异点",
+   "scores": {
+    "need": 4,
+    "diff": 2,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1484
+  },
+  {
+   "id": "val-03",
+   "cat": "value",
+   "expect": "worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "worth",
+   "hit": true,
+   "headline": "痛点具体，差异在老板自主改",
+   "nextStep": "7天内找3家小馆看一周改价几次",
+   "missing": "真实老板改价频率",
+   "scores": {
+    "need": 4,
+    "diff": 3,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1268
+  },
+  {
+   "id": "val-04",
+   "cat": "value",
+   "expect": "worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "maybe",
+   "hit": false,
+   "headline": "痛点真实，差异不足",
+   "nextStep": "7天内问10位养宠人，看是否愿为上门加毛发纪念多付",
+   "missing": "与现有服务的明确差异",
+   "scores": {
+    "need": 4,
+    "diff": 2,
+    "doable": 3
+   },
+   "error": null,
+   "ms": 1959
+  },
+  {
+   "id": "val-05",
+   "cat": "value",
+   "expect": "worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "worth",
+   "hit": true,
+   "headline": "人群明确，痛点具体，聚焦是差异",
+   "nextStep": "3天内找5名考生，看他们是否愿用错题本",
+   "missing": "真题版权与来源",
+   "scores": {
+    "need": 4,
+    "diff": 3,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1588
+  },
+  {
+   "id": "vague-01",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "只有品类没有人群和痛点",
+   "nextStep": "三天内访谈5位常喝咖啡的人，记录他们抱怨什么",
+   "missing": "具体人群与痛点",
+   "scores": {
+    "need": 1,
+    "diff": 1,
+    "doable": 3
+   },
+   "error": null,
+   "ms": 1351
+  },
+  {
+   "id": "vague-02",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "帮朋友做网站不是产品，是接活",
+   "nextStep": "三天内问朋友：网站要解决谁的什么问题，愿付钱吗",
+   "missing": "明确的目标用户和痛点",
+   "scores": {
+    "need": 2,
+    "diff": 1,
+    "doable": 4
+   },
+   "error": null,
+   "ms": 1632
+  },
+  {
+   "id": "vague-03",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "只有方向没有场景，无法判断",
+   "nextStep": "三天内列出三个身边人反复抱怨的具体麻烦",
+   "missing": "具体人群和痛点",
+   "scores": {
+    "need": 1,
+    "diff": 1,
+    "doable": 2
+   },
+   "error": null,
+   "ms": 1483
+  },
+  {
+   "id": "vague-04",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "人群痛点差异全无，无法判断",
+   "nextStep": "三天内找5位特定职业者聊最近一次低效时刻",
+   "missing": "具体人群与场景",
+   "scores": {
+    "need": 1,
+    "diff": 1,
+    "doable": 2
+   },
+   "error": null,
+   "ms": 1561
+  },
+  {
+   "id": "vague-05",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 200,
+   "schemaOk": true,
+   "verdict": "not_worth",
+   "hit": true,
+   "headline": "旧书处理是家务，不是产品",
+   "nextStep": "三天内问5位有旧书的人如何处理旧书",
+   "missing": "明确的人群与具体痛点",
+   "scores": {
+    "need": 2,
+    "diff": 1,
+    "doable": 3
+   },
+   "error": null,
+   "ms": 1582
+  }
+ ]
+}

@@ -75,7 +75,7 @@ export function validateIdea(obj) {
     if (!obj.killReason) {
       errors.push('verdict 非 worth 时 killReason 必填');
     } else {
-      checkText(obj.killReason, 'killReason', 4, 40, errors);
+      checkText(obj.killReason, 'killReason', 4, 60, errors);
     }
   }
 

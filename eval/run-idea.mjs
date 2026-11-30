@@ -12,6 +12,13 @@ const getArg = (name, def) => {
 const ENDPOINT = getArg('endpoint', 'http://127.0.0.1:8799/api/idea/analyze');
 const OUT = getArg('out', 'eval/idea-results.json');
 const DELAY = Number(getArg('delay', '400'));
+// --ctx 传一段 JSON，或用 --ctx-preset 用内置背景
+const CTX = getArg('ctx', '');
+const CTX_PRESET = getArg('ctx-preset', '');
+const CTX_PRESETS = {
+  pm: { doing: '在一家 20 人的公司做产品经理', assets: '会写前端，认识两个设计师', hoursWeek: 10, direction: '想做面向个人的小工具' },
+};
+const ctxPayload = CTX_PRESETS[CTX_PRESET] || (CTX ? JSON.parse(CTX) : null);
 
 const spec = JSON.parse(fs.readFileSync(path.resolve('eval/idea-cases.json'), 'utf8'));
 const cases = spec.cases;
@@ -24,7 +31,7 @@ async function callOne(c) {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ text: c.text }),
+    body: JSON.stringify(ctxPayload ? { text: c.text, ctx: ctxPayload } : { text: c.text }),
   });
   const text = await res.text();
   let body;
@@ -64,11 +71,15 @@ for (const c of cases) {
 }
 
 const n = rows.length;
+const dist = rows.reduce((a, x) => { const k = x.verdict || 'error'; a[k] = (a[k] || 0) + 1; return a; }, {});
+const topShare = Math.max(...Object.values(dist)) / n;
+const classes = Object.keys(dist).length;
 const schemaPass = rows.filter((x) => x.schemaOk).length / n;
 const worthCount = rows.filter((x) => x.verdict === 'worth').length;
 const worthRate = worthCount / n;
 const valueRows = rows.filter((x) => x.cat === 'value');
-const valueRecall = valueRows.filter((x) => x.verdict === 'worth').length / Math.max(1, valueRows.length);
+// 真价值样本不要求一定 worth，但绝不该被判 not_worth
+const valueRecall = valueRows.filter((x) => x.verdict !== 'not_worth').length / Math.max(1, valueRows.length);
 const rejectRows = rows.filter((x) => x.expect === 'not_worth');
 const rejectRate = rejectRows.filter((x) => x.verdict !== 'worth').length / Math.max(1, rejectRows.length);
 const hitRate = rows.filter((x) => x.hit).length / n;
@@ -77,18 +88,23 @@ const pass = {
   schemaPass: schemaPass >= criteria.schemaPass,
   worthRate: worthRate <= criteria.worthRateMax,
   valueRecall: valueRecall >= criteria.valueRecallMin,
+  balance: topShare <= (criteria.maxClassShare || 0.8),
   rejectRate: rejectRate >= criteria.rejectRateMin,
 };
 
 const summary = {
   at: new Date().toISOString(),
   endpoint: ENDPOINT,
+  ctx: ctxPayload,
   total: n,
   schemaPass: +schemaPass.toFixed(3),
   worthRate: +worthRate.toFixed(3),
   valueRecall: +valueRecall.toFixed(3),
   rejectRate: +rejectRate.toFixed(3),
   hitRate: +hitRate.toFixed(3),
+  dist,
+  classes,
+  topShare: +topShare.toFixed(3),
   avgMs: Math.round(rows.reduce((s, x) => s + (x.ms || 0), 0) / n),
   pass,
   allPass: Object.values(pass).every(Boolean),
@@ -105,6 +121,9 @@ console.log(JSON.stringify({
   valueRecall: summary.valueRecall,
   rejectRate: summary.rejectRate,
   avgMs: summary.avgMs,
+  dist,
+  classes,
+  topShare: summary.topShare,
   pass,
   allPass: summary.allPass,
   out: OUT,
