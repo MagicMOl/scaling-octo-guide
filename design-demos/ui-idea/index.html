@@ -196,6 +196,23 @@
   }
   .pbtn.danger { color: #b03a28; }
 
+  /* 背景卡字段 */
+  .field { padding: 10px 0; border-bottom: 1px solid rgba(38, 40, 40, .07); }
+  .field label { display: block; font-size: 11px; color: var(--ter); letter-spacing: .1em; }
+  .field input {
+    margin-top: 6px; width: 100%; border: 0; background: transparent; outline: none;
+    font: 400 14px/1.5 inherit; color: var(--ink);
+  }
+  .field input::placeholder { color: var(--ter); }
+  .hours { display: flex; align-items: baseline; gap: 6px; }
+  .hours span { font-size: 12px; color: var(--sec); }
+
+  .ctx-pill {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+    border-radius: 14px; background: rgba(255, 255, 255, .55); font-size: 11px; color: var(--sec);
+    cursor: pointer; margin-left: auto;
+  }
+  .ctx-pill.on { background: var(--dark); color: #fff; }
   /* ---------- 底部导航 ---------- */
   .tabbar {
     position: absolute; left: 24px; right: 24px; bottom: 24px; height: 64px; z-index: 6;
@@ -263,6 +280,10 @@
   @supports not (backdrop-filter: blur(1px)) {
     .card, .idea, .capture, .tabbar, .composer .sheet { background: rgba(255, 255, 255, .94); }
   }
+  /* 每周时长这一行：输入占满，单位不换行 */
+  .field .hours { display: flex; align-items: baseline; gap: 6px; }
+  .field .hours input { flex: 1 1 auto; min-width: 0; }
+  .field .hours span { flex: 0 0 auto; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -278,7 +299,7 @@
   <!-- ============ 屏 1：灵感库 ============ -->
   <div class="view on" id="view-list">
     <div class="scroll">
-      <div style="margin-top:22px" class="h1">灵感库</div>
+      <div style="margin-top:22px;display:flex;align-items:center;gap:10px"><div class="h1">灵感库</div><div class="ctx-pill" id="toCtx">背景 未填</div></div>
       <div class="sub">7 条待判断 · 想法只存在这台手机</div>
 
       <div class="capture" id="openComposer">
@@ -422,6 +443,48 @@
     </div>
   </div>
 
+  <!-- ============ 屏 4：背景卡 ============ -->
+  <div class="view" id="view-ctx">
+    <div class="scroll">
+      <div class="back" style="position:static;margin-top:22px;margin-bottom:10px" id="backBtn3">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
+      </div>
+      <div class="h1">背景</div>
+      <div class="sub">填了，判断会贴合你；不填也能用，只是建议会更通用</div>
+
+      <div class="sect card" style="margin-top:18px">
+        <div class="field">
+          <label>你在做什么</label>
+          <input id="ctxDoing" placeholder="例：在一家 20 人的公司做产品" maxlength="40">
+        </div>
+        <div class="field">
+          <label>手里有什么</label>
+          <input id="ctxAssets" placeholder="例：会写代码，认识两个设计师" maxlength="40">
+        </div>
+        <div class="field">
+          <label>每周能投入</label>
+          <div class="hours">
+            <input id="ctxHours" type="number" min="0" max="168" placeholder="10" style="text-align:left">
+            <span>小时</span>
+          </div>
+        </div>
+        <div class="field" style="border-bottom:0">
+          <label>想去的方向</label>
+          <input id="ctxDirection" placeholder="例：想做面向个人的小工具" maxlength="40">
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:18px">
+        <button class="btn ghost" id="ctxSkip">先跳过</button>
+        <button class="btn solid" id="ctxSave">保存</button>
+      </div>
+
+      <div class="ai-note" style="margin-top:14px">
+        <span class="badge">本机</span>
+        <span>四项都不上传，只存在这台手机；判断时会随灵感一起发送，服务端不保存。</span>
+      </div>
+    </div>
+  </div>
   <!-- 底部导航 -->
   <div class="tabbar">
     <div class="tab on">
@@ -459,7 +522,7 @@
 <script>
 (function () {
   var phone = document.getElementById('phone');
-  var views = { list: document.getElementById('view-list'), detail: document.getElementById('view-detail'), privacy: document.getElementById('view-privacy') };
+  var views = { list: document.getElementById('view-list'), detail: document.getElementById('view-detail'), privacy: document.getElementById('view-privacy'), ctx: document.getElementById('view-ctx') };
 
   function show(name) {
     Object.keys(views).forEach(function (k) { views[k].classList.toggle('on', k === name); });
@@ -561,6 +624,50 @@
     el.onclick = function () { el.classList.toggle('on'); };
   });
 
+
+  // ---------- 背景卡：本机存储 ----------
+  var CTX_KEY = 'zuoguo.ctx.v1';
+  function loadCtx() {
+    try { return JSON.parse(localStorage.getItem(CTX_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function saveCtx(c) {
+    try { localStorage.setItem(CTX_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+  function ctxFilled(c) {
+    return ['doing', 'assets', 'direction'].filter(function (k) { return c && c[k]; }).length
+      + (c && c.hoursWeek ? 1 : 0);
+  }
+  function refreshCtxPill() {
+    var n = ctxFilled(loadCtx());
+    var el = document.getElementById('toCtx');
+    el.textContent = n ? '背景 已填 ' + n + ' 项' : '背景 未填';
+    el.classList.toggle('on', n > 0);
+  }
+  function openCtx() {
+    var c = loadCtx();
+    document.getElementById('ctxDoing').value = c.doing || '';
+    document.getElementById('ctxAssets').value = c.assets || '';
+    document.getElementById('ctxHours').value = c.hoursWeek || '';
+    document.getElementById('ctxDirection').value = c.direction || '';
+    show('ctx');
+  }
+  document.getElementById('toCtx').onclick = openCtx;
+  document.getElementById('backBtn3').onclick = function () { show('list'); };
+
+  document.getElementById('ctxSave').onclick = function () {
+    var hours = Number(document.getElementById('ctxHours').value);
+    saveCtx({
+      doing: document.getElementById('ctxDoing').value.trim().slice(0, 40),
+      assets: document.getElementById('ctxAssets').value.trim().slice(0, 40),
+      hoursWeek: Number.isFinite(hours) && hours > 0 ? Math.min(168, Math.round(hours)) : null,
+      direction: document.getElementById('ctxDirection').value.trim().slice(0, 40),
+    });
+    refreshCtxPill();
+    show('list');
+  };
+  document.getElementById('ctxSkip').onclick = function () { show('list'); };
+
+  refreshCtxPill();
   // 删除二次确认
   var delArmed = false;
   document.getElementById('delBtn').onclick = function () {

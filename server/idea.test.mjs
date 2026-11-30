@@ -158,3 +158,30 @@ test('编排：参数错误优先于调用（不会打模型）', async () => {
   assert.equal(r.status, 400);
   assert.equal(called, false);
 });
+
+test('提示词：没有背景时明确降级', () => {
+  const p = buildIdeaPrompt('做个小工具', null);
+  assert.match(p.user, /没有填写背景/);
+  assert.match(p.user, /最少资源/);
+});
+
+test('提示词：给了每周时长就约束下一步', () => {
+  const p = buildIdeaPrompt('做个小工具', { doing: '产品经理', hoursWeek: 8 });
+  assert.match(p.user, /每周只能投入 8 小时/);
+});
+
+test('编排：背景卡会进入提示词', async () => {
+  let seen = '';
+  await runIdeaAnalyze({
+    text: '给老人做个大字版记账',
+    ctx: { doing: '产品经理', hoursWeek: 6 },
+    deps: {
+      callModel: async (input) => {
+        seen = input.user;
+        return { status: 200, value: { data: JSON.stringify(good), usage: {}, model: 'deepseek-chat' } };
+      },
+    },
+  });
+  assert.match(seen, /产品经理/);
+  assert.match(seen, /6 小时/);
+});

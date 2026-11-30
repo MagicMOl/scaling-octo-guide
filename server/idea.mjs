@@ -62,6 +62,12 @@ export function buildIdeaPrompt(text, ctx) {
     lines.push('');
     lines.push('背景（用户自述，用于判断可执行性）：');
     lines.push(JSON.stringify(ctx));
+    if (ctx.hoursWeek) {
+      lines.push('注意：用户每周只能投入 ' + ctx.hoursWeek + ' 小时，nextStep 的工作量必须能在这个时长内完成。');
+    }
+  } else {
+    lines.push('');
+    lines.push('用户没有填写背景。判断只基于灵感本身，nextStep 要假设最少资源：一个人、一周内。');
   }
   lines.push('');
   lines.push('请判断这条灵感现在值不值得做，按契约输出 JSON。');
