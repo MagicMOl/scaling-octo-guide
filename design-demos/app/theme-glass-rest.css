@@ -1,0 +1,801 @@
+/* ============================================================
+   选型页（project4）与投资页（project3）按设计稿还原
+   选型：软件 2×2 卡 171×96；硬件 354×64 行；汇总深色条 354×52
+   投资：数据 2×2 卡 171×76；进度卡 354×174；条款卡 354×152
+   ============================================================ */
+
+.scr[data-name="tech"] .tech,
+.scr[data-name="invest"] .inv {
+  padding: 0 24px 96px;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scr[data-name="tech"] .tech::-webkit-scrollbar,
+.scr[data-name="invest"] .inv::-webkit-scrollbar { width: 0; }
+
+/* ---------- 两页共用：步骤条 ---------- */
+.scr[data-name="tech"] .steps,
+.scr[data-name="invest"] .steps {
+  margin-top: 18px;
+  height: 40px;
+  padding: 4px !important;
+  gap: 2px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--g-card);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.scr[data-name="tech"] .steps span,
+.scr[data-name="invest"] .steps span {
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px !important;
+  color: var(--g-sec) !important;
+}
+.scr[data-name="tech"] .steps span::before,
+.scr[data-name="tech"] .steps span::after,
+.scr[data-name="invest"] .steps span::before,
+.scr[data-name="invest"] .steps span::after { display: none !important; }
+/* 选型页高亮第 4 项，投资页高亮第 3 项 */
+.scr[data-name="tech"] .steps span:nth-child(4),
+.scr[data-name="invest"] .steps span:nth-child(3) {
+  background: var(--g-dark);
+  color: #f4f5f6 !important;
+  font-weight: 600;
+}
+
+/* ---------- 标题 ---------- */
+.scr[data-name="tech"] .h1 {
+  margin: 20px 0 0 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  color: var(--g-ink) !important;
+}
+.scr[data-name="invest"] .h1 {
+  margin: 20px 0 0 !important;
+  font-size: 22px !important;
+  line-height: 1.36 !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  color: var(--g-ink) !important;
+  letter-spacing: -.01em;
+}
+
+/* ---------- 选型：分组标题 ---------- */
+.scr[data-name="tech"] .grp { margin-top: 18px !important; }
+.scr[data-name="tech"] .gl {
+  font-size: 14px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+  margin-bottom: 10px;
+}
+
+/* 软件：2×2 卡 */
+.scr[data-name="tech"] .grp:has(.pic.mono) {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.scr[data-name="tech"] .grp:has(.pic.mono) .gl { grid-column: 1 / -1; }
+.scr[data-name="tech"] .grp:has(.pic.mono) .it {
+  display: block !important;
+  height: 96px;
+  padding: 12px !important;
+  background: var(--g-card) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--g-shadow) !important;
+  border: 0 !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="tech"] .grp:has(.pic.mono) .pic {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 9px;
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 8px !important;
+}
+.scr[data-name="tech"] .grp:has(.pic.mono) .pic.sm { font-size: 9px !important; }
+.scr[data-name="tech"] .grp:has(.pic.mono) .tx { margin: 0 !important; }
+.scr[data-name="tech"] .grp:has(.pic.mono) .n { display: block !important; }
+.scr[data-name="tech"] .grp:has(.pic.mono) .n b {
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="tech"] .grp:has(.pic.mono) .n span { display: none !important; }
+.scr[data-name="tech"] .grp:has(.pic.mono) .w {
+  margin-top: 4px !important;
+  font-size: 10px !important;
+  line-height: 1.5;
+  color: var(--g-sec) !important;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 硬件：整行卡 354×64 */
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .it {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 14px !important;
+  margin-top: 10px;
+  background: var(--g-card) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--g-shadow) !important;
+  border: 0 !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .pic {
+  width: 18px !important;
+  height: 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  flex: 0 0 18px;
+}
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .pic svg { width: 18px; height: 18px; stroke: var(--g-ink) !important; }
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .n {
+  display: flex !important;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .n b {
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .n .price {
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  margin-left: auto;
+}
+.scr[data-name="tech"] .grp:not(:has(.pic.mono)) .w {
+  font-size: 10px !important;
+  color: var(--g-ter) !important;
+  margin-top: 2px !important;
+}
+
+/* 选型汇总条 */
+.scr[data-name="tech"] .total,
+.scr[data-name="tech"] .sum {
+  margin-top: 16px !important;
+  height: 52px;
+  padding: 0 18px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--g-dark) !important;
+  border-radius: 18px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  color: #f4f5f6 !important;
+}
+.scr[data-name="tech"] .total span,
+.scr[data-name="tech"] .total i,
+.scr[data-name="tech"] .total em {
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, .72) !important;
+  font-style: normal;
+}
+
+/* ---------- 投资：数据卡 2×2 ---------- */
+.scr[data-name="invest"] .round {
+  margin-top: 16px !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.scr[data-name="invest"] .round > div {
+  height: 76px;
+  padding: 12px 16px !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  background: var(--g-card) !important;
+  border-radius: 18px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="invest"] .round > div:nth-child(2) {
+  background: var(--g-dark) !important;
+}
+.scr[data-name="invest"] .round > div b {
+  font-size: 17px !important;
+  font-weight: 700;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+  order: 1;
+}
+.scr[data-name="invest"] .round > div span {
+  font-size: 11px !important;
+  color: var(--g-ter) !important;
+  order: 0;
+}
+.scr[data-name="invest"] .round > div:nth-child(2) b { color: #f4f5f6 !important; }
+.scr[data-name="invest"] .round > div:nth-child(2) span { color: rgba(255, 255, 255, .72) !important; }
+.scr[data-name="invest"] .round .money { color: var(--g-ink) !important; }
+
+/* 进度卡 */
+.scr[data-name="invest"] .prog {
+  margin-top: 12px !important;
+  padding: 16px !important;
+  background: var(--g-card) !important;
+  border-radius: 20px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="invest"] .pline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px !important;
+  color: var(--g-ink) !important;
+}
+.scr[data-name="invest"] .pline .pct { color: var(--g-sec) !important; }
+.scr[data-name="invest"] .prog .track {
+  margin-top: 8px !important;
+  height: 6px !important;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .6) !important;
+  border: 0 !important;
+  overflow: hidden;
+}
+.scr[data-name="invest"] .prog .track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--g-dark) !important;
+}
+
+/* 投资人行 */
+.scr[data-name="invest"] .plist { margin-top: 14px !important; display: grid; gap: 12px; }
+.scr[data-name="invest"] .pl {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 12px;
+}
+.scr[data-name="invest"] .pl .who {
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 96px;
+}
+.scr[data-name="invest"] .pl .who i {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--g-ter) !important;
+}
+.scr[data-name="invest"] .pl .mo {
+  margin-left: auto;
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+}
+.scr[data-name="invest"] .pl em {
+  font-style: normal;
+  font-size: 10px !important;
+  color: var(--g-ter) !important;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* 条款卡 */
+.scr[data-name="invest"] .terms {
+  margin-top: 12px !important;
+  padding: 16px !important;
+  background: var(--g-card) !important;
+  border-radius: 20px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  display: grid;
+  gap: 12px;
+}
+.scr[data-name="invest"] .terms > div {
+  display: flex !important;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0 !important;
+  font-size: 12px;
+}
+.scr[data-name="invest"] .terms b,
+.scr[data-name="invest"] .terms span:first-child {
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+}
+.scr[data-name="invest"] .terms span:last-child,
+.scr[data-name="invest"] .terms i {
+  font-style: normal;
+  font-size: 11px !important;
+  color: var(--g-sec) !important;
+  text-align: right;
+}
+
+/* 免责声明 */
+.scr[data-name="invest"] .fine,
+.scr[data-name="invest"] .disc {
+  margin-top: 12px !important;
+  font-size: 10px !important;
+  line-height: 1.6;
+  color: var(--g-ter) !important;
+}
+
+/* 两页的深色按钮 */
+.scr[data-name="tech"] .confirm,
+.scr[data-name="tech"] .cta,
+.scr[data-name="invest"] .cta {
+  margin-top: 16px !important;
+  width: 100%;
+  height: 48px;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(46, 49, 52, .24) !important;
+}
+
+/* 清掉纸感描边 */
+.scr[data-name="tech"] .it,
+.scr[data-name="tech"] .grp,
+.scr[data-name="invest"] .pl,
+.scr[data-name="invest"] .round > div,
+.scr[data-name="invest"] .prog,
+.scr[data-name="invest"] .terms {
+  outline: none !important;
+  background-image: none !important;
+}
+
+/* 进度条：旧样式里可能被隐藏，强制显示 */
+.scr[data-name="invest"] .prog .track {
+  display: block !important;
+  visibility: visible !important;
+  height: 6px !important;
+  margin-top: 10px !important;
+  background: rgba(46, 49, 52, .12) !important;
+  border-radius: 3px !important;
+}
+.scr[data-name="invest"] .prog .track i {
+  display: block !important;
+  height: 6px !important;
+  border-radius: 3px !important;
+  background: var(--g-dark) !important;
+}
+
+/* ============================================================
+   我的页（screen.me）按设计稿还原
+   标题 28px @89；资料卡 354×96；三张数据卡 110×64；菜单卡行高 52
+   ============================================================ */
+.scr[data-name="me"] .mepage {
+  padding: 0 24px 96px;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scr[data-name="me"] .mepage::-webkit-scrollbar { width: 0; }
+
+.scr[data-name="me"] .kicker {
+  margin-top: 30px !important;
+  font-size: 28px !important;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+
+/* 资料卡 */
+.scr[data-name="me"] .mehd {
+  margin-top: 10px !important;
+  padding: 18px !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--g-card) !important;
+  border-radius: 22px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="me"] .meimg {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  flex: 0 0 52px;
+  background: var(--g-dark) !important;
+}
+.scr[data-name="me"] .meimg svg { width: 100%; height: 100%; display: block; }
+.scr[data-name="me"] .mein { flex: 1; }
+.scr[data-name="me"] .mein b {
+  display: block;
+  font-size: 16px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="me"] .mein span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px !important;
+  color: var(--g-ter) !important;
+}
+
+/* 数据卡 ×3 */
+.scr[data-name="me"] .mestat {
+  margin-top: 12px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.scr[data-name="me"] .mestat > div {
+  height: 64px;
+  padding: 10px 14px !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  background: var(--g-card) !important;
+  border-radius: 16px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+}
+.scr[data-name="me"] .mestat b {
+  font-size: 15px !important;
+  font-weight: 700;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="me"] .mestat span {
+  font-size: 10px !important;
+  color: var(--g-ter) !important;
+}
+
+/* 菜单卡 */
+.scr[data-name="me"] .melist {
+  margin-top: 12px !important;
+  padding: 8px !important;
+  background: var(--g-card) !important;
+  border-radius: 22px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="me"] .melist > div {
+  height: 52px;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(38, 40, 43, .07) !important;
+  font-size: 13px;
+}
+.scr[data-name="me"] .melist > div:last-child { border-bottom: 0 !important; }
+.scr[data-name="me"] .melist span {
+  font-size: 13px !important;
+  font-weight: 500;
+  color: var(--g-ink) !important;
+}
+.scr[data-name="me"] .melist em {
+  font-style: normal;
+  font-size: 11px !important;
+  color: var(--g-ter) !important;
+}
+.scr[data-name="me"] .melist .lp {
+  font-size: 11px !important;
+  color: var(--g-ter) !important;
+  font-weight: 400;
+}
+.scr[data-name="me"] .melist .lp.on {
+  color: #fff !important;
+  background: var(--g-dark);
+  padding: 3px 8px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+/* 语言行单独成卡（设计稿里它是独立一块） */
+.scr[data-name="me"] .melist > div:last-child {
+  margin-top: 10px;
+  background: var(--g-card);
+  border-radius: 16px;
+  box-shadow: var(--g-shadow);
+}
+
+/* 底部说明 */
+.scr[data-name="me"] .fine {
+  margin-top: 14px !important;
+  text-align: center;
+  font-size: 11px !important;
+  color: var(--g-ter) !important;
+  border: 0 !important;
+}
+
+/* ============================================================
+   团队页（screen.project2）按设计稿还原
+   负责人卡 354×84 深色；AI/真人各 3 张 113 宽卡；数据 4 张 81×64
+   ============================================================ */
+.scr[data-name="team"] .org {
+  padding: 0 24px 96px;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scr[data-name="team"] .org::-webkit-scrollbar { width: 0; }
+
+.scr[data-name="team"] .steps {
+  margin-top: 18px;
+  height: 40px;
+  padding: 4px !important;
+  gap: 2px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--g-card);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.scr[data-name="team"] .steps span {
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px !important;
+  color: var(--g-sec) !important;
+}
+.scr[data-name="team"] .steps span:nth-child(2) {
+  background: var(--g-dark);
+  color: #f4f5f6 !important;
+  font-weight: 600;
+}
+.scr[data-name="team"] .steps span::before,
+.scr[data-name="team"] .steps span::after { display: none !important; }
+
+/* 负责人卡（深色） */
+.scr[data-name="team"] .root {
+  margin-top: 18px !important;
+  min-height: 84px;
+  padding: 16px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 16px;
+  background: var(--g-dark) !important;
+  border-radius: 22px !important;
+  border: 0 !important;
+  box-shadow: 0 14px 30px rgba(46, 49, 52, .22) !important;
+  color: #f4f5f6 !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  font-family: inherit !important;
+  position: relative;
+}
+.scr[data-name="team"] .root::before {
+  content: '你';
+  width: 48px; height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .18);
+  color: #f4f5f6;
+  font-size: 18px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 48px;
+}
+.scr[data-name="team"] .root em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 11px !important;
+  font-weight: 400;
+  color: rgba(255, 255, 255, .7) !important;
+}
+.scr[data-name="team"] .root::after {
+  content: '本人';
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  height: 24px; padding: 0 10px; border-radius: 12px;
+  background: rgba(255, 255, 255, .18);
+  color: #f4f5f6; font-size: 10px; font-weight: 400;
+  display: flex; align-items: center;
+}
+
+/* 组织连线全部隐藏 */
+.scr[data-name="team"] .stem,
+.scr[data-name="team"] .bar { display: none !important; }
+
+/* 两组：纵向排列，组内三列 */
+.scr[data-name="team"] .cols {
+  margin-top: 20px !important;
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  border: 0 !important;
+}
+.scr[data-name="team"] .col {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border: 0 !important;
+}
+.scr[data-name="team"] .col .gl {
+  grid-column: 1 / -1;
+  font-size: 14px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+  margin-bottom: 0 !important;
+}
+
+/* 成员卡 */
+.scr[data-name="team"] .node {
+  height: 96px;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  background: var(--g-card) !important;
+  border-radius: 16px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.scr[data-name="team"] .col:nth-child(2) .node { height: 110px; }
+.scr[data-name="team"] .node .av {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px;
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  display: flex; align-items: center; justify-content: center;
+  border: 0 !important;
+  margin: 0 !important;
+}
+.scr[data-name="team"] .node .nm {
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  line-height: 1.35;
+  margin: 0 !important;
+}
+.scr[data-name="team"] .node .nm i {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 10px !important;
+  font-weight: 400;
+  color: var(--g-ter) !important;
+}
+
+/* 数据四宫格 */
+.scr[data-name="team"] .summary {
+  margin-top: 18px !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.scr[data-name="team"] .summary > div {
+  height: 64px;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--g-card) !important;
+  border-radius: 16px !important;
+  border: 0 !important;
+  box-shadow: var(--g-shadow) !important;
+}
+.scr[data-name="team"] .summary b {
+  font-size: 16px !important;
+  font-weight: 700;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="team"] .summary span {
+  font-size: 10px !important;
+  color: var(--g-ter) !important;
+}
+
+/* 说明与按钮 */
+.scr[data-name="team"] .tiny {
+  margin-top: 14px !important;
+  font-size: 11px !important;
+  line-height: 1.7;
+  color: var(--g-ter) !important;
+  border: 0 !important;
+}
+.scr[data-name="team"] .org button,
+.scr[data-name="team"] .allin {
+  margin-top: 16px !important;
+  width: 100%;
+  height: 48px;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(46, 49, 52, .24) !important;
+}
+
+/* 团队页修正：负责人卡撑满、隐藏残留连线 */
+.scr[data-name="team"] .root {
+  width: auto !important;
+  align-self: stretch;
+  display: grid !important;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  column-gap: 16px;
+  padding: 16px 76px 16px 16px !important;
+  max-width: none !important;
+}
+.scr[data-name="team"] .root::before { grid-row: 1 / span 2; }
+.scr[data-name="team"] .root em { margin-top: 2px !important; }
+.scr[data-name="team"] .cols::before,
+.scr[data-name="team"] .col::before,
+.scr[data-name="team"] .col::after,
+.scr[data-name="team"] .org .stem { display: none !important; content: none !important; }
+.scr[data-name="team"] .col .gl { margin: 0 0 2px !important; }
+
+/* 团队页：文字左对齐、去掉成员标签的边框、隐藏分组连线 */
+.scr[data-name="team"] .root { text-align: left !important; justify-items: start; }
+.scr[data-name="team"] .col .gl { text-align: left !important; }
+.scr[data-name="team"] .node .nm,
+.scr[data-name="team"] .node .nm i { text-align: left !important; border: 0 !important; background: none !important; padding: 0 !important; }
+.scr[data-name="team"] .cols::after,
+.scr[data-name="team"] .org::before,
+.scr[data-name="team"] .org::after { display: none !important; content: none !important; }

@@ -1,0 +1,261 @@
+/* ============================================================
+   下单页（screen.project5）按设计稿还原
+   规格：步骤条 @67；标题 18px @113；三张商品卡 354×150/116 @143/299/455；
+        汇总深色卡 354×145 @577；时间轴 @728；说明 10px @770。
+   ============================================================ */
+
+.scr[data-name="order"] .order {
+  padding: 0 24px 96px;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scr[data-name="order"] .order::-webkit-scrollbar { width: 0; }
+
+/* 步骤条：最后一项为当前 */
+.scr[data-name="order"] .steps {
+  margin-top: 16px;
+  height: 40px;
+  padding: 4px !important;
+  gap: 2px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--g-card);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.scr[data-name="order"] .steps span {
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px !important;
+  letter-spacing: .02em;
+  color: var(--g-sec) !important;
+}
+.scr[data-name="order"] .steps span:last-child {
+  background: var(--g-dark);
+  color: #f4f5f6 !important;
+  font-weight: 600;
+}
+.scr[data-name="order"] .steps span::before,
+.scr[data-name="order"] .steps span::after { display: none !important; }
+
+/* 标题 */
+.scr[data-name="order"] .h1 {
+  margin: 20px 0 4px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  color: var(--g-ink) !important;
+  letter-spacing: -.01em;
+}
+
+/* 商品卡 */
+.scr[data-name="order"] .item2 {
+  margin-top: 12px !important;
+  padding: 12px !important;
+  background: var(--g-card) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: var(--g-shadow) !important;
+}
+.scr[data-name="order"] .item2::before,
+.scr[data-name="order"] .item2::after { display: none !important; }
+.scr[data-name="order"] .item2 .t {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.scr[data-name="order"] .item2 .t b {
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="order"] .item2 .price {
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+
+/* 商家选项 */
+.scr[data-name="order"] .shops {
+  margin-top: 8px !important;
+  display: grid;
+  gap: 4px;
+  border: 0 !important;
+}
+.scr[data-name="order"] .shop {
+  height: 28px;
+  padding: 0 10px !important;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px !important;
+  color: var(--g-sec) !important;
+  background: transparent;
+  border: 0 !important;
+}
+.scr[data-name="order"] .shop i {
+  font-style: normal;
+  font-size: 10px !important;
+  color: var(--g-ter) !important;
+}
+.scr[data-name="order"] .shop.on {
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+.scr[data-name="order"] .shop.on i { color: rgba(255, 255, 255, .72) !important; }
+
+/* 汇总深色卡：合计 + 分期 + 送达信息 */
+.scr[data-name="order"] .total {
+  margin-top: 14px !important;
+  padding: 12px 12px 0 !important;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--g-dark) !important;
+  border-radius: 20px 20px 0 0 !important;
+  border: 0 !important;
+  font-size: 11px;
+  color: rgba(255, 255, 255, .72);
+}
+.scr[data-name="order"] .total b,
+.scr[data-name="order"] .total .sum2 {
+  font-size: 15px !important;
+  font-weight: 600;
+  color: #f4f5f6 !important;
+  font-family: inherit !important;
+}
+.scr[data-name="order"] .total span { font-size: 11px; }
+.scr[data-name="order"] .pay {
+  padding: 4px 12px 8px !important;
+  margin: 0 !important;
+  background: var(--g-dark) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, .16) !important;
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, .72) !important;
+}
+.scr[data-name="order"] .ship {
+  padding: 8px 12px 14px !important;
+  margin: 0 !important;
+  background: var(--g-dark) !important;
+  border-radius: 0 0 20px 20px !important;
+  border: 0 !important;
+  font-size: 11px !important;
+  line-height: 2;
+  color: rgba(255, 255, 255, .72) !important;
+}
+.scr[data-name="order"] .ship b {
+  color: #f4f5f6 !important;
+  font-weight: 500;
+  margin-right: 6px;
+  display: inline-block;
+  width: 36px;
+}
+
+/* 时间轴 */
+.scr[data-name="order"] .shipbar {
+  margin-top: 18px !important;
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 0 !important;
+  position: relative;
+}
+.scr[data-name="order"] .shipbar::before {
+  content: '';
+  position: absolute; left: 24px; right: 24px; top: 4px;
+  height: 1px; background: rgba(38, 40, 43, .12);
+}
+.scr[data-name="order"] .shipbar > div {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0 !important;
+  font-size: 11px;
+}
+.scr[data-name="order"] .shipbar > div::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--g-ter);
+  z-index: 1;
+}
+.scr[data-name="order"] .shipbar > div:first-child::before { background: var(--g-dark); }
+.scr[data-name="order"] .shipbar b {
+  font-size: 11px !important;
+  font-weight: 600;
+  color: var(--g-ink) !important;
+  font-family: inherit !important;
+}
+.scr[data-name="order"] .shipbar span { font-size: 11px !important; color: var(--g-sec) !important; }
+
+/* 主按钮 */
+.scr[data-name="order"] .confirm {
+  margin-top: 18px !important;
+  width: 100%;
+  height: 48px;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--g-dark) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: 0 12px 28px rgba(46, 49, 52, .24);
+}
+
+/* 说明行：隐藏「已冲洗」印章 */
+.scr[data-name="order"] .fine {
+  margin-top: 12px !important;
+  font-size: 10px !important;
+  color: var(--g-ter) !important;
+  line-height: 1.6;
+  border: 0 !important;
+}
+.scr[data-name="order"] .fine .stamp { display: none !important; }
+
+/* 物流追踪块 */
+.scr[data-name="order"] .track {
+  margin-top: 12px !important;
+  padding: 14px !important;
+  background: var(--g-card) !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: var(--g-shadow) !important;
+  font-size: 11px;
+  color: var(--g-sec);
+}
+
+/* 旧纸感的红色内嵌描边会透出来把深色块衬成棕色，统一清掉 */
+.scr[data-name="order"] .shop,
+.scr[data-name="order"] .shop.on,
+.scr[data-name="order"] .item2,
+.scr[data-name="order"] .total,
+.scr[data-name="order"] .pay,
+.scr[data-name="order"] .ship,
+.scr[data-name="order"] .confirm,
+.scr[data-name="order"] .shipbar > div {
+  box-shadow: none !important;
+  background-image: none !important;
+  outline: none !important;
+}
+.scr[data-name="order"] .confirm { box-shadow: 0 12px 28px rgba(46,49,52,.24) !important; }
