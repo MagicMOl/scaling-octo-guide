@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灵感库 · 做过</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --ink: #26282b; --sec: #767a80; --ter: #a9acb1;
+    --card: rgba(255, 255, 255, .28);
+    --card-strong: rgba(255, 255, 255, .62);
+    --dark: #2e3134;
+    --shadow: 0 10px 24px rgba(0, 0, 0, .07);
+    --blur: 26px;
+  }
+  html, body { height: 100%; }
+  body {
+    background: #e3e4e6;
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+
+  .phone {
+    position: relative;
+    width: 402px; height: 874px;
+    border-radius: 44px; overflow: hidden;
+    background: linear-gradient(180deg, #edeeef 0%, #e7e8ea 100%);
+    box-shadow: 0 24px 70px rgba(20, 24, 28, .22);
+  }
+
+  /* 背景光斑 */
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .blob.warm { width: 340px; height: 340px; left: -90px; top: -70px;
+    background: radial-gradient(circle, rgba(217, 213, 208, .9) 0%, rgba(217, 213, 208, 0) 70%); }
+  .blob.cool { width: 380px; height: 380px; right: -150px; bottom: 60px;
+    background: radial-gradient(circle, rgba(210, 216, 220, .85) 0%, rgba(210, 216, 220, 0) 70%); }
+
+  .sb {
+    position: absolute; left: 0; right: 0; top: 0; height: 59px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 30px;
+    font-size: 15px; font-weight: 600;
+  }
+  .sb .r { display: flex; align-items: center; gap: 6px; }
+  .sb .sig { display: flex; gap: 2px; align-items: flex-end; }
+  .sb .sig i { display: block; width: 3px; background: currentColor; border-radius: 1px; }
+  .sb .sig i:nth-child(1) { height: 4px; } .sb .sig i:nth-child(2) { height: 7px; } .sb .sig i:nth-child(3) { height: 10px; }
+  .sb .bat { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 3.5px; position: relative; opacity: .9; }
+  .sb .bat::after { content: ''; position: absolute; inset: 2px 7px 2px 2px; background: currentColor; border-radius: 1px; }
+
+  /* 视图切换 */
+  .view { position: absolute; inset: 0; z-index: 2; display: none; }
+  .view.on { display: block; }
+  .scroll { position: absolute; inset: 59px 0 0 0; overflow-y: auto; padding: 0 24px 108px; }
+  .scroll::-webkit-scrollbar { width: 0; }
+
+  /* 通用 */
+  .h1 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+  .sub { font-size: 12px; color: var(--ter); margin-top: 4px; }
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 20px; box-shadow: var(--shadow);
+  }
+
+  /* ---------- 灵感库 ---------- */
+  .capture {
+    margin-top: 18px; height: 56px; padding: 0 16px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-strong);
+    backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 18px; box-shadow: var(--shadow);
+    font-size: 14px; color: var(--ter); cursor: pointer;
+  }
+  .capture .plus {
+    width: 28px; height: 28px; border-radius: 10px; background: var(--dark); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 16px; flex: 0 0 28px;
+  }
+
+  .chips { display: flex; gap: 8px; margin-top: 16px; }
+  .chip {
+    height: 30px; padding: 0 14px; border-radius: 15px; font-size: 12px; color: var(--sec);
+    background: rgba(255, 255, 255, .45); display: flex; align-items: center; cursor: pointer;
+  }
+  .chip.on { background: var(--dark); color: #fff; font-weight: 600; }
+
+  .list { margin-top: 14px; display: grid; gap: 12px; }
+  .idea {
+    padding: 16px; cursor: pointer;
+    background: var(--card);
+    backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 20px; box-shadow: var(--shadow);
+    transition: transform .28s cubic-bezier(.2, .8, .3, 1), opacity .28s;
+  }
+  .idea:active { transform: scale(.985); }
+  .idea .txt { font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .idea .meta { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ter); }
+  .idea .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ter); }
+  .idea .dot.worth { background: var(--dark); }
+  .idea .tag { margin-left: auto; font-size: 11px; color: var(--ter); }
+
+  /* 归档动效：卡片飞出 */
+  .idea.leaving { transform: translate(120px, -40px) scale(.86); opacity: 0; }
+
+  /* ---------- 判断结果 ---------- */
+  .back {
+    position: absolute; left: 16px; top: 70px; width: 36px; height: 36px; z-index: 7;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 18px; background: rgba(255, 255, 255, .5); cursor: pointer;
+  }
+  .back svg { width: 16px; height: 16px; }
+
+  .verdict {
+    margin-top: 74px; padding: 20px; border-radius: 22px;
+    background: var(--dark); color: #f4f5f6;
+    box-shadow: 0 16px 36px rgba(46, 49, 52, .26);
+  }
+  .verdict.maybe { background: var(--card-strong); color: var(--ink); box-shadow: var(--shadow); }
+  .verdict .k { font-size: 11px; letter-spacing: .18em; opacity: .6; }
+  .verdict .v { font-size: 30px; font-weight: 700; margin-top: 6px; letter-spacing: -.02em; }
+  .verdict .h { font-size: 13px; margin-top: 6px; opacity: .72; }
+
+  .idea-title { margin-top: 18px; font-size: 15px; font-weight: 600; line-height: 1.6; }
+
+  .sect { margin-top: 16px; padding: 16px; }
+  .sect .lab { font-size: 11px; color: var(--ter); letter-spacing: .12em; }
+  .sect .val { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+
+  .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .score { padding: 12px; text-align: center; }
+  .score b { display: block; font-size: 20px; font-weight: 700; }
+  .score span { display: block; margin-top: 2px; font-size: 11px; color: var(--ter); }
+
+  .evid { margin-top: 10px; display: grid; gap: 10px; }
+  .evid div { display: flex; gap: 10px; font-size: 12.5px; line-height: 1.6; color: var(--sec); }
+  .evid i {
+    flex: 0 0 18px; height: 18px; border-radius: 9px; background: var(--dark); color: #fff;
+    font-style: normal; font-size: 10px; display: flex; align-items: center; justify-content: center;
+  }
+
+  .gap { margin-top: 14px; padding: 16px; background: var(--card-strong); }
+  .gap .row { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.7; }
+  .gap .row + .row { margin-top: 8px; }
+  .gap .row b { flex: 0 0 64px; font-size: 11px; font-weight: 600; color: var(--ter); letter-spacing: .06em; }
+
+  .actions { display: flex; gap: 12px; margin-top: 18px; }
+  .btn {
+    flex: 1; height: 48px; border: 0; border-radius: 24px; font: 600 14px/1 inherit;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .btn.ghost { background: rgba(255, 255, 255, .55); color: var(--ink); }
+  .btn.solid { background: var(--dark); color: #fff; box-shadow: 0 12px 26px rgba(46, 49, 52, .22); }
+
+  .ai-note {
+    margin-top: 16px; display: flex; gap: 8px; align-items: flex-start;
+    font-size: 10.5px; line-height: 1.6; color: var(--ter);
+  }
+  .ai-note .badge {
+    flex: 0 0 auto; height: 18px; padding: 0 8px; border-radius: 9px;
+    background: rgba(46, 49, 52, .12); color: var(--ink); font-size: 10px;
+    display: flex; align-items: center; font-weight: 600;
+  }
+
+  /* ---------- 隐私中心 ---------- */
+  .priv-head { margin-top: 22px; }
+  .block { margin-top: 14px; padding: 16px; }
+  .block h3 { font-size: 12px; color: var(--ter); font-weight: 600; letter-spacing: .1em; }
+  .kv { margin-top: 12px; display: grid; gap: 10px; }
+  .kv div { display: flex; justify-content: space-between; font-size: 13px; }
+  .kv span { color: var(--sec); }
+  .kv b { font-weight: 600; }
+
+  .toggle-row {
+    margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px;
+  }
+  .toggle-row .desc { font-size: 11px; color: var(--ter); margin-top: 2px; }
+  .sw {
+    width: 44px; height: 26px; border-radius: 13px; background: rgba(46, 49, 52, .18);
+    position: relative; flex: 0 0 44px; transition: background .2s;
+  }
+  .sw::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+    border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+    transition: transform .2s cubic-bezier(.2, .8, .3, 1);
+  }
+  .sw.on { background: var(--dark); }
+  .sw.on::after { transform: translateX(18px); }
+
+  .priv-actions { margin-top: 16px; display: grid; gap: 10px; }
+  .pbtn {
+    height: 48px; border-radius: 16px; border: 0; background: rgba(255, 255, 255, .55);
+    font: 600 13px/1 inherit; color: var(--ink); cursor: pointer;
+  }
+  .pbtn.danger { color: #b03a28; }
+
+  /* ---------- 底部导航 ---------- */
+  .tabbar {
+    position: absolute; left: 24px; right: 24px; bottom: 24px; height: 64px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+    background: var(--card);
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border-radius: 32px; box-shadow: 0 14px 36px rgba(0, 0, 0, .10);
+  }
+  .tab { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; font-size: 12px; color: var(--sec); }
+  .tab svg { width: 16px; height: 16px; }
+  .tab.on { background: var(--dark); color: #fff; font-weight: 600; }
+
+  /* ---------- 记录浮层 + 落点动效 ---------- */
+  .composer {
+    position: absolute; inset: 0; z-index: 20; display: none;
+    background: rgba(20, 24, 28, .28);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .composer.on { display: block; }
+  .composer .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border-radius: 26px 26px 0 0; padding: 20px 24px 28px;
+    transform: translateY(100%); transition: transform .3s cubic-bezier(.2, .8, .3, 1);
+  }
+  .composer.on .sheet { transform: translateY(0); }
+  .composer h3 { font-size: 16px; font-weight: 700; }
+  .composer textarea {
+    margin-top: 14px; width: 100%; height: 96px; resize: none; border: 0;
+    background: rgba(255, 255, 255, .7); border-radius: 14px; padding: 14px;
+    font: 400 14px/1.6 inherit; color: var(--ink); outline: none;
+  }
+  .composer .row { margin-top: 14px; display: flex; gap: 10px; }
+  .composer .row .btn { height: 44px; border-radius: 22px; }
+
+  /* 落点：光点聚拢 */
+  .dots { position: absolute; inset: 0; z-index: 21; display: none; pointer-events: none; }
+  .dots.on { display: block; }
+  .dots i {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--dark);
+    opacity: 0;
+  }
+  .ring {
+    position: absolute; left: 50%; top: 46%; width: 92px; height: 92px; margin: -46px 0 0 -46px;
+    border-radius: 50%; border: 2px solid rgba(46, 49, 52, .28);
+    opacity: 0; z-index: 21;
+  }
+  .ring.on { animation: ringPulse 1s ease-out forwards; }
+  @keyframes ringPulse {
+    0% { opacity: 0; transform: scale(.7); }
+    35% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
+  }
+  .analyzing {
+    position: absolute; left: 0; right: 0; top: 56%; text-align: center;
+    font-size: 12px; color: var(--sec); opacity: 0; z-index: 21;
+  }
+  .analyzing.on { animation: fadeIn .3s .35s forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .phone.detail-mode .tabbar { display: none; }
+  .phone.detail-mode .scroll { padding-bottom: 60px; }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .card, .idea, .capture, .tabbar, .composer .sheet { background: rgba(255, 255, 255, .94); }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="blob warm"></div>
+  <div class="blob cool"></div>
+
+  <div class="sb"><span>9:41</span>
+    <div class="r"><span class="sig"><i></i><i></i><i></i></span><span class="bat"></span></div>
+  </div>
+
+  <!-- ============ 屏 1：灵感库 ============ -->
+  <div class="view on" id="view-list">
+    <div class="scroll">
+      <div style="margin-top:22px" class="h1">灵感库</div>
+      <div class="sub">7 条待判断 · 想法只存在这台手机</div>
+
+      <div class="capture" id="openComposer">
+        <div class="plus">＋</div>
+        <span>记一条灵感，想到什么就写什么</span>
+      </div>
+
+      <div class="chips">
+        <div class="chip on">待判断 7</div>
+        <div class="chip">值得做 2</div>
+        <div class="chip">放一放 4</div>
+      </div>
+
+      <div class="list" id="ideaList">
+        <div class="idea" data-idea="0">
+          <div class="txt">给老人做一个大字版记账，子女能远程看</div>
+          <div class="meta"><i class="dot"></i>3 天前 · 待判断</div>
+        </div>
+        <div class="idea" data-idea="1">
+          <div class="txt">租相机按天算，学生党拍作业用</div>
+          <div class="meta"><i class="dot worth"></i>1 周前 · 值得做</div>
+        </div>
+        <div class="idea" data-idea="2">
+          <div class="txt">做一个只记录好事的日记，不好的不存</div>
+          <div class="meta"><i class="dot"></i>2 周前 · 放一放</div>
+        </div>
+        <div class="idea" data-idea="3">
+          <div class="txt">帮小餐馆把菜单做成扫码能改的</div>
+          <div class="meta"><i class="dot"></i>3 周前 · 待判断</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 屏 2：判断结果 ============ -->
+  <div class="view" id="view-detail">
+    <div class="back" id="backBtn">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
+    </div>
+    <div class="scroll" style="padding-bottom:40px">
+      <div class="verdict" id="verdictCard">
+        <div class="k">判断结果</div>
+        <div class="v" id="vText">值得做</div>
+        <div class="h" id="vHead">需求真、但竞争多，得先想清差异</div>
+      </div>
+
+      <div class="idea-title">给老人做一个大字版记账，子女能远程看</div>
+
+      <div class="sect card">
+        <div class="lab">价值点</div>
+        <div class="val">老人记不住账，子女想知道钱花在哪</div>
+      </div>
+
+      <div class="scores">
+        <div class="score card"><b>4</b><span>需求</span></div>
+        <div class="score card"><b>2</b><span>差异</span></div>
+        <div class="score card"><b>3</b><span>可做</span></div>
+      </div>
+
+      <div class="sect card">
+        <div class="lab">依据</div>
+        <div class="evid">
+          <div><i>1</i><span>你说的：家里老人总忘，每次要翻存折</span></div>
+          <div><i>2</i><span>同类产品大多面向子女操作，老人自己用不了</span></div>
+        </div>
+      </div>
+
+      <div class="gap card">
+        <div class="row"><b>最缺</b><span>一个愿意试的老人</span></div>
+        <div class="row"><b>7 天内</b><span>找 1 位老人用一周，看她会不会主动打开</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="archiveBtn">放一放</button>
+        <button class="btn solid" id="promoteBtn">带去做方案</button>
+      </div>
+
+      <div class="ai-note">
+        <span class="badge">AI 生成</span>
+        <span>判断仅供参考，不构成投资或商业建议。觉得不准？<b style="color:#2E3134">点这里反馈</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 屏 3：隐私中心 ============ -->
+  <div class="view" id="view-privacy">
+    <div class="scroll">
+      <div class="priv-head">
+        <div class="back" style="position:static;margin-bottom:12px" id="backBtn2">
+          <svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
+        </div>
+        <div class="h1">隐私</div>
+        <div class="sub">灵感只存在这台手机上，除非你开启同步</div>
+      </div>
+
+      <div class="block card">
+        <h3>这台手机上存了什么</h3>
+        <div class="kv">
+          <div><span>灵感</span><b>7 条</b></div>
+          <div><span>判断结果</span><b>5 条</b></div>
+          <div><span>背景卡</span><b>已填 2 项</b></div>
+        </div>
+      </div>
+
+      <div class="block card">
+        <h3>云端</h3>
+        <div class="kv">
+          <div><span>账号</span><b>未登录</b></div>
+          <div><span>同步</span><b>未开启</b></div>
+        </div>
+        <div class="toggle-row" style="margin-top:16px">
+          <div>
+            <div>跨设备同步</div>
+            <div class="desc">开启后灵感会上传，服务端只存不读</div>
+          </div>
+          <div class="sw" id="swSync"></div>
+        </div>
+      </div>
+
+      <div class="block card">
+        <h3>AI 判断</h3>
+        <div class="toggle-row">
+          <div>
+            <div>使用 AI 判断灵感</div>
+            <div class="desc">关闭后仍可记录与查看，只是没有判断</div>
+          </div>
+          <div class="sw on" id="swAI"></div>
+        </div>
+      </div>
+
+      <div class="priv-actions">
+        <button class="pbtn">导出全部数据（JSON）</button>
+        <button class="pbtn">查看收集清单</button>
+        <button class="pbtn danger" id="delBtn">删除全部数据</button>
+      </div>
+
+      <div class="ai-note" style="margin-top:16px">
+        <span class="badge">说明</span>
+        <span>判断时正文会发送到服务端处理，服务端不落库、不记日志，处理完即丢弃。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="tabbar">
+    <div class="tab on">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5a3 3 0 013 3c0 1.4-.9 2.2-1.6 2.9-.5.5-.9 1-.9 1.6v.5H7.5V10c0-.6-.4-1.1-.9-1.6C5.9 7.7 5 6.9 5 5.5a3 3 0 013-3z"/><path d="M6.6 13h2.8"/></svg>
+      灵感
+    </div>
+    <div class="tab">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5.5A1.5 1.5 0 013.5 4h2l1.2 1.6h5.8A1.5 1.5 0 0114 7.1v5.4A1.5 1.5 0 0112.5 14h-9A1.5 1.5 0 012 12.5z"/></svg>
+      项目
+    </div>
+    <div class="tab" id="toPrivacy">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.2c.6-2.3 2.5-3.6 5-3.6s4.4 1.3 5 3.6"/></svg>
+      我的
+    </div>
+  </div>
+
+  <!-- 记录浮层 -->
+  <div class="composer" id="composer">
+    <div class="sheet">
+      <h3>想到什么？</h3>
+      <textarea id="composerText" placeholder="一句话就行，比如：给外卖骑手做一个雨天路线提醒"></textarea>
+      <div class="row">
+        <button class="btn ghost" id="saveOnly">先存着</button>
+        <button class="btn solid" id="saveAndJudge">现在就判断</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 落点动效层 -->
+  <div class="dots" id="dots"></div>
+  <div class="ring" id="ring"></div>
+  <div class="analyzing" id="analyzing">正在判断这条灵感…</div>
+</div>
+
+<script>
+(function () {
+  var phone = document.getElementById('phone');
+  var views = { list: document.getElementById('view-list'), detail: document.getElementById('view-detail'), privacy: document.getElementById('view-privacy') };
+
+  function show(name) {
+    Object.keys(views).forEach(function (k) { views[k].classList.toggle('on', k === name); });
+  }
+
+  // 打开详情
+  document.getElementById('ideaList').addEventListener('click', function (e) {
+    var card = e.target.closest('.idea');
+    if (!card) return;
+    show('detail');
+  });
+  document.getElementById('backBtn').onclick = function () { show('list'); };
+  document.getElementById('backBtn2').onclick = function () { show('list'); };
+  document.getElementById('toPrivacy').onclick = function () { show('privacy'); };
+
+  // 记录浮层
+  var composer = document.getElementById('composer');
+  document.getElementById('openComposer').onclick = function () {
+    composer.classList.add('on');
+    setTimeout(function () { document.getElementById('composerText').focus(); }, 260);
+  };
+  composer.addEventListener('click', function (e) {
+    if (e.target === composer) composer.classList.remove('on');
+  });
+
+  // 落点动效：光点从四周聚到中心，然后出现结果
+  function playDrop(cb) {
+    var dots = document.getElementById('dots');
+    var ring = document.getElementById('ring');
+    var analyzing = document.getElementById('analyzing');
+    dots.innerHTML = '';
+    dots.classList.add('on');
+    analyzing.classList.add('on');
+
+    for (var i = 0; i < 9; i++) {
+      var d = document.createElement('i');
+      var a = (Math.PI * 2 * i) / 9;
+      var r = 130 + (i % 3) * 26;
+      d.style.left = 'calc(50% + ' + Math.cos(a) * r + 'px)';
+      d.style.top = 'calc(46% + ' + Math.sin(a) * r + 'px)';
+      d.style.animation = 'none';
+      dots.appendChild(d);
+      (function (el, delay) {
+        el.animate(
+          [
+            { opacity: 0, transform: 'scale(.6)' },
+            { opacity: 1, transform: 'scale(1)', offset: .25 },
+            { opacity: 0, transform: 'translate(' + (-Math.cos(a) * r) + 'px,' + (-Math.sin(a) * r) + 'px) scale(.4)' }
+          ],
+          { duration: 620, delay: delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
+        );
+      })(d, i * 22);
+    }
+
+    ring.classList.add('on');
+
+    setTimeout(function () {
+      dots.classList.remove('on');
+      ring.classList.remove('on');
+      analyzing.classList.remove('on');
+      cb();
+    }, 1050);
+  }
+
+  document.getElementById('saveAndJudge').onclick = function () {
+    var text = document.getElementById('composerText').value.trim();
+    if (!text) return;
+    composer.classList.remove('on');
+    document.getElementById('composerText').value = '';
+    playDrop(function () { show('detail'); });
+  };
+
+  document.getElementById('saveOnly').onclick = function () {
+    composer.classList.remove('on');
+    document.getElementById('composerText').value = '';
+  };
+
+  // 归档：卡片飞出去
+  document.getElementById('archiveBtn').onclick = function () {
+    var v = document.getElementById('verdictCard');
+    v.animate(
+      [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(90px,-30px) scale(.9)' }],
+      { duration: 320, easing: 'cubic-bezier(.3,0,.6,1)' }
+    ).onfinish = function () { show('list'); };
+  };
+
+  document.getElementById('promoteBtn').onclick = function () {
+    // 占位：真实实现里跳立项页并预填三问
+    var v = document.getElementById('verdictCard');
+    v.animate(
+      [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }],
+      { duration: 260, easing: 'ease-out' }
+    ).onfinish = function () { show('list'); };
+  };
+
+  // 开关
+  ['swSync', 'swAI'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.onclick = function () { el.classList.toggle('on'); };
+  });
+
+  // 删除二次确认
+  var delArmed = false;
+  document.getElementById('delBtn').onclick = function () {
+    var b = document.getElementById('delBtn');
+    if (!delArmed) {
+      delArmed = true;
+      b.textContent = '确认删除？本机数据立即清除';
+      setTimeout(function () { delArmed = false; b.textContent = '删除全部数据'; }, 4000);
+    } else {
+      b.textContent = '已删除 · 无备份';
+    }
+  };
+})();
+</script>
+</body>
+</html>
