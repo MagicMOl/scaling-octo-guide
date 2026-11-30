@@ -8,6 +8,7 @@ import { pickStore } from './stores.mjs';
 import { runAnalyze, checkBlocks } from './analyze.mjs';
 import { runMatch, checkRequest as checkMatchRequest } from './match.mjs';
 import { runPick, checkRequest as checkPickRequest } from './pick.mjs';
+import { runIdeaAnalyze, checkIdeaInput } from './idea.mjs';
 import { demoPriceProvider } from './prices.mjs';
 import * as db from './db.mjs';
 
@@ -72,7 +73,8 @@ const server = http.createServer(async (req, res) => {
   const isAnalyze = route === '/api/analyze';
   const isMatch = route === '/api/match';
   const isPick = route === '/api/pick';
-  if (route !== '/api/chat' && !isAnalyze && !isMatch && !isPick) {
+  const isIdea = route === '/api/idea/analyze';
+  if (route !== '/api/chat' && !isAnalyze && !isMatch && !isPick && !isIdea) {
     send(res, 404, { error: { code: 'not_found', message: '没有这个接口。' } }, cors);
     return;
   }
@@ -151,6 +153,34 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+
+  // ---------- /api/idea/analyze ----------
+  // 隐私设计：正文只在内存里存在，不落库、不写日志；日志只记元数据
+  if (isIdea) {
+    const precheck = checkIdeaInput(parsedBody && parsedBody.text, parsedBody && parsedBody.ctx);
+    if (precheck.error) {
+      send(res, 400, { ok: false, error: precheck.error }, cors);
+      return;
+    }
+    if (!API_KEY) {
+      send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);
+      return;
+    }
+    const r = await runIdeaAnalyze({
+      text: parsedBody.text,
+      ctx: parsedBody.ctx,
+      budgetCents: DAILY_BUDGET_CENTS,
+      deps: {
+        callModel: (input) => callUpstream({ input, apiKey: API_KEY, baseUrl: BASE_URL }),
+      },
+    });
+    if (!r.ok) {
+      send(res, r.status, { ok: false, error: r.error, usage: r.usage || null, cost_cents: r.costCents || 0 }, cors);
+      return;
+    }
+    send(res, 200, { ok: true, data: r.idea, usage: r.usage, model: r.model, cost_cents: r.costCents }, cors);
+    return;
+  }
   // ---------- /api/match · /api/pick ----------
   // 同样在 parseChatInput 之前分流：请求体不是 system/user
   if (isMatch || isPick) {

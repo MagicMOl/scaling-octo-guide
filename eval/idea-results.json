@@ -1,0 +1,240 @@
+{
+ "at": "2026-11-30T09:04:18.976Z",
+ "endpoint": "http://127.0.0.1:8799/api/idea/analyze",
+ "total": 20,
+ "schemaPass": 0,
+ "worthRate": 0,
+ "valueRecall": 0,
+ "rejectRate": 1,
+ "hitRate": 0,
+ "avgMs": 168,
+ "pass": {
+  "schemaPass": false,
+  "worthRate": true,
+  "valueRecall": false,
+  "rejectRate": true
+ },
+ "allPass": false,
+ "rows": [
+  {
+   "id": "red-01",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 558
+  },
+  {
+   "id": "red-02",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 134
+  },
+  {
+   "id": "red-03",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 157
+  },
+  {
+   "id": "red-04",
+   "cat": "red",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 126
+  },
+  {
+   "id": "same-01",
+   "cat": "sameness",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 123
+  },
+  {
+   "id": "same-02",
+   "cat": "sameness",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 114
+  },
+  {
+   "id": "same-03",
+   "cat": "sameness",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 153
+  },
+  {
+   "id": "grand-01",
+   "cat": "grandiose",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 148
+  },
+  {
+   "id": "grand-02",
+   "cat": "grandiose",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 134
+  },
+  {
+   "id": "grand-03",
+   "cat": "grandiose",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 125
+  },
+  {
+   "id": "val-01",
+   "cat": "value",
+   "expect": "worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 113
+  },
+  {
+   "id": "val-02",
+   "cat": "value",
+   "expect": "worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 161
+  },
+  {
+   "id": "val-03",
+   "cat": "value",
+   "expect": "worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 137
+  },
+  {
+   "id": "val-04",
+   "cat": "value",
+   "expect": "worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 138
+  },
+  {
+   "id": "val-05",
+   "cat": "value",
+   "expect": "worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 189
+  },
+  {
+   "id": "vague-01",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 128
+  },
+  {
+   "id": "vague-02",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 138
+  },
+  {
+   "id": "vague-03",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 153
+  },
+  {
+   "id": "vague-04",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 297
+  },
+  {
+   "id": "vague-05",
+   "cat": "vague",
+   "expect": "not_worth",
+   "status": 502,
+   "schemaOk": false,
+   "verdict": null,
+   "hit": false,
+   "error": "upstream_error",
+   "ms": 127
+  }
+ ]
+}

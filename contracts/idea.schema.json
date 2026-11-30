@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dipian.local/contracts/idea.schema.json",
+  "title": "灵感判断结果 v1",
+  "description": "AI 对一条灵感的判断。给决定，不给总结。服务端必须逐条校验后才可返回。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "verdict", "headline", "valuePoint", "scores", "evidence", "missing", "nextStep"],
+  "properties": {
+    "v": { "const": 1 },
+    "verdict": {
+      "enum": ["worth", "maybe", "not_worth"],
+      "description": "三档，禁止模糊词。worth=值得现在做；maybe=值得但信息不足或差异不清；not_worth=不建议做"
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 24,
+      "description": "一句话说清判断理由，≤20 个汉字"
+    },
+    "valuePoint": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 24,
+      "description": "这件事真正的价值在哪，≤20 个汉字"
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["need", "diff", "doable"],
+      "description": "三维各 1–5 整数，不合成总分",
+      "properties": {
+        "need": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "diff": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "doable": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "description": "至少一条必须来自用户原话",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "text"],
+        "properties": {
+          "type": { "enum": ["user", "market"] },
+          "text": { "type": "string", "minLength": 4, "maxLength": 60 }
+        }
+      }
+    },
+    "missing": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 20,
+      "description": "最缺的一样东西，≤15 个汉字"
+    },
+    "nextStep": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 40,
+      "description": "7 天内能完成的验证动作，必须含时间单位与动作"
+    },
+    "killReason": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 40,
+      "description": "verdict 非 worth 时必填，说清为什么不做"
+    }
+  }
+}
