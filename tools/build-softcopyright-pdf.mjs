@@ -1,4 +1,5 @@
-// 生成软著源程序文档：54 页 A4 PDF（50 行/页，页眉软件全称+版本，页脚页码）
+// 生成软著源程序文档：A4，50 行/页，页眉软件全称+版本，页脚页码
+// 超过 60 页时按软著惯例取前 30 页 + 后 30 页
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -8,17 +9,28 @@ const SKILL = process.env.HUASHU_SKILL || path.resolve('node_modules', 'huashu-d
 const require = createRequire(path.join(SKILL, 'index.js'));
 const { chromium } = require('playwright');
 
-const NAME = '25号底片个人经历档案管理与项目孵化系统';
+const NAME = '做过个人经历与项目孵化系统';
+const SHORT = '做过';
 const VERSION = 'V1.0';
 const PER_PAGE = 50;
+const MAX_PAGES = 60;
 const OUT_DIR = path.resolve('softcopyright-output');
 
+// 当前版本的代表性源码：界面外壳、灵感库、本机存储、接口层、服务端与契约
 const FILES = [
-  'design-demos/dir-1-v6.html',
+  'design-demos/dir-1-v7.html',
+  'design-demos/ui-idea/index.html',
+  'design-demos/app/store-idea.js',
+  'design-demos/app/idea-api.js',
+  'design-demos/app/idea-handoff.js',
+  'design-demos/app/context-card.js',
+  'contracts/validate-idea.mjs',
+  'contracts/validate.mjs',
+  'server/idea.mjs',
+  'server/analyze.mjs',
   'server/core.mjs',
   'server/node-server.mjs',
-  'server/worker.mjs',
-  'server/stores.mjs',
+  'server/db.mjs',
   'index.html',
 ];
 
@@ -26,8 +38,10 @@ const lines = [];
 let maxLen = 0;
 for (const f of FILES) {
   const abs = path.resolve(f);
+  if (!fs.existsSync(abs)) { console.warn('跳过不存在的文件:', f); continue; }
   let s = fs.readFileSync(abs, 'utf8');
   s = s.replace(/data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+/g, '/* [image] */');
+  lines.push(`/* ===== file: ${f} ===== */`);
   for (const raw of s.split(/\r?\n/)) {
     const line = raw.replace(/\t/g, '  ');
     if (!line.trim()) continue;
@@ -36,8 +50,15 @@ for (const f of FILES) {
   }
 }
 
-const pages = [];
+let pages = [];
 for (let i = 0; i < lines.length; i += PER_PAGE) pages.push(lines.slice(i, i + PER_PAGE));
+
+const truncated = pages.length > MAX_PAGES;
+if (truncated) {
+  const head = pages.slice(0, MAX_PAGES / 2);
+  const tail = pages.slice(-MAX_PAGES / 2);
+  pages = head.concat(tail);
+}
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const body = pages.map((pg, i) => `
@@ -72,8 +93,9 @@ const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-const htmlPath = path.join(OUT_DIR, `源程序_25号底片_${stamp}.html`);
-const pdfPath = path.join(OUT_DIR, `源程序_25号底片_${stamp}.pdf`);
+const base = `源程序_${SHORT}_${stamp}`;
+const htmlPath = path.join(OUT_DIR, base + '.html');
+const pdfPath = path.join(OUT_DIR, base + '.pdf');
 fs.writeFileSync(htmlPath, html, 'utf8');
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -82,8 +104,12 @@ await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load' });
 await page.pdf({ path: pdfPath, format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
 await browser.close();
 
-const size = fs.statSync(pdfPath).size;
 console.log(JSON.stringify({
-  lines: lines.length, maxLen, pages: pages.length,
-  pdf: pdfPath, kb: Math.round(size / 1024), html: htmlPath,
+  name: NAME,
+  lines: lines.length,
+  maxLen,
+  pages: pages.length,
+  truncatedTo: truncated ? '前30+后30' : '全部',
+  pdf: pdfPath,
+  kb: Math.round(fs.statSync(pdfPath).size / 1024),
 }, null, 1));
