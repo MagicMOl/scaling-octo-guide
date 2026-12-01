@@ -30,7 +30,7 @@ await page.goto(BASE + '/design-demos/dir-1-v7.html', { waitUntil: 'load' });
 await page.waitForTimeout(1500);
 const frames = page.locator('#stage .pwrap');
 const n = await frames.count();
-const names = ['01-cover', '02-film', '03-project', '04-team', '05-invest', '06-tech', '07-order'];
+const names = ['01-cover', '02-project', '03-team', '04-invest', '05-tech', '06-order'];
 for (let i = 0; i < Math.min(n, names.length); i++) {
   await frames.nth(i).screenshot({ path: path.join(OUT, names[i] + '.png') });
   saved.push(names[i] + '.png');
@@ -48,7 +48,7 @@ await page.evaluate(() => {
   document.body.appendChild(box);
 });
 await page.waitForTimeout(300);
-await page.locator('#__me').screenshot({ path: path.join(OUT, '08-me.png') });
+await page.locator('#__me').screenshot({ path: path.join(OUT, '07-me.png') });
 saved.push('08-me.png');
 
 // ---------- 3 灵感库五屏（手机模式） ----------
@@ -63,27 +63,27 @@ await m.reload({ waitUntil: 'load' });
 await m.waitForTimeout(900);
 
 // 同意页
-await m.screenshot({ path: path.join(OUT, '09-consent.png') });
+await m.screenshot({ path: path.join(OUT, '08-consent.png') });
 saved.push('09-consent.png');
 await m.click('#consentCheck');
 await m.click('#consentOk');
 await m.waitForTimeout(500);
 
 // 灵感库列表
-await m.screenshot({ path: path.join(OUT, '10-idea-list.png') });
+await m.screenshot({ path: path.join(OUT, '09-idea-list.png') });
 saved.push('10-idea-list.png');
 
 // 记录浮层
 await m.click('#openComposer');
 await m.waitForTimeout(400);
 await m.fill('#composerText', '给外卖骑手做一个雨天路线提醒：哪条路积水、哪段好走');
-await m.screenshot({ path: path.join(OUT, '11-idea-compose.png') });
+await m.screenshot({ path: path.join(OUT, '10-idea-compose.png') });
 saved.push('11-idea-compose.png');
 
 // 判断结果
 await m.click('#saveAndJudge');
 await m.waitForTimeout(3000);
-await m.screenshot({ path: path.join(OUT, '12-idea-detail.png') });
+await m.screenshot({ path: path.join(OUT, '11-idea-detail.png') });
 saved.push('12-idea-detail.png');
 await m.click('#backBtn');
 await m.waitForTimeout(300);
@@ -95,7 +95,7 @@ await m.fill('#ctxDoing', '在一家 20 人的公司做产品经理');
 await m.fill('#ctxAssets', '会写前端，认识两个设计师');
 await m.fill('#ctxHours', '10');
 await m.fill('#ctxDirection', '想做面向个人的小工具');
-await m.screenshot({ path: path.join(OUT, '13-context.png') });
+await m.screenshot({ path: path.join(OUT, '12-context.png') });
 saved.push('13-context.png');
 await m.click('#ctxSave');
 await m.waitForTimeout(300);
@@ -103,13 +103,13 @@ await m.waitForTimeout(300);
 // 隐私中心
 await m.click('#toPrivacy');
 await m.waitForTimeout(500);
-await m.screenshot({ path: path.join(OUT, '14-privacy.png') });
+await m.screenshot({ path: path.join(OUT, '13-privacy.png') });
 saved.push('14-privacy.png');
 
 // 政策页
 await m.goto(BASE + '/design-demos/privacy.html', { waitUntil: 'load' });
 await m.waitForTimeout(400);
-await m.screenshot({ path: path.join(OUT, '15-policy.png'), fullPage: false });
+await m.screenshot({ path: path.join(OUT, '14-policy.png'), fullPage: false });
 saved.push('15-policy.png');
 
 await browser.close();

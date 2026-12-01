@@ -146,16 +146,14 @@
   /* --- 手机 --- */
   const PHONES = [
     { initial: 'cover',   x: 40,   y: 400, label: '一　封面（tab 1）' },
-    { initial: 'film',    x: 285,  y: 386, label: '二　记录 · 奇思妙想（tab 2）' },
-    { initial: 'project', x: 530,  y: 400, label: '三　项目 ① 立项' },
-    { initial: 'team',    x: 775,  y: 386, label: '四　项目 ② 团队' },
-    { initial: 'invest',  x: 1020, y: 400, label: '五　项目 ③ 投资' },
-    { initial: 'tech',    x: 1265, y: 386, label: '六　项目 ④ 选型' },
-    { initial: 'order',   x: 1510, y: 400, label: '七　项目 ⑤ 下单' },
+    { initial: 'project', x: 285,  y: 400, label: '二　项目 ① 立项' },
+    { initial: 'team',    x: 530,  y: 386, label: '三　项目 ② 团队' },
+    { initial: 'invest',  x: 775,  y: 400, label: '四　项目 ③ 投资' },
+    { initial: 'tech',    x: 1020, y: 386, label: '五　项目 ④ 选型' },
+    { initial: 'order',   x: 1265, y: 400, label: '六　项目 ⑤ 下单' },
   ];
   const TABS = [
     { key: 'cover', label: '封面' },
-    { key: 'film', label: '底片' },
     { key: 'project', label: '项目' },
     { key: 'me', label: '我' },
   ];

@@ -1,7 +1,7 @@
 /* 手机模式与左右滑动 */
 
   /* ---------- 手机模式：一台手机 + 左右滑动 ---------- */
-  const ORDER = ['cover', 'film', 'project', 'me'];
+  const ORDER = ['cover', 'project', 'me'];
   let mphone = null;
 
   function fitMobile() {
