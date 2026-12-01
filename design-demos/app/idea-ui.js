@@ -4,6 +4,8 @@
   var store = window.RL_IDEA_STORE;
   var api = window.RL_IDEA_API;
   var CTX_KEY = 'zuoguo.ctx.v1';
+  function t(zh) { return (window.RL_I18N && window.RL_I18N.t) ? window.RL_I18N.t(zh) : zh; }
+
   var VERDICT = { worth: ['值得做', '可以做'], maybe: ['放一放', '先放一放'], not_worth: ['不值得', '不建议做'] };
 
   function loadCtx() { try { return JSON.parse(localStorage.getItem(CTX_KEY) || '{}'); } catch (e) { return {}; } }
@@ -31,6 +33,11 @@
     function close(sheet) { sheet.classList.remove('on'); }
     function closeAll() { [sheetCompose, sheetDetail, sheetCtx, sheetPriv].forEach(close); }
 
+    function labelCapture() {
+      var el = scr.querySelector('[data-compose]');
+      if (el) el.textContent = '＋ ' + t('记一条灵感，想到什么就写什么');
+    }
+
     function refreshPill() {
       var n = ctxFilled(loadCtx());
       pill.textContent = n ? '背景 已填 ' + n + ' 项' : '背景 未填';
@@ -43,16 +50,20 @@
         listEl.innerHTML = items.map(function (it) {
           return '<div class="idea-item" data-id="' + it.id + '">'
             + '<div class="t">' + esc(it.text) + '</div>'
-            + '<div class="m"><i class="dot ' + (it.status === 'worth' ? 'worth' : '') + '"></i>' + ago(it.createdAt) + ' · ' + label(it.status) + '</div>'
+            + '<div class="m"><i class="dot ' + (it.status === 'worth' ? 'worth' : '') + '"></i>' + ago(it.createdAt) + ' · ' + t(label(it.status)) + '</div>'
             + '</div>';
         }).join('');
       }
       var pending = items.filter(function (x) { return x.status === 'pending'; }).length;
-      countEl.textContent = pending + ' 条待判断 · 想法只存在这台手机';
+      countEl.textContent = window.RL_I18N && window.RL_I18N.lang && window.RL_I18N.lang() === 'en'
+        ? pending + ' ' + t('条待判断 · 想法只存在这台手机')
+        : pending + ' 条待判断 · 想法只存在这台手机';
       var chips = scr.querySelectorAll('.idea-chip');
-      if (chips[0]) chips[0].textContent = '待判断 ' + pending;
-      if (chips[1]) chips[1].textContent = '值得做 ' + items.filter(function (x) { return x.status === 'worth'; }).length;
-      if (chips[2]) chips[2].textContent = '放一放 ' + items.filter(function (x) { return x.status === 'maybe'; }).length;
+      var worthN = items.filter(function (x) { return x.status === 'worth'; }).length;
+      var parkN = items.filter(function (x) { return x.status === 'maybe'; }).length;
+      if (chips[0]) chips[0].textContent = t('待判断') + ' ' + pending;
+      if (chips[1]) chips[1].textContent = t('值得做') + ' ' + worthN;
+      if (chips[2]) chips[2].textContent = t('放一放') + ' ' + parkN;
     }
 
     function refresh() { return store.listIdeas().then(render); }
@@ -175,6 +186,28 @@
       store.clearAll().then(function () { armed = false; b.textContent = '已删除'; refresh(); });
     };
 
+    // 云端同步：点一下执行一次，未配置则提示
+    var syncRow = scr.querySelector('[data-sync-row]');
+    if (syncRow) {
+      syncRow.onclick = function () {
+        var state = scr.querySelector('[data-sync-state]');
+        var sync = window.RL_CLOUD_SYNC;
+        if (!sync || !sync.configured()) {
+          if (state) state.textContent = '未配置同步地址';
+          return;
+        }
+        if (state) state.textContent = '同步中…';
+        sync.syncOnce(store).then(function (r) {
+          if (state) {
+            state.textContent = r.ok
+              ? ('已同步 · 推送 ' + r.pushed + ' · 更新 ' + r.updated)
+              : ('同步失败 · ' + (r.error && r.error.code));
+          }
+          refresh();
+        });
+      };
+    }
+
     [sheetCompose, sheetDetail, sheetCtx, sheetPriv].forEach(function (sh) {
       sh.addEventListener('click', function (e) { if (e.target === sh) close(sh); });
     });
@@ -188,6 +221,7 @@
     ]).then(function () {
       refresh();
       refreshPill();
+    window.addEventListener('dipian:lang', function () { labelCapture(); refresh(); refreshPill(); });
     });
   }
 

@@ -8,8 +8,8 @@ const SKILL = process.env.HUASHU_SKILL || path.resolve('node_modules', 'huashu-d
 const require = createRequire(path.join(SKILL, 'index.js'));
 const { chromium } = require('playwright');
 
-const NAME = '做过个人经历与项目孵化系统';
-const SHORT = '做过';
+const NAME = '奇思妙想个人经历与项目孵化系统';
+const SHORT = '奇思妙想';
 const VERSION = 'V1.0';
 const SHOTS = path.resolve('softcopyright-output/shots-v2');
 const OUT = path.resolve('softcopyright-output');

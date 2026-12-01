@@ -28,7 +28,7 @@ def draw(size):
     s = size / 512.0
 
     f = font(int(300 * s))
-    text = '做'
+    text = '奇'
     bbox = d.textbbox((0, 0), text, font=f)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     d.text(((size - tw) / 2 - bbox[0], (size - th) / 2 - bbox[1] - int(8 * s)), text, font=f, fill=PAPER)

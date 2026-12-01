@@ -10,6 +10,7 @@ import { runMatch, checkRequest as checkMatchRequest } from './match.mjs';
 import { runPick, checkRequest as checkPickRequest } from './pick.mjs';
 import { runIdeaAnalyze, checkIdeaInput } from './idea.mjs';
 import { demoPriceProvider } from './prices.mjs';
+import { ideaSyncStore } from './ideas-sync.mjs';
 import * as db from './db.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
@@ -74,7 +75,8 @@ const server = http.createServer(async (req, res) => {
   const isMatch = route === '/api/match';
   const isPick = route === '/api/pick';
   const isIdea = route === '/api/idea/analyze';
-  if (route !== '/api/chat' && !isAnalyze && !isMatch && !isPick && !isIdea) {
+  const isIdeaSync = route === '/api/ideas/sync';
+  if (route !== '/api/chat' && !isAnalyze && !isMatch && !isPick && !isIdea && !isIdeaSync) {
     send(res, 404, { error: { code: 'not_found', message: '没有这个接口。' } }, cors);
     return;
   }
@@ -153,6 +155,19 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+
+  // ---------- /api/ideas/sync ----------
+  // 纯存储接口：不调用模型，因此不要求 API Key
+  if (route === '/api/ideas/sync') {
+    const userId = String((parsedBody && parsedBody.userId) || '').slice(0, 64);
+    if (!userId) {
+      send(res, 400, { ok: false, error: { code: 'bad_request', message: '缺少 userId' } }, cors);
+      return;
+    }
+    const r = ideaSyncStore.sync(userId, parsedBody && parsedBody.items);
+    send(res, 200, { ok: true, accepted: r.accepted, rejected: r.rejected, server: r.server }, cors);
+    return;
+  }
 
   // ---------- /api/idea/analyze ----------
   // 隐私设计：正文只在内存里存在，不落库、不写日志；日志只记元数据
