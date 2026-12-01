@@ -320,6 +320,9 @@
 "本页只做成本与行情参考，不涉及任何资金往来，也不构成投资建议。": "Cost and market reference only: no money involved, not investment advice.",
 "信息参考 · 不可交易": "Reference only · not tradable",
 "行情数据为演示用途 · 实际情况请自行核实": "Market data is illustrative · verify before acting",
+"本产品不涉及资金往来与投资建议": "No money handling and no investment advice",
+"不做建议": "No advice",
+"本产品不做投资、法律、医疗建议，也不涉及任何资金往来。": "No investment, legal or medical advice, and no money ever changes hands.",
 };
 
   const RULES = [

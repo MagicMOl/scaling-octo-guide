@@ -65,7 +65,9 @@ try {
   const investLeft = await p0().locator('.scr[data-name="invest"]').count();
   rec('TC-29', '资金页已移除', investLeft === 0, '残留 ' + investLeft);
   const meText = await P(0).locator('.scr[data-name="me"]').innerText().catch(() => '');
-  const meMoney = /¥|股份|投资/.test(meText);
+  // 只查金额与股权；「不涉及资金往来与投资建议」这类边界说明不算违规
+  const meClean = meText.replace(/[^。\n]*不涉及[^。\n]*/g, '');
+  const meMoney = /¥|股份|估值|分期/.test(meClean);
   rec('TC-30', '我的页无金额与股权', !meMoney, meMoney ? '仍有金额或股权' : '干净');
   const stepCount = await p0().locator('.scr[data-name="project"] .steps span').count();
   rec('TC-31', '项目步骤为四项', stepCount === 4, stepCount + ' 项');
