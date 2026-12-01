@@ -146,7 +146,7 @@
   /* --- 手机 --- */
   const PHONES = [
     { initial: 'cover',   x: 40,   y: 400, label: '一　封面（tab 1）' },
-    { initial: 'film',    x: 285,  y: 386, label: '二　底片 · 螺旋上升（tab 2）' },
+    { initial: 'film',    x: 285,  y: 386, label: '二　记录 · 奇思妙想（tab 2）' },
     { initial: 'project', x: 530,  y: 400, label: '三　项目 ① 立项' },
     { initial: 'team',    x: 775,  y: 386, label: '四　项目 ② 团队' },
     { initial: 'invest',  x: 1020, y: 400, label: '五　项目 ③ 投资' },

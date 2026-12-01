@@ -961,7 +961,7 @@ function createNextYear() {
           renderTrack();
         } else {
           orderBox.classList.remove('tracked');
-          if (h1) h1.textContent = '三件硬件，六家商家。';
+          if (h1) h1.textContent = '确认清单';
         }
       };
       if (confirmBtn) {
