@@ -38,7 +38,7 @@ function syncMeOrder() {
   const delivered = o && (o.stage || 0) >= 4;
   document.querySelectorAll('#stage [data-order-em]').forEach((el) => {
     if (!o) { el.textContent = '未下单'; el.classList.remove('ok'); return; }
-    el.textContent = '¥27,197 · ' + (delivered ? '已到货' : '运输中');
+    el.textContent = (delivered ? '已到货' : '运输中');
     el.classList.toggle('ok', delivered);
   });
 }
@@ -244,7 +244,7 @@ function createNextYear() {
       </div>`;
 
     const content = phone.querySelector('.content');
-    ['cover', 'idea', 'project', 'team', 'invest', 'tech', 'order', 'me'].forEach((k) => content.appendChild(document.getElementById('tpl-' + k).content.cloneNode(true)));
+    ['cover', 'idea', 'project', 'team', 'tech', 'order', 'me'].forEach((k) => content.appendChild(document.getElementById('tpl-' + k).content.cloneNode(true)));
 
     const screen = phone.querySelector('.screen');
     const scr = content.querySelectorAll('.scr');
@@ -261,7 +261,7 @@ function createNextYear() {
     aisheet.className = 'sheet aisheet';
     screen.appendChild(aisheet);
 
-    const GROUP = { cover: 'cover', idea: 'idea', me: 'me', project: 'project', team: 'project', invest: 'project', tech: 'project', order: 'project' };
+    const GROUP = { cover: 'cover', idea: 'idea', me: 'me', project: 'project', team: 'project', tech: 'project', order: 'project' };
     const show = (name) => {
       scr.forEach((s) => s.classList.toggle('on', s.dataset.name === name));
       const active = GROUP[name] || name;
@@ -1005,81 +1005,19 @@ function createNextYear() {
 
     // 商家比价
     const sumEl = phone.querySelector('.sum2');
-    const recalc = () => {
-      let total = 0;
-      phone.querySelectorAll('.item2').forEach((it) => {
-        const p = it.querySelector('.shop.on');
-        if (p) total += Number(p.dataset.price);
-      });
-      if (sumEl) sumEl.textContent = '¥' + total.toLocaleString('en-US');
-    };
+    const recalc = () => {};
     phone.querySelectorAll('.item2').forEach((it) => {
       it.querySelectorAll('.shop').forEach((sh) => {
         sh.addEventListener('click', (e) => {
           e.stopPropagation();
           it.querySelectorAll('.shop').forEach((x) => x.classList.remove('on'));
           sh.classList.add('on');
-          const priceEl = it.querySelector('.price');
-          if (priceEl) priceEl.textContent = '¥' + Number(sh.dataset.price).toLocaleString('en-US');
+          const priceEl = null; // 不再展示单价
           recalc();
         });
       });
     });
     recalc();
-
-    // 投资信息展示（不做资金流）
-    let amt = 5;
-    const invBtn = phone.querySelector('.invbtn');
-    const cks = phone.querySelectorAll('.ck');
-    cks.forEach((c) => c.addEventListener('click', (e) => {
-      e.stopPropagation();
-      c.classList.toggle('on');
-      const ok = [...cks].every((x) => x.classList.contains('on'));
-      if (invBtn) {
-        invBtn.disabled = !ok;
-        invBtn.classList.toggle('off', !ok);
-      }
-    }));
-    if (invBtn) {
-      invBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        isheet.innerHTML = `<div class="hd"><div><b>投资信息</b><i style="font-style: normal; font-size: 9.5px; color: #8A7E62;">天使轮 · 投前估值 ¥450 万</i></div><button class="x">×</button></div>
-          <div class="iamt"><div data-amt="3">¥3 万</div><div data-amt="5" class="on">¥5 万</div><div data-amt="10">¥10 万</div></div>
-          <div class="inote">团队跟投上限 5 万；外部投资人需做合格投资者认证，10 万起投。锁定期 6 个月，3 年内可按 1.5 倍回购。以上为信息展示，不构成投资建议。</div>
-          <button class="invbtn" style="margin-top: 18px;">了解投资信息 <span class="sel">¥5 万</span></button>`;
-        isheet.classList.add('on');
-        isheet.querySelector('.x').addEventListener('click', (ev) => { ev.stopPropagation(); isheet.classList.remove('on'); });
-        isheet.querySelectorAll('.iamt div').forEach((d) => {
-          d.addEventListener('click', () => {
-            isheet.querySelectorAll('.iamt div').forEach((x) => x.classList.remove('on'));
-            d.classList.add('on');
-            amt = Number(d.dataset.amt);
-            isheet.querySelector('.invbtn .sel').textContent = '¥' + amt + ' 万';
-          });
-        });
-        isheet.querySelector('.invbtn').addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          const list = phone.querySelector('.plist');
-          if (list) {
-            const row = document.createElement('div');
-            row.className = 'pl';
-            row.innerHTML = `<span class="who">你<i>团队跟投</i></span><span class="mo">¥${amt} 万</span><em>待签约</em>`;
-            list.appendChild(row);
-          }
-          const now = 32 + amt;
-          const pct = Math.min(100, Math.round(now / 50 * 100));
-          const amtEl = phone.querySelector('.amt');
-          const pctEl = phone.querySelector('.pct');
-          const barEl = phone.querySelector('.prog .track i');
-          if (amtEl) amtEl.textContent = '¥' + now + ' 万';
-          if (pctEl) pctEl.textContent = pct + '%';
-          if (barEl) barEl.style.width = pct + '%';
-          const h1 = phone.querySelector('.inv .h1');
-          if (h1) h1.innerHTML = '天使轮 50 万，<br>还差 ' + Math.max(0, 50 - now) + ' 万。';
-          isheet.classList.remove('on');
-        });
-      });
-    }
 
     wrap.appendChild(phone);
     return wrap;
