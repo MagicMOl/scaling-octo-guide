@@ -225,7 +225,7 @@
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
 }
-.scr[data-name="invest"] .round > div:nth-child(2) {
+.scr[data-name="invest"] .round > div:nth-child(3) {
   background: var(--g-dark) !important;
 }
 .scr[data-name="invest"] .round > div b {
@@ -240,8 +240,8 @@
   color: var(--g-ter) !important;
   order: 0;
 }
-.scr[data-name="invest"] .round > div:nth-child(2) b { color: #f4f5f6 !important; }
-.scr[data-name="invest"] .round > div:nth-child(2) span { color: rgba(255, 255, 255, .72) !important; }
+.scr[data-name="invest"] .round > div:nth-child(3) b { color: #f4f5f6 !important; }
+.scr[data-name="invest"] .round > div:nth-child(3) span { color: rgba(255, 255, 255, .72) !important; }
 .scr[data-name="invest"] .round .money { color: var(--g-ink) !important; }
 
 /* 进度卡 */
@@ -898,3 +898,6 @@
 .scr[data-name="me"] .meimg svg rect { fill: transparent !important; }
 .scr[data-name="me"] .meimg svg circle,
 .scr[data-name="me"] .meimg svg path { fill: rgba(255, 255, 255, .95) !important; }
+
+/* 投资页小标题（市场行情 / 投入明细） */
+.scr[data-name="invest"] .idea-inv-lab { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--g-ink) !important; }

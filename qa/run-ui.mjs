@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 
 const FILE = pathToFileURL(path.resolve('design-demos/dir-1-v7.html')).href;
 // 募资类词汇：出现任何一个即视为不合规（app 商店会因此拒审）
-const BANNED = /认购|募集|打款|立即投资|参与投资|本金全损|合格投资者/;
+const BANNED = /认购|募集|打款|立即投资|参与投资|本金全损|合格投资者|投前估值|出让股份|回购|分红|锁定期|投资人|本轮融资/;
 
 const results = [];
 const rec = (id, name, pass, detail) => results.push({ id, name, pass, detail });
@@ -64,9 +64,12 @@ try {
   await fresh();
   const invText = await P(4).innerText().catch(() => '');
   // 先剔掉否定句（「不提供认购」「不构成投资建议」），再匹配，否则会误报
-  const cleaned = invText.replace(/[^。\n]*(不提供|不构成|不可|仅展示|仅信息|无需)[^。\n]*/g, '');
+  // 剔除否定句后再匹配（「不涉及任何资金往来」「不构成投资建议」这类不算违规）
+  const cleaned = invText.replace(/[^。\n]*(不提供|不构成|不可|不做|不接受|不涉及|仅展示|仅信息|仅做|无需)[^。\n]*/g, '');
   const banned = cleaned.match(BANNED);
   rec('TC-29', '投资页无募资类词汇', !banned, banned ? '命中：' + banned[0] : '未出现');
+  const hasMarket = /市场行情/.test(invText) && /投入明细/.test(invText);
+  rec('TC-30', '投资页含行情与投入明细', hasMarket, hasMarket ? '两块都在' : '缺失');
 
   const confirm = P(6).locator('.confirm');
   if (await confirm.count()) {
