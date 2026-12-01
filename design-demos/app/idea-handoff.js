@@ -59,6 +59,9 @@
     clear();
   }
 
+  // 供同页跳转时手动触发
+  window.RL_IDEA_HANDOFF = { applyNow: apply };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 700); });
   } else {

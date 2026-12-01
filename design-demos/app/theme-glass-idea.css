@@ -1,0 +1,62 @@
+/* 灵感库（并入主原型）：列表 / 记录 / 判断 / 背景卡 / 隐私 */
+.scr[data-name="idea"] .idea-page { padding: 0 24px 96px; height: 100%; overflow-y: auto; }
+.scr[data-name="idea"] .idea-page::-webkit-scrollbar { width: 0; }
+.idea-hd { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 22px; }
+.idea-title-h { font-size: 26px; font-weight: 700; letter-spacing: -.01em; margin-top: 4px; }
+.idea-ctx {
+  height: 28px; padding: 0 12px; border-radius: 14px; display: inline-flex; align-items: center;
+  background: rgba(255,255,255,.55); font-size: 11px; color: var(--g-sec); cursor: pointer;
+}
+.idea-ctx.on { background: var(--g-dark); color: #fff; }
+.idea-sub { margin-top: 6px; font-size: 12px; color: var(--g-ter); }
+.idea-capture {
+  margin-top: 16px; height: 54px; padding: 0 16px; border-radius: 18px; display: flex; align-items: center;
+  background: rgba(255,255,255,.62); backdrop-filter: blur(26px); box-shadow: var(--g-shadow);
+  font-size: 13px; color: var(--g-ter); cursor: pointer;
+}
+.idea-chips { display: flex; gap: 8px; margin-top: 14px; }
+.idea-chip { height: 28px; padding: 0 12px; border-radius: 14px; font-size: 11px; color: var(--g-sec); background: rgba(255,255,255,.45); display: flex; align-items: center; }
+.idea-chip.on { background: var(--g-dark); color: #fff; font-weight: 600; }
+.idea-list { margin-top: 12px; display: grid; gap: 12px; }
+.idea-item { padding: 14px; border-radius: 18px; background: var(--g-card); backdrop-filter: blur(26px); box-shadow: var(--g-shadow); cursor: pointer; }
+.idea-item .t { font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+.idea-item .m { margin-top: 6px; font-size: 11px; color: var(--g-ter); display: flex; align-items: center; gap: 6px; }
+.idea-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--g-ter); }
+.idea-item .dot.worth { background: var(--g-dark); }
+.idea-empty { padding: 26px 14px; text-align: center; font-size: 12px; color: var(--g-ter); }
+
+/* 浮层 */
+.idea-sheet { position: absolute; inset: 0; background: rgba(20,24,28,.28); backdrop-filter: blur(6px); display: none; z-index: 30; }
+.idea-sheet.on { display: block; }
+.idea-sheet-in {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 24px 26px;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(30px); border-radius: 24px 24px 0 0;
+  max-height: 82%; overflow-y: auto;
+}
+.idea-sheet-in.tall { max-height: 92%; }
+.idea-sheet-h { font-size: 15px; font-weight: 700; }
+.idea-sheet textarea, .idea-sheet input {
+  width: 100%; margin-top: 10px; border: 0; border-radius: 12px; padding: 12px;
+  background: rgba(255,255,255,.75); font: 400 13px/1.6 inherit; color: var(--g-ink); outline: none;
+}
+.idea-sheet textarea { height: 86px; resize: none; }
+.idea-row { display: flex; gap: 10px; margin-top: 14px; }
+.idea-btn { flex: 1; height: 44px; border: 0; border-radius: 22px; font: 600 13px/1 inherit; cursor: pointer; }
+.idea-btn.ghost { background: rgba(255,255,255,.75); color: var(--g-ink); }
+.idea-btn.solid { background: var(--g-dark); color: #fff; }
+.idea-btn.danger { color: #b03a28; }
+.idea-verdict { padding: 16px; border-radius: 18px; background: var(--g-dark); color: #f4f5f6; }
+.idea-verdict.maybe { background: rgba(255,255,255,.8); color: var(--g-ink); }
+.idea-verdict .k { font-size: 10px; letter-spacing: .18em; opacity: .6; }
+.idea-verdict .v { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.idea-verdict .h { font-size: 12px; margin-top: 4px; opacity: .72; }
+.idea-body { margin-top: 12px; font-size: 12.5px; color: #43454b; line-height: 1.7; }
+.idea-body b { color: var(--g-ink); }
+.idea-body .kv { margin-top: 10px; display: grid; gap: 6px; }
+.idea-body .kv div { display: flex; gap: 8px; }
+.idea-body .kv i { flex: 0 0 auto; font-style: normal; color: var(--g-ter); min-width: 46px; font-size: 11px; }
+.idea-fine { margin-top: 12px; font-size: 10.5px; color: var(--g-ter); line-height: 1.6; }
+.idea-fine b { color: var(--g-ink); }
+.idea-kv { display: grid; gap: 8px; margin-top: 10px; }
+.idea-kv div { display: flex; justify-content: space-between; font-size: 12.5px; }
+.idea-kv span { color: var(--g-sec); }

@@ -39,6 +39,7 @@
 &lt;link rel="stylesheet" href="app/theme-glass-project.css"&gt;
 &lt;link rel="stylesheet" href="app/theme-glass-order.css"&gt;
 &lt;link rel="stylesheet" href="app/theme-glass-rest.css"&gt;
+&lt;link rel="stylesheet" href="app/theme-glass-idea.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div id="fit"&gt;&lt;div id="board"&gt;
@@ -70,19 +71,22 @@
 &lt;/div&gt;&lt;!-- /#board --&gt;
 &lt;/div&gt;&lt;!-- /#fit --&gt;
 &lt;div id="mobile"&gt;
-  &lt;div class="mbar"&gt;&lt;b&gt;做过&lt;/b&gt;&lt;span id="mstep"&gt;1 / 6&lt;/span&gt;&lt;/div&gt;
-  &lt;div class="mstage" id="mstage"&gt;&lt;/div&gt;</pre>
+  &lt;div class="mbar"&gt;&lt;b&gt;做过&lt;/b&gt;&lt;span id="mstep"&gt;1 / 6&lt;/span&gt;&lt;/div&gt;</pre>
     <footer>第 1 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  &lt;div class="mfoot"&gt;
+    <pre>  &lt;div class="mstage" id="mstage"&gt;&lt;/div&gt;
+  &lt;div class="mfoot"&gt;
     &lt;div class="mdots" id="mdots"&gt;&lt;/div&gt;
     &lt;div class="mhint"&gt;左右滑动 · 或点底部导航&lt;/div&gt;
   &lt;/div&gt;
 &lt;script src="app/templates.js"&gt;&lt;/script&gt;
 &lt;script src="app/utils.js"&gt;&lt;/script&gt;
 &lt;script src="app/cover.js"&gt;&lt;/script&gt;
+&lt;script src="app/store-idea.js"&gt;&lt;/script&gt;
+&lt;script src="app/idea-api.js"&gt;&lt;/script&gt;
+&lt;script src="app/idea-ui.js"&gt;&lt;/script&gt;
 &lt;script src="app/phone.js"&gt;&lt;/script&gt;
 &lt;script src="app/auth.js"&gt;&lt;/script&gt;
 &lt;script src="app/merge.js"&gt;&lt;/script&gt;
@@ -121,16 +125,16 @@
     color: var(--ink);
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
-  }
-  .phone {
-    position: relative;
-    width: 402px; height: 874px;
-    border-radius: 44px; overflow: hidden;</pre>
+  }</pre>
     <footer>第 2 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    background: linear-gradient(180deg, #edeeef 0%, #e7e8ea 100%);
+    <pre>  .phone {
+    position: relative;
+    width: 402px; height: 874px;
+    border-radius: 44px; overflow: hidden;
+    background: linear-gradient(180deg, #edeeef 0%, #e7e8ea 100%);
     box-shadow: 0 24px 70px rgba(20, 24, 28, .22);
   }
   /* 背景光斑 */
@@ -175,16 +179,16 @@
   .capture .plus {
     width: 28px; height: 28px; border-radius: 10px; background: var(--dark); color: #fff;
     display: flex; align-items: center; justify-content: center; font-size: 16px; flex: 0 0 28px;
-  }
-  .chips { display: flex; gap: 8px; margin-top: 16px; }
-  .chip {
-    height: 30px; padding: 0 14px; border-radius: 15px; font-size: 12px; color: var(--sec);
-    background: rgba(255, 255, 255, .45); display: flex; align-items: center; cursor: pointer;</pre>
+  }</pre>
     <footer>第 3 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  }
+    <pre>  .chips { display: flex; gap: 8px; margin-top: 16px; }
+  .chip {
+    height: 30px; padding: 0 14px; border-radius: 15px; font-size: 12px; color: var(--sec);
+    background: rgba(255, 255, 255, .45); display: flex; align-items: center; cursor: pointer;
+  }
   .chip.on { background: var(--dark); color: #fff; font-weight: 600; }
   .list { margin-top: 14px; display: grid; gap: 12px; }
   .idea {
@@ -229,16 +233,16 @@
   .evid { margin-top: 10px; display: grid; gap: 10px; }
   .evid div { display: flex; gap: 10px; font-size: 12.5px; line-height: 1.6; color: var(--sec); }
   .evid i {
-    flex: 0 0 18px; height: 18px; border-radius: 9px; background: var(--dark); color: #fff;
-    font-style: normal; font-size: 10px; display: flex; align-items: center; justify-content: center;
-  }
-  .gap { margin-top: 14px; padding: 16px; background: var(--card-strong); }
-  .gap .row { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.7; }</pre>
+    flex: 0 0 18px; height: 18px; border-radius: 9px; background: var(--dark); color: #fff;</pre>
     <footer>第 4 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  .gap .row + .row { margin-top: 8px; }
+    <pre>    font-style: normal; font-size: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .gap { margin-top: 14px; padding: 16px; background: var(--card-strong); }
+  .gap .row { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.7; }
+  .gap .row + .row { margin-top: 8px; }
   .gap .row b { flex: 0 0 64px; font-size: 11px; font-weight: 600; color: var(--ter); letter-spacing: .06em; }
   .actions { display: flex; gap: 12px; margin-top: 18px; }
   .btn {
@@ -283,16 +287,16 @@
   .priv-actions { margin-top: 16px; display: grid; gap: 10px; }
   .pbtn {
     height: 48px; border-radius: 16px; border: 0; background: rgba(255, 255, 255, .55);
-    font: 600 13px/1 inherit; color: var(--ink); cursor: pointer;
-  }
-  .pbtn.danger { color: #b03a28; }
-  /* 背景卡字段 */
-  .field { padding: 10px 0; border-bottom: 1px solid rgba(38, 40, 40, .07); }</pre>
+    font: 600 13px/1 inherit; color: var(--ink); cursor: pointer;</pre>
     <footer>第 5 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  .field label { display: block; font-size: 11px; color: var(--ter); letter-spacing: .1em; }
+    <pre>  }
+  .pbtn.danger { color: #b03a28; }
+  /* 背景卡字段 */
+  .field { padding: 10px 0; border-bottom: 1px solid rgba(38, 40, 40, .07); }
+  .field label { display: block; font-size: 11px; color: var(--ter); letter-spacing: .1em; }
   .field input {
     margin-top: 6px; width: 100%; border: 0; background: transparent; outline: none;
     font: 400 14px/1.5 inherit; color: var(--ink);
@@ -337,16 +341,16 @@
   .toast {
     position: absolute; left: 24px; right: 24px; bottom: 104px; z-index: 30;
     padding: 12px 16px; border-radius: 14px; font-size: 12px; line-height: 1.5;
-    background: rgba(46, 49, 52, .92); color: #fff;
-    opacity: 0; transform: translateY(6px); pointer-events: none;
-    transition: opacity .22s, transform .22s;
-  }
-  .toast.on { opacity: 1; transform: translateY(0); }</pre>
+    background: rgba(46, 49, 52, .92); color: #fff;</pre>
     <footer>第 6 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  /* ---------- 底部导航 ---------- */
+    <pre>    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity .22s, transform .22s;
+  }
+  .toast.on { opacity: 1; transform: translateY(0); }
+  /* ---------- 底部导航 ---------- */
   .tabbar {
     position: absolute; left: 24px; right: 24px; bottom: 24px; height: 64px; z-index: 6;
     display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
@@ -391,16 +395,16 @@
     position: absolute; left: 50%; top: 46%; width: 92px; height: 92px; margin: -46px 0 0 -46px;
     border-radius: 50%; border: 2px solid rgba(46, 49, 52, .28);
     opacity: 0; z-index: 21;
-  }
-  .ring.on { animation: ringPulse 1s ease-out forwards; }
-  @keyframes ringPulse {
-    0% { opacity: 0; transform: scale(.7); }
-    35% { opacity: 1; transform: scale(1); }</pre>
+  }</pre>
     <footer>第 7 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    100% { opacity: 0; transform: scale(1.25); }
+    <pre>  .ring.on { animation: ringPulse 1s ease-out forwards; }
+  @keyframes ringPulse {
+    0% { opacity: 0; transform: scale(.7); }
+    35% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
   }
   .analyzing {
     position: absolute; left: 0; right: 0; top: 56%; text-align: center;
@@ -445,16 +449,16 @@
   &lt;/div&gt;
   &lt;!-- ============ 屏 2：判断结果 ============ --&gt;
   &lt;div class="view" id="view-detail"&gt;
-    &lt;div class="back" id="backBtn"&gt;
-      &lt;svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"&gt;&lt;path d="M10 3L5 8l5 5"/&gt;&lt;/svg&gt;
-    &lt;/div&gt;
-    &lt;div class="scroll" style="padding-bottom:40px"&gt;
-      &lt;div class="verdict" id="verdictCard"&gt;</pre>
+    &lt;div class="back" id="backBtn"&gt;</pre>
     <footer>第 8 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>        &lt;div class="k"&gt;判断结果&lt;/div&gt;
+    <pre>      &lt;svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"&gt;&lt;path d="M10 3L5 8l5 5"/&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="scroll" style="padding-bottom:40px"&gt;
+      &lt;div class="verdict" id="verdictCard"&gt;
+        &lt;div class="k"&gt;判断结果&lt;/div&gt;
         &lt;div class="v" id="vText"&gt;值得做&lt;/div&gt;
         &lt;div class="h" id="vHead"&gt;需求真、但竞争多，得先想清差异&lt;/div&gt;
       &lt;/div&gt;
@@ -499,16 +503,16 @@
       &lt;div class="priv-head"&gt;
         &lt;div class="back" style="position:static;margin-bottom:12px" id="backBtn2"&gt;
           &lt;svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"&gt;&lt;path d="M10 3L5 8l5 5"/&gt;&lt;/svg&gt;
-        &lt;/div&gt;
-        &lt;div class="h1"&gt;隐私&lt;/div&gt;
-        &lt;div class="sub"&gt;灵感只存在这台手机上，除非你开启同步&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class="block card"&gt;</pre>
+        &lt;/div&gt;</pre>
     <footer>第 9 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>        &lt;h3&gt;这台手机上存了什么&lt;/h3&gt;
+    <pre>        &lt;div class="h1"&gt;隐私&lt;/div&gt;
+        &lt;div class="sub"&gt;灵感只存在这台手机上，除非你开启同步&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="block card"&gt;
+        &lt;h3&gt;这台手机上存了什么&lt;/h3&gt;
         &lt;div class="kv"&gt;
           &lt;div&gt;&lt;span&gt;灵感&lt;/span&gt;&lt;b&gt;7 条&lt;/b&gt;&lt;/div&gt;
           &lt;div&gt;&lt;span&gt;判断结果&lt;/span&gt;&lt;b&gt;5 条&lt;/b&gt;&lt;/div&gt;
@@ -553,16 +557,16 @@
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;!-- ============ 屏 4：背景卡 ============ --&gt;
-  &lt;div class="view" id="view-ctx"&gt;
-    &lt;div class="scroll"&gt;
-      &lt;div class="back" style="position:static;margin-top:22px;margin-bottom:10px" id="backBtn3"&gt;
-        &lt;svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"&gt;&lt;path d="M10 3L5 8l5 5"/&gt;&lt;/svg&gt;
-      &lt;/div&gt;</pre>
+  &lt;div class="view" id="view-ctx"&gt;</pre>
     <footer>第 10 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>      &lt;div class="h1"&gt;背景&lt;/div&gt;
+    <pre>    &lt;div class="scroll"&gt;
+      &lt;div class="back" style="position:static;margin-top:22px;margin-bottom:10px" id="backBtn3"&gt;
+        &lt;svg viewBox="0 0 16 16" fill="none" stroke="#26282b" stroke-width="1.8"&gt;&lt;path d="M10 3L5 8l5 5"/&gt;&lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div class="h1"&gt;背景&lt;/div&gt;
       &lt;div class="sub"&gt;填了，判断会贴合你；不填也能用，只是建议会更通用&lt;/div&gt;
       &lt;div class="sect card" style="margin-top:18px"&gt;
         &lt;div class="field"&gt;
@@ -607,16 +611,16 @@
     &lt;div class="inner"&gt;
       &lt;label class="agree"&gt;
         &lt;input type="checkbox" id="consentCheck"&gt;
-        &lt;span&gt;我已了解上述数据处理方式，同意在使用 AI 判断时把灵感正文发送给模型服务商处理。&lt;/span&gt;
-      &lt;/label&gt;
-      &lt;div class="btns"&gt;
-        &lt;button class="btn solid" id="consentOk" disabled&gt;同意并开始&lt;/button&gt;
-        &lt;button class="btn ghost" id="consentNoAi"&gt;只用记录，不开 AI&lt;/button&gt;</pre>
+        &lt;span&gt;我已了解上述数据处理方式，同意在使用 AI 判断时把灵感正文发送给模型服务商处理。&lt;/span&gt;</pre>
     <footer>第 11 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>      &lt;/div&gt;
+    <pre>      &lt;/label&gt;
+      &lt;div class="btns"&gt;
+        &lt;button class="btn solid" id="consentOk" disabled&gt;同意并开始&lt;/button&gt;
+        &lt;button class="btn ghost" id="consentNoAi"&gt;只用记录，不开 AI&lt;/button&gt;
+      &lt;/div&gt;
       &lt;div class="link"&gt;&lt;a href="../privacy.html" target="_blank" rel="noopener"&gt;查看隐私政策全文&lt;/a&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -661,16 +665,16 @@
   var views = {
     list: document.getElementById('view-list'),
     detail: document.getElementById('view-detail'),
-    privacy: document.getElementById('view-privacy'),
-    ctx: document.getElementById('view-ctx'),
-  };
-  var current = null;
-  var phoneEl = document.getElementById('phone');</pre>
+    privacy: document.getElementById('view-privacy'),</pre>
     <footer>第 12 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  function show(name) {
+    <pre>    ctx: document.getElementById('view-ctx'),
+  };
+  var current = null;
+  var phoneEl = document.getElementById('phone');
+  function show(name) {
     Object.keys(views).forEach(function (k) { views[k].classList.toggle('on', k === name); });
     phoneEl.classList.toggle('detail-mode', name === 'detail');
   }
@@ -715,16 +719,16 @@
     if (chips[2]) chips[2].textContent = '放一放 ' + park;
   }
   function refresh() {
-    return store.listIdeas().then(renderList);
-  }
-  // ---------- 详情 ----------
-  var VERDICT_TEXT = {
-    worth: ['值得做', '人群与痛点都具体，可以做'],</pre>
+    return store.listIdeas().then(renderList);</pre>
     <footer>第 13 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    maybe: ['放一放', '痛点真实，但差异还没说清'],
+    <pre>  }
+  // ---------- 详情 ----------
+  var VERDICT_TEXT = {
+    worth: ['值得做', '人群与痛点都具体，可以做'],
+    maybe: ['放一放', '痛点真实，但差异还没说清'],
     not_worth: ['不值得', '红海无差异，或无法验证'],
     pending: ['待判断', '点「现在就判断」看结论'],
   };
@@ -769,16 +773,16 @@
     renderRejudge(item, a);
     show('detail');
   }
-  // 需要重判的情况：还没判断，或上次是失败的演示结论
-  function renderRejudge(item, analysis) {
-    var btn = document.getElementById('rejudgeBtn');
-    if (!btn) return;
-    var need = !analysis || analysis.demo === true;</pre>
+  // 需要重判的情况：还没判断，或上次是失败的演示结论</pre>
     <footer>第 14 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    btn.style.display = need ? '' : 'none';
+    <pre>  function renderRejudge(item, analysis) {
+    var btn = document.getElementById('rejudgeBtn');
+    if (!btn) return;
+    var need = !analysis || analysis.demo === true;
+    btn.style.display = need ? '' : 'none';
     btn.disabled = false;
     btn.textContent = analysis &amp;&amp; analysis.demo ? '重新判断（上次没连上）' : '马上判断';
   }
@@ -823,16 +827,16 @@
             { opacity: 1, transform: 'scale(1)', offset: .25 },
             { opacity: 0, transform: 'translate(' + (-Math.cos(ang) * radius) + 'px,' + (-Math.sin(ang) * radius) + 'px) scale(.4)' }
           ],
-          { duration: 620, delay: delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
-        );
-      })(d, i * 22, a, r);
-    }
-    ring.classList.add('on');</pre>
+          { duration: 620, delay: delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }</pre>
     <footer>第 15 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    return new Promise(function (resolve) {
+    <pre>        );
+      })(d, i * 22, a, r);
+    }
+    ring.classList.add('on');
+    return new Promise(function (resolve) {
       setTimeout(function () {
         dots.classList.remove('on');
         ring.classList.remove('on');
@@ -877,16 +881,16 @@
     });
   };
   document.getElementById('saveOnly').onclick = function () {
-    var text = document.getElementById('composerText').value.trim();
-    composer.classList.remove('on');
-    document.getElementById('composerText').value = '';
-    if (!text) return;
-    store.addIdea({ text: text }).then(refresh);</pre>
+    var text = document.getElementById('composerText').value.trim();</pre>
     <footer>第 16 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  };
+    <pre>    composer.classList.remove('on');
+    document.getElementById('composerText').value = '';
+    if (!text) return;
+    store.addIdea({ text: text }).then(refresh);
+  };
   // 重判：把这条重新送一次接口
   document.getElementById('rejudgeBtn').onclick = function () {
     if (!current) return;
@@ -931,16 +935,16 @@
         }));
       } catch (e) {}
       window.location.href = '../dir-1-v7.html#project';
-    });
-  };
-  // ---------- 轻提示 ----------
-  var toastTimer = null;
-  function toast(msg) {</pre>
+    });</pre>
     <footer>第 17 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    var el = document.getElementById('toast');
+    <pre>  };
+  // ---------- 轻提示 ----------
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
     el.classList.add('on');
@@ -985,16 +989,16 @@
     return store.counts().then(function (c) {
       var kv = document.querySelectorAll('#view-privacy .kv div b');
       if (kv[0]) kv[0].textContent = c.total + ' 条';
-      if (kv[1]) kv[1].textContent = (c.total - c.pending) + ' 条';
-      var ctxN = ctxFilled(loadCtx());
-      if (kv[2]) kv[2].textContent = ctxN ? '已填 ' + ctxN + ' 项' : '未填';
-    });
-  }</pre>
+      if (kv[1]) kv[1].textContent = (c.total - c.pending) + ' 条';</pre>
     <footer>第 18 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  ['swSync', 'swAI'].forEach(function (id) {
+    <pre>      var ctxN = ctxFilled(loadCtx());
+      if (kv[2]) kv[2].textContent = ctxN ? '已填 ' + ctxN + ' 项' : '未填';
+    });
+  }
+  ['swSync', 'swAI'].forEach(function (id) {
     var el = document.getElementById(id);
     el.onclick = function () { el.classList.toggle('on'); };
   });
@@ -1039,16 +1043,16 @@
     try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); } catch (e) { return null; }
   }
   function saveConsent(obj) {
-    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(obj)); } catch (e) {}
-  }
-  function aiEnabled() {
-    var c = loadConsent();
-    return !c || c.ai !== false; // 没同意过时默认按同意处理，但界面会挡</pre>
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(obj)); } catch (e) {}</pre>
     <footer>第 19 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
     <pre>  }
+  function aiEnabled() {
+    var c = loadConsent();
+    return !c || c.ai !== false; // 没同意过时默认按同意处理，但界面会挡
+  }
   function showConsent() {
     var box = document.getElementById('consent');
     if (!box) return;
@@ -1093,18 +1097,19 @@
    - 只存本机，任何情况下都不发网络请求
    - 没有 indexedDB（极少数环境）时降级，接口保持一致
    - 列表排序：待判断在前，其余按时间倒序
-   用法：window.RL_IDEA_STORE.addIdea({text}) 等，全部返回 Promise */
-(function (global) {
-  'use strict';
-  var DB_NAME = 'zuoguo';
-  var DB_VERSION = 1;</pre>
+   用法：window.RL_IDEA_STORE.addIdea({text}) 等，全部返回 Promise */</pre>
     <footer>第 20 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  var STORE = 'ideas';
+    <pre>(function (global) {
+  'use strict';
+  var DB_NAME = 'zuoguo';
+  var DB_VERSION = 1;
+  var STORE = 'ideas';
   var LS_KEY = 'zuoguo.ideas.v1';
   var dbPromise = null;
+  var seedInFlight = null;
   function hasIDB() {
     try { return typeof indexedDB !== 'undefined' &amp;&amp; indexedDB !== null; } catch (e) { return false; }
   }
@@ -1146,17 +1151,17 @@
   }
   // 排序：pending 优先，其余按创建时间倒序
   function sortIdeas(list) {
-    return list.slice().sort(function (a, b) {
-      var ap = a.status === 'pending' ? 0 : 1;
-      var bp = b.status === 'pending' ? 0 : 1;
-      if (ap !== bp) return ap - bp;
-      return (b.createdAt || 0) - (a.createdAt || 0);
-    });</pre>
+    return list.slice().sort(function (a, b) {</pre>
     <footer>第 21 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  }
+    <pre>      var ap = a.status === 'pending' ? 0 : 1;
+      var bp = b.status === 'pending' ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  }
   // ---------- 对外接口 ----------
   function addIdea(input) {
     var text = String((input &amp;&amp; input.text) || '').trim().slice(0, 300);
@@ -1200,17 +1205,17 @@
         lsSave(l);
         return next;
       }
-      return openDB().then(function (db) {
-        return reqToPromise(tx(db, 'readwrite').put(next)).then(function () { return next; });
-      });
-    });
-  }
-  function removeIdea(id) {</pre>
+      return openDB().then(function (db) {</pre>
     <footer>第 22 页 共 50 页</footer>
   </section>
   <section class="page">
     <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    if (!hasIDB()) {
+    <pre>        return reqToPromise(tx(db, 'readwrite').put(next)).then(function () { return next; });
+      });
+    });
+  }
+  function removeIdea(id) {
+    if (!hasIDB()) {
       lsSave(lsAll().filter(function (x) { return x.id !== id; }));
       return Promise.resolve(true);
     }
@@ -1239,7 +1244,14 @@
     });
   }
   // 首次使用灌入示例，避免空界面；只在库为空时执行
+  // 多台手机同时挂载时会并发调用，这里加单飞锁，并容忍主键冲突
   function seedIfEmpty(seed) {
+    if (seedInFlight) return seedInFlight;
+    seedInFlight = seedOnce(seed).then(function (r) { seedInFlight = null; return r; })
+      .catch(function (e) { seedInFlight = null; throw e; });
+    return seedInFlight;
+  }
+  function seedOnce(seed) {
     return listIdeas().then(function (list) {
       if (list.length &gt; 0) return list;
       var now = Date.now();
@@ -1247,8 +1259,12 @@
         return {
           id: 'seed' + i,
           text: s.text,
-          status: s.status || 'pending',
-          createdAt: now - (s.daysAgo || i) * 86400000,
+          status: s.status || 'pending',</pre>
+    <footer>第 23 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>          createdAt: now - (s.daysAgo || i) * 86400000,
           analysis: null,
         };
       });
@@ -1258,13 +1274,15 @@
       }
       return openDB().then(function (db) {
         var store = tx(db, 'readwrite');
-        return Promise.all(items.map(function (it) { return reqToPromise(store.add(it)); }))
-          .then(function () { return sortIdeas(items); });</pre>
-    <footer>第 23 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>      });
+        return Promise.all(items.map(function (it) {
+          return reqToPromise(store.add(it)).catch(function (err) {
+            // 并发灌入时同 id 会冲突，忽略即可
+            if (err &amp;&amp; err.name === 'ConstraintError') return null;
+            throw err;
+          });
+        }))
+          .then(function () { return sortIdeas(items); });
+      });
     });
   }
   global.RL_IDEA_STORE = {
@@ -1295,8 +1313,12 @@
       var fromLs = localStorage.getItem('zuoguo.apiBase');
       if (fromLs) return String(fromLs).replace(/\/+$/, '');
     } catch (e) {}
-    return '';
-  }
+    return '';</pre>
+    <footer>第 24 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  }
   function endpoint() {
     var b = baseUrl();
     return (b || '') + '/api/idea/analyze';
@@ -1313,12 +1335,8 @@
   }
   function body(text, ctx) {
     var b = { text: String(text || '').slice(0, 300) };
-    var c = ctxPayload(ctx);</pre>
-    <footer>第 24 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    if (c) b.ctx = c;
+    var c = ctxPayload(ctx);
+    if (c) b.ctx = c;
     return b;
   }
   var VERDICT_TO_STATUS = { worth: 'worth', maybe: 'maybe', not_worth: 'not_worth' };
@@ -1349,8 +1367,12 @@
   }
   global.RL_IDEA_API = {
     baseUrl: baseUrl,
-    endpoint: endpoint,
-    body: body,
+    endpoint: endpoint,</pre>
+    <footer>第 25 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    body: body,
     ctxPayload: ctxPayload,
     statusOf: statusOf,
     analyze: analyze,
@@ -1367,12 +1389,8 @@
   var KEY = 'zuoguo.handoff.v1';
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
-  }</pre>
-    <footer>第 25 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  function clear() {
+  }
+  function clear() {
     try { localStorage.removeItem(KEY); } catch (e) {}
   }
   function fillOne(scr, h) {
@@ -1403,14 +1421,20 @@
     // 切到项目页：手机模式下点 #mstage 里的底部导航（手机可能延迟构建，重试几次）
     function gotoProject(tries) {
       var tab = document.querySelector('#mstage .tab[data-tab="project"]');
-      if (tab) { tab.click(); return; }
-      if (tries &gt; 0) { setTimeout(function () { gotoProject(tries - 1); }, 250); return; }
+      if (tab) { tab.click(); return; }</pre>
+    <footer>第 26 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>      if (tries &gt; 0) { setTimeout(function () { gotoProject(tries - 1); }, 250); return; }
       var phone = screens[0].closest('.pwrap');
       if (phone) phone.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
     }
     gotoProject(8);
     clear();
   }
+  // 供同页跳转时手动触发
+  window.RL_IDEA_HANDOFF = { applyNow: apply };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 700); });
   } else {
@@ -1421,12 +1445,8 @@
 // 背景卡：4 个可选字段，存在本机，用于让判断贴合个人而不是给通用建议
 // 单独成模块，方便原型与正式实现共用同一套字段与校验
 export const CTX_FIELDS = [
-  { key: 'doing', label: '你在做什么', ph: '例：在一家 20 人的公司做产品', max: 40 },</pre>
-    <footer>第 26 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  { key: 'assets', label: '手里有什么', ph: '例：会写代码，认识两个设计师', max: 40 },
+  { key: 'doing', label: '你在做什么', ph: '例：在一家 20 人的公司做产品', max: 40 },
+  { key: 'assets', label: '手里有什么', ph: '例：会写代码，认识两个设计师', max: 40 },
   { key: 'hoursWeek', label: '每周能投入', ph: '10', max: 3, type: 'number' },
   { key: 'direction', label: '想去的方向', ph: '例：想做面向个人的小工具', max: 40 },
 ];
@@ -1455,8 +1475,12 @@ export function filledCount(ctx) {
   const c = normalizeCtx(ctx);
   return CTX_FIELDS.filter((f) =&gt; (f.key === 'hoursWeek' ? c.hoursWeek !== null : Boolean(c[f.key]))).length;
 }
-// 传给模型的紧凑结构：只放有值的字段
-export function toPayload(ctx) {
+// 传给模型的紧凑结构：只放有值的字段</pre>
+    <footer>第 27 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>export function toPayload(ctx) {
   const c = normalizeCtx(ctx);
   const out = {};
   if (c.doing) out.doing = c.doing;
@@ -1475,12 +1499,8 @@ const TIME_UNIT = /(天|日|周|星期|月|小时)/;
 const EVIDENCE_TYPES = ['user', 'market'];
 const len = (s) =&gt; Array.from(String(s == null ? '' : s)).length;
 function checkText(v, field, min, max, errors) {
-  if (typeof v !== 'string') {</pre>
-    <footer>第 27 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    errors.push(`${field} 必须是字符串`);
+  if (typeof v !== 'string') {
+    errors.push(`${field} 必须是字符串`);
     return false;
   }
   const n = len(v);
@@ -1509,8 +1529,12 @@ export function validateIdea(obj) {
     for (const k of ['need', 'diff', 'doable']) {
       if (!Number.isInteger(s[k]) || s[k] &lt; 1 || s[k] &gt; 5) {
         errors.push(`scores.${k} 必须是 1–5 的整数`);
-      }
-    }
+      }</pre>
+    <footer>第 28 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    }
   }
   // 依据
   if (!Array.isArray(obj.evidence) || obj.evidence.length &lt; 1 || obj.evidence.length &gt; 2) {
@@ -1529,12 +1553,8 @@ export function validateIdea(obj) {
   checkText(obj.nextStep, 'nextStep', 6, 40, errors);
   // 下一步必须可执行：含时间单位
   if (typeof obj.nextStep === 'string' &amp;&amp; !TIME_UNIT.test(obj.nextStep)) {
-    errors.push('nextStep 必须含时间单位（天/周/月），否则不构成可执行动作');</pre>
-    <footer>第 28 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  }
+    errors.push('nextStep 必须含时间单位（天/周/月），否则不构成可执行动作');
+  }
   // 非 worth 必须说清为什么
   if (obj.verdict &amp;&amp; obj.verdict !== 'worth') {
     if (!obj.killReason) {
@@ -1563,8 +1583,12 @@ export function assertIdea(obj, label = 'idea') {
 /* ===== file: contracts/validate.mjs ===== */
 // 结论契约校验器：零依赖，前端与评测集共用
 // 用法：import { validate } from './validate.mjs'
-const LIMITS = {
-  strength: [6, 20],
+const LIMITS = {</pre>
+    <footer>第 29 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  strength: [6, 20],
   openings: [6, 20],
   event: [6, 40],
   why: [0, 12],
@@ -1583,12 +1607,8 @@ export function validate(obj) {
     const [min, max] = LIMITS[key];
     if (!isStr(val)) { push(key, '必须是字符串'); continue; }
     const n = Array.from(val.trim()).length;
-    if (n &lt; min || n &gt; max) push(key, `长度需在 ${min} 到 ${max} 字之间，现在 ${n} 字`);</pre>
-    <footer>第 29 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    if (/[。！？]$/.test(val.trim())) push(key, '结尾不要加句号或感叹号');
+    if (n &lt; min || n &gt; max) push(key, `长度需在 ${min} 到 ${max} 字之间，现在 ${n} 字`);
+    if (/[。！？]$/.test(val.trim())) push(key, '结尾不要加句号或感叹号');
     if (/^(具有|建议|可以尝试)/.test(val.trim())) push(key, '不要用「具有/建议/可以尝试」这类套话开头');
   }
   const ev = obj.evidence;
@@ -1617,8 +1637,12 @@ export function validate(obj) {
   }
   if (obj.confidence !== undefined) {
     const c = obj.confidence;
-    if (typeof c !== 'number' || Number.isNaN(c) || c &lt; 0 || c &gt; 1) push('confidence', '必须是 0 到 1 的数字');
-  }
+    if (typeof c !== 'number' || Number.isNaN(c) || c &lt; 0 || c &gt; 1) push('confidence', '必须是 0 到 1 的数字');</pre>
+    <footer>第 30 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  }
   // 兜底：结论（strength / openings）里不许出现价格。
   // 注意只查这两处——evidence 是在引用用户自己的记录，用户原文里有「1.2 元」是正常的。
   const claims = [obj.strength, obj.openings].filter(isStr).join(' ');
@@ -1637,12 +1661,8 @@ export function assertValid(obj, label = 'conclusion') {
 // 灵感判断：一条想法 → 值不值得现在做
 // 编排层只负责拼提示词、调模型、校验结果；模型调用从外面注入，方便单测
 import { validateIdea } from '../contracts/validate-idea.mjs';
-import { estimateCostCents } from './analyze.mjs';</pre>
-    <footer>第 30 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>export const MAX_IDEA_CHARS = 300;
+import { estimateCostCents } from './analyze.mjs';
+export const MAX_IDEA_CHARS = 300;
 export const MAX_CTX_CHARS = 120;
 export const DEFAULT_BUDGET_CENTS = 200;
 const SYSTEM = '你是严格的产品判断者。用户会给你一条灵感，你的任务是判断它现在值不值得做，并给一个能立刻执行的验证动作。'
@@ -1671,8 +1691,12 @@ export function checkIdeaInput(text, ctx) {
     return { error: { code: 'bad_request', message: 'text 不能为空' } };
   }
   const t = text.trim();
-  if (Array.from(t).length &gt; MAX_IDEA_CHARS) {
-    return { error: { code: 'bad_request', message: `灵感最多 ${MAX_IDEA_CHARS} 字` } };
+  if (Array.from(t).length &gt; MAX_IDEA_CHARS) {</pre>
+    <footer>第 31 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    return { error: { code: 'bad_request', message: `灵感最多 ${MAX_IDEA_CHARS} 字` } };
   }
   if (ctx !== undefined &amp;&amp; ctx !== null) {
     if (typeof ctx !== 'object' || Array.isArray(ctx)) {
@@ -1691,12 +1715,8 @@ export function checkIdeaInput(text, ctx) {
 }
 // ---------- 提示词 ----------
 export function buildIdeaPrompt(text, ctx) {
-  const lines = [];</pre>
-    <footer>第 31 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  // 用标签包裹并声明为数据，是防注入的第一层
+  const lines = [];
+  // 用标签包裹并声明为数据，是防注入的第一层
   lines.push('&lt;user_idea&gt;');
   lines.push(text);
   lines.push('&lt;/user_idea&gt;');
@@ -1725,8 +1745,12 @@ export function checkIdeaResult(data) {
 }
 // ---------- 编排 ----------
 export async function runIdeaAnalyze({ text, ctx, token, budgetCents = DEFAULT_BUDGET_CENTS, deps }) {
-  const input = checkIdeaInput(text, ctx);
-  if (input.error) return { ok: false, status: 400, ...input };
+  const input = checkIdeaInput(text, ctx);</pre>
+    <footer>第 32 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  if (input.error) return { ok: false, status: 400, ...input };
   const { system, user } = buildIdeaPrompt(input.text, input.ctx);
   let res;
   try {
@@ -1745,12 +1769,8 @@ export async function runIdeaAnalyze({ text, ctx, token, budgetCents = DEFAULT_B
   let parsed;
   try {
     parsed = typeof data === 'string' ? JSON.parse(data) : data;
-  } catch {</pre>
-    <footer>第 32 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    return { ok: false, status: 502, error: { code: 'bad_json', message: '模型没有返回合法 JSON' } };
+  } catch {
+    return { ok: false, status: 502, error: { code: 'bad_json', message: '模型没有返回合法 JSON' } };
   }
   const checked = checkIdeaResult(parsed);
   const costCents = estimateCostCents(usage);
@@ -1779,8 +1799,12 @@ const SYSTEM = '你是一位资深的产品与职业顾问。只根据用户提�
   + '写完先数字数，超了就删到 20 字以内再输出。宁可短，不要长。';
 // ---------- 输入校验 ----------
 export function checkBlocks(blocks) {
-  if (!Array.isArray(blocks) || blocks.length === 0) {
-    return { error: { code: 'bad_request', message: 'blocks 必须是非空数组' } };
+  if (!Array.isArray(blocks) || blocks.length === 0) {</pre>
+    <footer>第 33 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    return { error: { code: 'bad_request', message: 'blocks 必须是非空数组' } };
   }
   if (blocks.length &gt; MAX_BLOCKS) {
     return { error: { code: 'bad_request', message: `一次最多分析 ${MAX_BLOCKS} 个年份` } };
@@ -1799,12 +1823,8 @@ export function checkBlocks(blocks) {
     years.push(b.year);
   }
   return { years: [...new Set(years)] };
-}</pre>
-    <footer>第 33 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>// ---------- 提示词 ----------
+}
+// ---------- 提示词 ----------
 export function buildPrompt(blocks) {
   const compact = blocks.map((b) =&gt; ({
     year: b.year,
@@ -1833,8 +1853,12 @@ export function checkResult(data, years) {
   const fake = (data.evidence || []).filter((e) =&gt; !allowed.has(e.year));
   if (fake.length) {
     return {
-      error: {
-        code: 'hallucinated_year',
+      error: {</pre>
+    <footer>第 34 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>        code: 'hallucinated_year',
         message: `证据引用了档案里没有的年份：${fake.map((e) =&gt; e.year).join('、')}`,
       },
     };
@@ -1853,12 +1877,8 @@ export function estimateCostCents(usage) {
 }
 // ---------- 编排 ----------
 // deps: { callModel(input) -&gt; {status, value|error}, todayCost(token), record(op), saveAnalysis(token, payload, meta) }
-export async function runAnalyze({ blocks, token, budgetCents = 200, deps }) {</pre>
-    <footer>第 34 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  const checked = checkBlocks(blocks);
+export async function runAnalyze({ blocks, token, budgetCents = 200, deps }) {
+  const checked = checkBlocks(blocks);
   if (checked.error) return { status: 400, error: checked.error };
   // 预算先查，超了直接降级，不浪费一次调用
   try {
@@ -1887,8 +1907,12 @@ export async function runAnalyze({ blocks, token, budgetCents = 200, deps }) {</
         error: out.error.code || 'upstream_error',
       });
     } catch { /* 记账失败不影响返回 */ }
-    return { status: out.status || 502, error: out.error };
-  }
+    return { status: out.status || 502, error: out.error };</pre>
+    <footer>第 35 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  }
   const { data, usage } = out.value;
   const verdict = checkResult(data, checked.years);
   const costCents = estimateCostCents(usage);
@@ -1907,12 +1931,8 @@ export async function runAnalyze({ blocks, token, budgetCents = 200, deps }) {</
   if (verdict.error) return { status: 502, error: verdict.error, usage, cost_cents: costCents };
   try {
     await deps.saveAnalysis(token, data, { model: out.value.model });
-  } catch (e) {</pre>
-    <footer>第 35 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    // 落库失败也让用户先看到结论，但把错误标记出来，便于排查
+  } catch (e) {
+    // 落库失败也让用户先看到结论，但把错误标记出来，便于排查
     return { status: 200, data, usage, cost_cents: costCents, persisted: false, persist_error: e.code || 'unknown' };
   }
   return { status: 200, data, usage, cost_cents: costCents, persisted: true };
@@ -1941,8 +1961,12 @@ export function corsHeaders(origin, allowed) {
 }
 export function preflight(origin, allowed) {
   const h = corsHeaders(origin, allowed);
-  if (!h) return new Response(null, { status: 403 });
-  return new Response(null, { status: 204, headers: h });
+  if (!h) return new Response(null, { status: 403 });</pre>
+    <footer>第 36 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  return new Response(null, { status: 204, headers: h });
 }
 export function parseChatInput(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -1961,12 +1985,8 @@ export function parseChatInput(raw) {
   if (user.length &gt; MAX_USER) {
     return { error: { code: 'user_too_long', message: `user 超过 ${MAX_USER} 字符。` } };
   }
-  const m = model || DEFAULT_MODEL;</pre>
-    <footer>第 36 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  if (!ALLOWED_MODELS.includes(m)) {
+  const m = model || DEFAULT_MODEL;
+  if (!ALLOWED_MODELS.includes(m)) {
     return { error: { code: 'invalid_model', message: `不支持的模型：${m}` } };
   }
   let t = Number(temperature);
@@ -1995,8 +2015,12 @@ export function createLimiter({ store, perMinute = 20, perDay = 200 } = {}) {
     if (!store || store.kind === 'memory') return memory(id);
     const keyBase = 'rl:' + id;
     try {
-      const m = await store.incr(keyBase + ':m', 60);
-      const d = await store.incr(keyBase + ':d', 86400);
+      const m = await store.incr(keyBase + ':m', 60);</pre>
+    <footer>第 37 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>      const d = await store.incr(keyBase + ':d', 86400);
       if (m.count &gt; perMinute) return { ok: false, scope: 'minute', retryAfter: m.ttlSec || 60 };
       if (d.count &gt; perDay) return { ok: false, scope: 'day', retryAfter: d.ttlSec || 86400 };
       return { ok: true, remaining: Math.max(0, perMinute - m.count) };
@@ -2015,12 +2039,8 @@ export async function callUpstream({ input, apiKey, baseUrl, fetchImpl = fetch, 
     response_format: { type: 'json_object' },
     messages: [
       { role: 'system', content: input.system },
-      { role: 'user', content: input.user },</pre>
-    <footer>第 37 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    ],
+      { role: 'user', content: input.user },
+    ],
   };
   const ctrl = new AbortController();
   const timer = setTimeout(() =&gt; ctrl.abort(), timeoutMs);
@@ -2049,8 +2069,12 @@ export async function callUpstream({ input, apiKey, baseUrl, fetchImpl = fetch, 
       upstream_rejected: '上游拒绝了这次请求。',
     };
     return { status: res.status === 429 ? 429 : 502, error: { code, message: messages[code] } };
-  }
-  let payload;
+  }</pre>
+    <footer>第 38 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  let payload;
   try { payload = await res.json(); } catch (e) {
     return { status: 502, error: { code: 'upstream_bad_json', message: '上游返回的不是 JSON。' } };
   }
@@ -2069,12 +2093,8 @@ export async function callUpstream({ input, apiKey, baseUrl, fetchImpl = fetch, 
 }
 /* ===== file: server/node-server.mjs ===== */
 // 零依赖 Node BFF（Node 18+）：把 DeepSeek Key 留在服务端，前端只调这里。
-// 启动：node server/node-server.mjs   （先设置 DEEPSEEK_API_KEY）</pre>
-    <footer>第 38 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>import http from 'node:http';
+// 启动：node server/node-server.mjs   （先设置 DEEPSEEK_API_KEY）
+import http from 'node:http';
 import {
   parseChatInput, createLimiter, callUpstream, json, corsHeaders, preflight, ALLOWED_MODELS,
 } from './core.mjs';
@@ -2103,8 +2123,12 @@ function send(res, status, payload, extra = {}) {
 function readBody(req) {
   return new Promise((resolve) =&gt; {
     let size = 0;
-    const chunks = [];
-    let done = false;
+    const chunks = [];</pre>
+    <footer>第 39 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    let done = false;
     const finish = (v) =&gt; { if (!done) { done = true; resolve(v); } };
     req.on('data', (c) =&gt; {
       if (done) return;
@@ -2123,12 +2147,8 @@ const server = http.createServer(async (req, res) =&gt; {
   if (req.method === 'OPTIONS') {
     const r = preflight(origin, ALLOWED_ORIGINS);
     res.writeHead(r.status, Object.fromEntries(r.headers));
-    res.end();</pre>
-    <footer>第 39 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    return;
+    res.end();
+    return;
   }
   if (!cors) {
     send(res, 403, { error: { code: 'origin_not_allowed', message: '来源不在允许列表内。' } });
@@ -2157,8 +2177,12 @@ const server = http.createServer(async (req, res) =&gt; {
   const limit = await hit(ip);
   if (!limit.ok) {
     send(res, 429, { error: { code: 'rate_limited', message: '请求太频繁，稍后再试。', scope: limit.scope } }, { ...cors, 'retry-after': String(limit.retryAfter) });
-    return;
-  }
+    return;</pre>
+    <footer>第 40 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  }
   const body = await readBody(req);
   if (body.tooLarge) {
     send(res, 413, { error: { code: 'payload_too_large', message: `请求体超过 ${MAX_BODY} 字节。` } }, cors);
@@ -2177,12 +2201,8 @@ const server = http.createServer(async (req, res) =&gt; {
   // ---------- /api/analyze ----------
   // 注意：这条路由在 parseChatInput 之前分流，因为它的请求体是 blocks，不是 system/user
   if (isAnalyze) {
-    const checked = checkBlocks(parsedBody &amp;&amp; parsedBody.blocks);</pre>
-    <footer>第 40 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    if (checked.error) {
+    const checked = checkBlocks(parsedBody &amp;&amp; parsedBody.blocks);
+    if (checked.error) {
       send(res, 400, { error: checked.error }, cors);
       return;
     }
@@ -2211,8 +2231,12 @@ const server = http.createServer(async (req, res) =&gt; {
       return;
     }
     send(res, 200, {
-      ok: true,
-      data: r.data,
+      ok: true,</pre>
+    <footer>第 41 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>      data: r.data,
       usage: r.usage,
       cost_cents: r.cost_cents,
       persisted: r.persisted,
@@ -2231,12 +2255,8 @@ const server = http.createServer(async (req, res) =&gt; {
     if (!API_KEY) {
       send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);
       return;
-    }</pre>
-    <footer>第 41 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    const r = await runIdeaAnalyze({
+    }
+    const r = await runIdeaAnalyze({
       text: parsedBody.text,
       ctx: parsedBody.ctx,
       budgetCents: DAILY_BUDGET_CENTS,
@@ -2265,8 +2285,12 @@ const server = http.createServer(async (req, res) =&gt; {
     if (precheck.error) {
       send(res, 400, { ok: false, error: precheck.error }, cors);
       return;
-    }
-    if (!API_KEY) {
+    }</pre>
+    <footer>第 42 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    if (!API_KEY) {
       send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);
       return;
     }
@@ -2285,12 +2309,8 @@ const server = http.createServer(async (req, res) =&gt; {
   }
   // 客户端参数都对了，最后才报服务端配置问题
   if (!API_KEY) {
-    send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);</pre>
-    <footer>第 42 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    return;
+    send(res, 503, { error: { code: 'server_misconfigured', message: '服务端没有配置 DEEPSEEK_API_KEY。' } }, cors);
+    return;
   }
   // 只记长度与模型，不记内容
   console.log(`[chat] model=${parsed.value.model} system=${parsed.value.system.length} user=${parsed.value.user.length}`);
@@ -2319,8 +2339,12 @@ export class DbError extends Error {
     super(message);
     this.code = code;
     this.status = status;
-  }
-}
+  }</pre>
+    <footer>第 43 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>}
 function config() {
   const url = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
   const key = process.env.SUPABASE_ANON_KEY || '';
@@ -2339,12 +2363,8 @@ function mapStatus(status, body) {
 async function request(path, { token, method = 'GET', body, headers = {}, retry = 1 } = {}) {
   const { url, key } = config();
   const target = url + path;
-  const init = {</pre>
-    <footer>第 43 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>    method,
+  const init = {
+    method,
     headers: {
       apikey: key,
       authorization: 'Bearer ' + (token || key),
@@ -2373,8 +2393,12 @@ async function request(path, { token, method = 'GET', body, headers = {}, retry 
     // 429 与 5xx 退一次
     if ((res.status === 429 || res.status &gt;= 500) &amp;&amp; retry &gt; 0) {
       return request(path, { token, method, body, headers, retry: retry - 1 });
-    }
-    throw err;
+    }</pre>
+    <footer>第 44 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    throw err;
   }
   return data;
 }
@@ -2393,12 +2417,8 @@ export async function upsertBlock(token, block, idempotencyKey) {
     identity: block.identity || null,
     city: block.city || null,
     line: block.line || null,
-    position: block.position || 0,</pre>
-    <footer>第 44 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  };
+    position: block.position || 0,
+  };
   return request('/rest/v1/film_blocks?on_conflict=user_id,year', {
     token,
     method: 'POST',
@@ -2427,8 +2447,12 @@ export async function addRecord(token, record, idempotencyKey) {
     source,
     occurred_on: record.occurredOn || null,
   };
-  return request('/rest/v1/records', {
-    token,
+  return request('/rest/v1/records', {</pre>
+    <footer>第 45 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    token,
     method: 'POST',
     body: payload,
     headers: {
@@ -2447,12 +2471,8 @@ export async function deleteRecord(token, id) {
 export async function saveAnalysis(token, payload, meta = {}) {
   const r = validate(payload);
   if (!r.ok) {
-    throw new DbError('bad_model_output', r.errors.map((e) =&gt; e.field + ': ' + e.message).join('; '), 502);</pre>
-    <footer>第 45 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  }
+    throw new DbError('bad_model_output', r.errors.map((e) =&gt; e.field + ': ' + e.message).join('; '), 502);
+  }
   return request('/rest/v1/analyses', {
     token,
     method: 'POST',
@@ -2481,8 +2501,12 @@ export async function upsertProject(token, project) {
       need_when: project.needWhen || null,
       plan: project.plan || null,
       chosen: project.chosen || null,
-      status: project.status || 'draft',
-    },
+      status: project.status || 'draft',</pre>
+    <footer>第 46 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    },
     headers: { prefer: 'return=representation' },
   });
 }
@@ -2501,12 +2525,8 @@ export async function upsertOrder(token, order) {
       items: order.items || [],
       vendor: order.vendor || null,
       amount_cents: order.amountCents,
-      status: order.status || 'placed',</pre>
-    <footer>第 46 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>      tracking_no: order.trackingNo || null,
+      status: order.status || 'placed',
+      tracking_no: order.trackingNo || null,
       events: order.events || [],
     },
     headers: { prefer: 'return=representation' },
@@ -2535,8 +2555,12 @@ export async function recordAiCall(token, call) {
 }
 /* ===== file: index.html ===== */
 &lt;!DOCTYPE html&gt;
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;
+&lt;html lang="zh-CN"&gt;</pre>
+    <footer>第 47 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>&lt;head&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;
 &lt;title&gt;找 10 个人 · 做过内测&lt;/title&gt;
@@ -2555,12 +2579,8 @@ export async function recordAiCall(token, call) {
   .kicker { font-size: 10px; letter-spacing: .32em; color: var(--blue); font-weight: 600; }
   h1 {
     margin-top: 18px; font-family: "Noto Serif SC", "Songti SC", serif;
-    font-size: clamp(26px, 7.1vw, 34px); line-height: 1.45; font-weight: 700; letter-spacing: -.01em;</pre>
-    <footer>第 47 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  }
+    font-size: clamp(26px, 7.1vw, 34px); line-height: 1.45; font-weight: 700; letter-spacing: -.01em;
+  }
   h1 em { font-style: normal; color: var(--orange); }
   .lede { margin-top: 20px; font-size: 14px; color: #4A4334; }
   .lede p + p { margin-top: 12px; }
@@ -2589,8 +2609,12 @@ export async function recordAiCall(token, call) {
   .card { border: 1px solid var(--line); padding: 16px 18px; background: rgba(255,255,255,.42); }
   .card b { display: block; font-size: 13.5px; margin-bottom: 4px; }
   .card span { font-size: 12.5px; color: var(--soft); }
-  form { margin-top: 16px; display: grid; gap: 12px; }
-  label { font-size: 11px; letter-spacing: .14em; color: var(--soft); }
+  form { margin-top: 16px; display: grid; gap: 12px; }</pre>
+    <footer>第 48 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>  label { font-size: 11px; letter-spacing: .14em; color: var(--soft); }
   input, textarea {
     width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: #FFFDF8;
     font: inherit; font-size: 14px; color: var(--ink); border-radius: 2px;
@@ -2609,12 +2633,8 @@ export async function recordAiCall(token, call) {
   }
   .out .hint { margin-top: 10px; font-size: 12px; color: var(--soft); }
   .out a { color: var(--blue); }
-  .foot { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--soft); }</pre>
-    <footer>第 48 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  .foot b { color: var(--ink); }
+  .foot { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--soft); }
+  .foot b { color: var(--ink); }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -2643,8 +2663,12 @@ export async function recordAiCall(token, call) {
     &lt;div class="card"&gt;&lt;b&gt;直接改产品&lt;/b&gt;&lt;span&gt;内测群里你说的问题，我当场改。这十个人决定了它后面长什么样。&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;h2&gt;关于你的数据&lt;span&gt;先说清楚，再邀请你&lt;/span&gt;&lt;/h2&gt;
-  &lt;div class="cards"&gt;
-    &lt;div class="card"&gt;&lt;b&gt;照片不上传&lt;/b&gt;&lt;span&gt;拍摄时间在你手机上解析，原图一个字节都不会传走。&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="cards"&gt;</pre>
+    <footer>第 49 页 共 50 页</footer>
+  </section>
+  <section class="page">
+    <header>做过个人经历与项目孵化系统 V1.0</header>
+    <pre>    &lt;div class="card"&gt;&lt;b&gt;照片不上传&lt;/b&gt;&lt;span&gt;拍摄时间在你手机上解析，原图一个字节都不会传走。&lt;/span&gt;&lt;/div&gt;
     &lt;div class="card"&gt;&lt;b&gt;只有你能看&lt;/b&gt;&lt;span&gt;数据存在你自己的账号下，数据库层面按行隔离，别人拿不到。&lt;/span&gt;&lt;/div&gt;
     &lt;div class="card"&gt;&lt;b&gt;随时能走&lt;/b&gt;&lt;span&gt;一键导出全部数据；删账号 24 小时内清空，不留备份。&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -2663,12 +2687,8 @@ export async function recordAiCall(token, call) {
       &lt;label for="w"&gt;一句话：你最近想做的事是什么&lt;/label&gt;
       &lt;textarea id="w" name="w" placeholder="哪怕只是个模糊的念头也行"&gt;&lt;/textarea&gt;
     &lt;/div&gt;
-    &lt;button type="submit"&gt;提交报名&lt;/button&gt;</pre>
-    <footer>第 49 页 共 50 页</footer>
-  </section>
-  <section class="page">
-    <header>做过个人经历与项目孵化系统 V1.0</header>
-    <pre>  &lt;/form&gt;
+    &lt;button type="submit"&gt;提交报名&lt;/button&gt;
+  &lt;/form&gt;
   &lt;div class="out" id="out"&gt;
     &lt;pre id="txt"&gt;&lt;/pre&gt;
     &lt;div class="hint"&gt;上面这段可以直接发给发起人，或者点&lt;a id="mail" href="#"&gt;用邮件发送&lt;/a&gt;。&lt;/div&gt;

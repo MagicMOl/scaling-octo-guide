@@ -30,7 +30,7 @@ await page.goto(BASE + '/design-demos/dir-1-v7.html', { waitUntil: 'load' });
 await page.waitForTimeout(1500);
 const frames = page.locator('#stage .pwrap');
 const n = await frames.count();
-const names = ['01-cover', '02-project', '03-team', '04-invest', '05-tech', '06-order'];
+const names = ['01-cover', '02-idea', '03-project', '04-team', '05-invest', '06-tech', '07-order'];
 for (let i = 0; i < Math.min(n, names.length); i++) {
   await frames.nth(i).screenshot({ path: path.join(OUT, names[i] + '.png') });
   saved.push(names[i] + '.png');
@@ -48,7 +48,7 @@ await page.evaluate(() => {
   document.body.appendChild(box);
 });
 await page.waitForTimeout(300);
-await page.locator('#__me').screenshot({ path: path.join(OUT, '07-me.png') });
+await page.locator('#__me').screenshot({ path: path.join(OUT, '08-me.png') });
 saved.push('08-me.png');
 
 // ---------- 3 灵感库五屏（手机模式） ----------
@@ -63,7 +63,7 @@ await m.reload({ waitUntil: 'load' });
 await m.waitForTimeout(900);
 
 // 同意页
-await m.screenshot({ path: path.join(OUT, '08-consent.png') });
+await m.screenshot({ path: path.join(OUT, '09-consent.png') });
 saved.push('09-consent.png');
 await m.click('#consentCheck');
 await m.click('#consentOk');

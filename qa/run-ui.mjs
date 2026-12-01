@@ -41,7 +41,7 @@ try {
   const afterCover = await p0().locator('.scr.on').getAttribute('data-name').catch(() => null);
   rec('TC-02', '点封面进立项页', afterCover === 'project', afterCover);
 
-  const tabs = ['project', 'me', 'cover'];
+  const tabs = ['idea', 'project', 'me', 'cover'];
   let tabOk = true; const trace = [];
   for (const t of tabs) {
     await p0().locator(`.tab[data-tab="${t}"]`).click({ force: true });
@@ -50,34 +50,36 @@ try {
     trace.push(`${t}→${on}`);
     if (on !== t) tabOk = false;
   }
-  rec('TC-03', '三个导航都能切', tabOk, trace.join(' '));
+  rec('TC-03', '四个导航都能切', tabOk, trace.join(' '));
 
   // ---------- M2：记录页已并入灵感库 ----------
   const filmLeft = await p0().locator('.scr[data-name="film"]').count();
   rec('TC-06', '记录页已移除', filmLeft === 0, '残留 ' + filmLeft);
   const tabCount = await p0().locator('.tab').count();
-  rec('TC-07', '底部导航为三项', tabCount === 3, tabCount + ' 项');
+  rec('TC-07', '底部导航为四项', tabCount === 4, tabCount + ' 项');
+  const ideaScreen = await p0().locator('.scr[data-name="idea"] .idea-list').count();
+  rec('TC-08', '灵感屏已并入主原型', ideaScreen === 1, '灵感屏 ' + ideaScreen);
 
   // ---------- M5 ----------
   await fresh();
-  const invText = await P(3).innerText().catch(() => '');
+  const invText = await P(4).innerText().catch(() => '');
   // 先剔掉否定句（「不提供认购」「不构成投资建议」），再匹配，否则会误报
   const cleaned = invText.replace(/[^。\n]*(不提供|不构成|不可|仅展示|仅信息|无需)[^。\n]*/g, '');
   const banned = cleaned.match(BANNED);
   rec('TC-29', '投资页无募资类词汇', !banned, banned ? '命中：' + banned[0] : '未出现');
 
-  const confirm = P(5).locator('.confirm');
+  const confirm = P(6).locator('.confirm');
   if (await confirm.count()) {
     await confirm.click({ force: true });
     await page.waitForTimeout(500);
-    const trackVisible = await P(5).locator('.track').count();
+    const trackVisible = await P(6).locator('.track').count();
     rec('TC-32', '确认下单后进物流视图', trackVisible >= 1, `物流块 ${trackVisible}`);
 
     for (let i = 0; i < 4; i++) {
-      const next = P(5).locator('.track .next');
+      const next = P(6).locator('.track .next');
       if (await next.count()) { await next.click({ force: true }); await page.waitForTimeout(280); }
     }
-    const trackText = await P(5).innerText().catch(() => '');
+    const trackText = await P(6).innerText().catch(() => '');
     rec('TC-33', '推进到签收', /已签收/.test(trackText), /已签收/.test(trackText) ? '已签收' : '未到签收');
   } else {
     rec('TC-32', '确认下单后进物流视图', false, '未找到确认按钮');
@@ -107,12 +109,12 @@ try {
   rec('TC-42', '窄屏自动切单机模式', mobileVisible, String(mobileVisible));
 
   const dots = await page.locator('#mdots i').count().catch(() => 0);
-  rec('TC-43', '单机模式有分页圆点', dots >= 3, `圆点 ${dots}`);
+  rec('TC-43', '单机模式有分页圆点', dots >= 4, `圆点 ${dots}`);
 
   await page.setViewportSize({ width: 1800, height: 1000 });
   await page.waitForTimeout(700);
   const phonesBack = await page.locator('#stage .pwrap').count();
-  rec('TC-47', '拉宽后回到展板', phonesBack === 6, `展板 ${phonesBack}`);
+  rec('TC-47', '拉宽后回到展板', phonesBack === 7, `展板 ${phonesBack}`);
 } finally {
   await browser.close();
 }

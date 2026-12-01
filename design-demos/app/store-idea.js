@@ -13,6 +13,7 @@
   var LS_KEY = 'zuoguo.ideas.v1';
 
   var dbPromise = null;
+  var seedInFlight = null;
 
   function hasIDB() {
     try { return typeof indexedDB !== 'undefined' && indexedDB !== null; } catch (e) { return false; }
@@ -155,7 +156,15 @@
   }
 
   // 首次使用灌入示例，避免空界面；只在库为空时执行
+  // 多台手机同时挂载时会并发调用，这里加单飞锁，并容忍主键冲突
   function seedIfEmpty(seed) {
+    if (seedInFlight) return seedInFlight;
+    seedInFlight = seedOnce(seed).then(function (r) { seedInFlight = null; return r; })
+      .catch(function (e) { seedInFlight = null; throw e; });
+    return seedInFlight;
+  }
+
+  function seedOnce(seed) {
     return listIdeas().then(function (list) {
       if (list.length > 0) return list;
       var now = Date.now();
@@ -174,7 +183,13 @@
       }
       return openDB().then(function (db) {
         var store = tx(db, 'readwrite');
-        return Promise.all(items.map(function (it) { return reqToPromise(store.add(it)); }))
+        return Promise.all(items.map(function (it) {
+          return reqToPromise(store.add(it)).catch(function (err) {
+            // 并发灌入时同 id 会冲突，忽略即可
+            if (err && err.name === 'ConstraintError') return null;
+            throw err;
+          });
+        }))
           .then(function () { return sortIdeas(items); });
       });
     });
