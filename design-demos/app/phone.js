@@ -244,7 +244,7 @@ function createNextYear() {
       </div>`;
 
     const content = phone.querySelector('.content');
-    ['cover', 'idea', 'project', 'team', 'tech', 'order', 'me'].forEach((k) => content.appendChild(document.getElementById('tpl-' + k).content.cloneNode(true)));
+    ['cover', 'idea', 'project', 'team', 'invest', 'tech', 'order', 'me'].forEach((k) => content.appendChild(document.getElementById('tpl-' + k).content.cloneNode(true)));
 
     const screen = phone.querySelector('.screen');
     const scr = content.querySelectorAll('.scr');
@@ -261,7 +261,7 @@ function createNextYear() {
     aisheet.className = 'sheet aisheet';
     screen.appendChild(aisheet);
 
-    const GROUP = { cover: 'cover', idea: 'idea', me: 'me', project: 'project', team: 'project', tech: 'project', order: 'project' };
+    const GROUP = { cover: 'cover', idea: 'idea', invest: 'project', me: 'me', project: 'project', team: 'project', tech: 'project', order: 'project' };
     const show = (name) => {
       scr.forEach((s) => s.classList.toggle('on', s.dataset.name === name));
       const active = GROUP[name] || name;

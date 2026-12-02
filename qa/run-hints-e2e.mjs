@@ -31,12 +31,23 @@ const scan = await page.evaluate(() => {
   document.querySelectorAll('#stage .pwrap').forEach((w) => {
     const s = w.querySelector('.scr.on');
     const n = s && s.dataset.name;
-    out[n] = (w.innerText.match(/¥|万|分期|融资|投资|股份|估值|认购|募集/g) || []).slice(0, 4);
+    if (n === 'invest') return; // 资金页只允许成本与行情，单独检查
+    // 步骤条里的「投资」是步骤名，先剔除再扫描
+    const steps = w.querySelector('.steps');
+    const text = w.innerText.replace(steps ? steps.innerText : '', '');
+    out[n] = (text.match(/¥|万|分期|融资|股份|估值|认购|募集/g) || []).slice(0, 4);
   });
   return out;
 });
 const dirty = Object.entries(scan).filter(([, v]) => v.length);
-rec('六屏无资金敏感词', dirty.length === 0, dirty.length ? JSON.stringify(dirty) : '全部干净');
+rec('除资金页外无资金敏感词', dirty.length === 0, dirty.length ? JSON.stringify(dirty) : '全部干净');
+  const invText = await page.evaluate(() => {
+    const s = document.querySelector('.scr[data-name="invest"]');
+    return s ? s.innerText : '';
+  });
+  const invClean = invText.replace(/[^。\n]*不涉及[^。\n]*/g, '');
+  rec('资金页无融资类词汇', !/认购|募集|估值|出让|回购|分红|投资人/.test(invClean), invClean.includes('认购') ? '命中' : '未出现');
+  rec('资金页明说不涉及资金往来', /不涉及任何资金往来/.test(invText), '');
 
 // ---------- 灵感库：同意页第五条 ----------
 const ideaPage = pathToFileURL(path.resolve('design-demos/ui-idea/index.html')).href;

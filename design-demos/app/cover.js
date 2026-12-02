@@ -149,8 +149,9 @@
     { initial: 'idea',    x: 285,  y: 400, label: '二　灵感（tab 2）' },
     { initial: 'project', x: 530,  y: 400, label: '三　项目 ① 立项' },
     { initial: 'team',    x: 775,  y: 386, label: '四　项目 ② 团队' },
-    { initial: 'tech',    x: 1020, y: 400, label: '五　项目 ③ 开工清单' },
-    { initial: 'order',   x: 1265, y: 386, label: '六　项目 ④ 确认清单' },
+    { initial: 'invest',  x: 1020, y: 400, label: '五　项目 ③ 启动资金预估' },
+    { initial: 'tech',    x: 1265, y: 386, label: '六　项目 ④ 开工清单' },
+    { initial: 'order',   x: 1510, y: 400, label: '七　项目 ⑤ 确认清单' },
   ];
   const TABS = [
     { key: 'cover', label: '封面' },
