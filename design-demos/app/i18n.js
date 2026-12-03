@@ -363,6 +363,7 @@
   "已删除": "Deleted",
   "灵感与项目只存在本机": "Ideas and projects stay on this device",
   "还没有灵感，点上面记一条": "No ideas yet — capture one above",
+  "预算": "Budget",
 };
 
   const RULES = [
