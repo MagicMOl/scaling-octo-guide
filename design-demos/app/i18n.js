@@ -364,6 +364,7 @@
   "灵感与项目只存在本机": "Ideas and projects stay on this device",
   "还没有灵感，点上面记一条": "No ideas yet — capture one above",
   "预算": "Budget",
+  "下一步：选型": "Next: build list",
 };
 
   const RULES = [
